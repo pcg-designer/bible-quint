@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-colours="olive" data-fonts="clear">
+<html lang="en" data-head="prata" data-ink="blue" data-accent="red">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choose the colours and fonts | Bible Quint</title>
-<meta name="description" content="One page in each colour set and font set, to choose one for the whole site.">
+<title>Choose the heading font and the colours | Bible Quint</title>
+<meta name="description" content="One page in white, paper and ink, to choose the heading font and the colours for the whole site.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/bible-quint/assets/brand/icons/favicon.svg" type="image/svg+xml">
-<style>[data-colours="olive"]{--paper:#F7F8F2;--panel:#E2E8D3;--ink:#1C2216;--soft:#4C5442;--main:#34441F;--accent:#F2BD3F;}[data-colours="water"]{--paper:#F4F8F9;--panel:#D6E6EA;--ink:#10252C;--soft:#43575E;--main:#114653;--accent:#FFB582;}[data-colours="ribbon"]{--paper:#FFFFFF;--panel:#F2EEE9;--ink:#1D1A1B;--soft:#57504F;--main:#8F1D2C;--accent:#E6C071;}</style>
 <link rel="stylesheet" href="/bible-quint/assets/samples/brand-sets.css">
 <script src="/bible-quint/assets/samples/brand-sets.js"></script>
 </head>
 <body>
-<form class="chooser" aria-label="Choose a colour set and a font set"><fieldset class="pick"><legend>Colours</legend><div class="pick__row"><label><input type="radio" name="colours" value="olive" checked><span><i style="background:#34441F"></i><i style="background:#F2BD3F"></i>Olive tree</span></label><label><input type="radio" name="colours" value="water"><span><i style="background:#114653"></i><i style="background:#FFB582"></i>Still water</span></label><label><input type="radio" name="colours" value="ribbon"><span><i style="background:#8F1D2C"></i><i style="background:#E6C071"></i>Red ribbon</span></label></div></fieldset><fieldset class="pick"><legend>Fonts</legend><div class="pick__row"><label><input type="radio" name="fonts" value="clear" checked><span>Clear and friendly</span></label><label><input type="radio" name="fonts" value="book"><span>Quiet book</span></label><label><input type="radio" name="fonts" value="strong"><span>Strong voice</span></label></div></fieldset></form>
+<form class="chooser" aria-label="Choose the headings, the ink and the accent"><fieldset class="pick"><legend>Headings</legend><div class="pick__row"><label><input type="radio" name="head" value="playfair" checked><span>Playfair</span></label><label><input type="radio" name="head" value="display"><span>Playfair Display</span></label><label><input type="radio" name="head" value="bask"><span>Baskervville</span></label><label><input type="radio" name="head" value="dm"><span>DM Serif Display</span></label><label><input type="radio" name="head" value="prata"><span>Prata</span></label><label><input type="radio" name="head" value="noto"><span>Noto Serif Display</span></label><label><input type="radio" name="head" value="spartan"><span>League Spartan</span></label><label><input type="radio" name="head" value="outfit"><span>Outfit</span></label><label><input type="radio" name="head" value="questrial"><span>Questrial</span></label></div></fieldset><fieldset class="pick"><legend>Ink</legend><div class="pick__row"><label><input type="radio" name="ink" value="blue" checked><span>Blue-black ink</span></label><label><input type="radio" name="ink" value="soft"><span>Soft black ink</span></label></div></fieldset><fieldset class="pick"><legend>Accent</legend><div class="pick__row"><label><input type="radio" name="accent" value="red" checked><span>Red</span></label><label><input type="radio" name="accent" value="none"><span>None</span></label></div></fieldset></form>
 <main>
 <section class="open">
 <img src="/bible-quint/assets/samples/photos/valley.webp" width="1800" height="1350" alt="A wide green valley with a river winding through it, under morning cloud." decoding="async">
@@ -21,34 +20,38 @@
 <div class="open__text">
 <h1><span>Life brings worry.</span> <span>God gives peace.</span></h1>
 <p>Open the Bible with us. Get to know God, understand what He says about your life, and grow closer to Him day by day.</p>
-<p class="row"><a class="btn btn--accent" href="#topics">Explore topics</a><a class="btn btn--ghost" href="#study">Read a study</a></p>
+<p class="row"><a class="btn btn--white" href="#topics">Explore topics</a><a class="btn btn--ghost" href="#study">Read a study</a></p>
 </div>
 </div>
 </section>
 
-<section class="wrap sec" aria-labelledby="c-title">
-<h2 id="c-title">The colours</h2>
-<div class="band" data-for="olive"><p class="lead">The green of an olive tree, with ripe wheat.</p><ul><li class="sw sw--paper"><strong>#F7F8F2</strong><span>Page background</span></li><li class="sw sw--panel"><strong>#E2E8D3</strong><span>Soft panels</span></li><li class="sw sw--main"><strong>#34441F</strong><span>Main colour: buttons, links, dark areas</span></li><li class="sw sw--accent"><strong>#F2BD3F</strong><span>Small highlight</span></li><li class="sw sw--ink"><strong>#1C2216</strong><span>Text</span></li></ul></div><div class="band" data-for="water"><p class="lead">Deep lake blue, with the first light of morning.</p><ul><li class="sw sw--paper"><strong>#F4F8F9</strong><span>Page background</span></li><li class="sw sw--panel"><strong>#D6E6EA</strong><span>Soft panels</span></li><li class="sw sw--main"><strong>#114653</strong><span>Main colour: buttons, links, dark areas</span></li><li class="sw sw--accent"><strong>#FFB582</strong><span>Small highlight</span></li><li class="sw sw--ink"><strong>#10252C</strong><span>Text</span></li></ul></div><div class="band" data-for="ribbon"><p class="lead">Like a printed Bible: white page, black ink, red ribbon, gold edge.</p><ul><li class="sw sw--paper"><strong>#FFFFFF</strong><span>Page background</span></li><li class="sw sw--panel"><strong>#F2EEE9</strong><span>Soft panels</span></li><li class="sw sw--main"><strong>#8F1D2C</strong><span>Main colour: buttons, links, dark areas</span></li><li class="sw sw--accent"><strong>#E6C071</strong><span>Small highlight</span></li><li class="sw sw--ink"><strong>#1D1A1B</strong><span>Text</span></li></ul></div>
-</section>
+<section class="sec" aria-labelledby="c-title"><div class="wrap">
+<h2 id="c-title">White, paper and ink</h2>
+<p class="lead">The photographs bring the rest of the colour.</p>
+<ul class="tones"><li class="tone tone--white"><strong>White</strong><span>#FFFFFF</span></li><li class="tone tone--paper"><strong>Paper</strong><span>#FAF8F5</span></li><li class="tone tone--deep"><strong>Deeper paper</strong><span>#F4F0E8</span></li><li class="tone tone--black"><strong>Ink</strong><span data-for="blue">#121F30</span><span data-for="soft">#171618</span></li><li class="tone tone--accent"><strong>Accent</strong><span>#B3001B</span></li></ul>
+</div></section>
 
-<section class="wrap sec" aria-labelledby="f-title">
-<h2 id="f-title">The fonts</h2>
-<dl class="type" data-font="clear"><div><dt>Headings</dt><dd class="t-head">Commissioner</dd></div><div><dt>Reading text</dt><dd class="t-body">Commissioner</dd></div><div><dt>Bible verses</dt><dd class="t-verse">Gentium Book Plus</dd></div></dl><dl class="type" data-font="book"><div><dt>Headings</dt><dd class="t-head">Literata</dd></div><div><dt>Reading text</dt><dd class="t-body">Source Sans 3</dd></div><div><dt>Bible verses</dt><dd class="t-verse">Literata</dd></div></dl><dl class="type" data-font="strong"><div><dt>Headings</dt><dd class="t-head">Bricolage Grotesque</dd></div><div><dt>Reading text</dt><dd class="t-body">Libre Franklin</dd></div><div><dt>Bible verses</dt><dd class="t-verse">EB Garamond</dd></div></dl>
-</section>
+<section class="sec sec--paper" aria-labelledby="f-title"><div class="wrap">
+<h2 id="f-title">The heading fonts</h2>
+<p class="lead">The same words and colours in each one. Running text and Bible verses are in Prompt.</p>
+<ul class="five"><li data-head="playfair"><div><h3 class="five__n">Playfair</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=playfair" data-pick="playfair">See the whole page in Playfair</a></div></li><li data-head="display"><div><h3 class="five__n">Playfair Display</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=display" data-pick="display">See the whole page in Playfair Display</a></div></li><li data-head="bask"><div><h3 class="five__n">Baskervville</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=bask" data-pick="bask">See the whole page in Baskervville</a></div></li><li data-head="dm"><div><h3 class="five__n">DM Serif Display</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=dm" data-pick="dm">See the whole page in DM Serif Display</a></div></li><li data-head="prata"><div><h3 class="five__n">Prata</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=prata" data-pick="prata">See the whole page in Prata</a></div></li><li data-head="noto"><div><h3 class="five__n">Noto Serif Display</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=noto" data-pick="noto">See the whole page in Noto Serif Display</a></div></li><li data-head="spartan"><div><h3 class="five__n">League Spartan</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=spartan" data-pick="spartan">See the whole page in League Spartan</a></div></li><li data-head="outfit"><div><h3 class="five__n">Outfit</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=outfit" data-pick="outfit">See the whole page in Outfit</a></div></li><li data-head="questrial"><div><h3 class="five__n">Questrial</h3><p class="five__big">What is on your heart today?</p><p class="five__small">Everyday anxious experiences</p><p class="five__t">Lying awake running through tomorrow’s conversation again and again.</p></div><div class="five__panel"><p><span>Life brings worry.</span> <span>God gives peace.</span></p><a class="btn btn--white" href="?head=questrial" data-pick="questrial">See the whole page in Questrial</a></div></li></ul>
+<dl class="type"><div><dt>Running text: Prompt</dt><dd class="t-body">Paul does not say the feeling disappears when we pray. He ties prayer and thanksgiving to a peace that guards the heart and mind, and he speaks from a life of real hardship.</dd></div>
+<div><dt>Bible verses and highlights: Prompt</dt><dd class="t-verse">See the birds of the sky, that they don’t sow, neither do they reap, nor gather into barns. Your heavenly Father feeds them. Aren’t you of much more value than they?</dd></div></dl>
+</div></section>
 
-<section class="wrap sec today" aria-labelledby="t-title">
+<section class="sec" aria-labelledby="t-title"><div class="wrap today">
 <figure><img src="/bible-quint/assets/samples/photos/sparrow.webp" width="960" height="640" alt="A sparrow on a thin branch against a soft brown background." decoding="async" loading=lazy>
 <blockquote><p>See the birds of the sky, that they don’t sow, neither do they reap, nor gather into barns. Your heavenly Father feeds them. Aren’t you of much more value than they?</p><footer>Matthew 6:26</footer></blockquote></figure>
 <div class="today__side"><h2 id="t-title">A word for today</h2>
 <p>Scripture does not shame people for feeling anxious.</p>
-<a class="btn btn--accent" href="#study">See what God says about this</a></div>
-</section>
+<a class="btn btn--white" href="#study">See what God says about this</a></div>
+</div></section>
 
-<section class="wrap sec" id="topics" aria-labelledby="h-title">
+<section class="sec sec--paper" id="topics" aria-labelledby="h-title"><div class="wrap">
 <h2 id="h-title">What is on your heart today?</h2>
 <p class="lead">Start with God&rsquo;s word, and hear what He wants to say to you.</p>
 <ul class="cards"><li class="card"><img src="/bible-quint/assets/samples/photos/still-water.webp" width="1800" height="1350" alt="" decoding="async" loading=lazy><h3>Emotions</h3></li><li class="card"><img src="/bible-quint/assets/samples/photos/sparrow.webp" width="960" height="640" alt="" decoding="async" loading=lazy><h3>Faith</h3></li><li class="card"><img src="/bible-quint/assets/samples/photos/tree.webp" width="1024" height="685" alt="" decoding="async" loading=lazy><h3>Character</h3></li><li class="card"><img src="/bible-quint/assets/samples/photos/wheat.webp" width="960" height="540" alt="" decoding="async" loading=lazy><h3>Human Nature</h3></li><li class="card"><img src="/bible-quint/assets/samples/photos/misty-hills.webp" width="1800" height="1200" alt="" decoding="async" loading=lazy><h3>Grace</h3></li><li class="card"><img src="/bible-quint/assets/samples/photos/hillside.webp" width="1024" height="664" alt="" decoding="async" loading=lazy><h3>Holiness</h3></li></ul>
-</section>
+</div></section>
 
 <section class="sec study" id="study" aria-labelledby="s-title">
 <article class="study__in">
@@ -60,7 +63,7 @@
 <h3>What Scripture teaches</h3>
 <blockquote><p>In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.</p><footer>Philippians 4:6&ndash;7</footer></blockquote>
 <p>Paul does not say the feeling disappears when we pray. He ties prayer and thanksgiving to a peace that guards the heart and mind, and he speaks from a life of real hardship.</p>
-<div class="word"><p class="word__w" lang="grc-Latn">merimnaō</p><p>To be anxious; to worry</p></div>
+<div class="word"><p class="word__w" lang="grc-Latn" translate="no">merimnaō</p><p>To be anxious; to worry</p></div>
 <h3>Take one small step</h3>
 <p>Name the worry and give it to God, as 1 Peter 5:7 describes.</p>
 <p class="row"><a class="btn" href="#study">Read the full study</a><a class="btn btn--line" href="#topics">Back to the topics</a></p>
