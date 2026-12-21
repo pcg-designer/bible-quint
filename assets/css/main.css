@@ -304,7 +304,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 /* The answer word has its own colour, never a block behind it (user, 2026-12-21): on the paper opening the Emotions lime #BBF452,
    the user's choice. Lime letters alone cannot be read on paper, so each letter has a thin ink line around it, drawn behind
    the colour so the letter shapes stay whole. On a dark opening the word is yellow, with no line. */
-.swap--god > span { color: var(--hub-emotions); -webkit-text-stroke: .04em var(--ink); paint-order: stroke fill; }
+/* The line is half a pixel (user, 2026-12-21: a wider one made the letters look stuck together): a 1px stroke, half of it hidden behind the colour */
+.swap--god > span { color: var(--hub-emotions); -webkit-text-stroke: 1px var(--ink); paint-order: stroke fill; }
 .on-dark .swap--god > span { color: var(--yellow); -webkit-text-stroke: 0; }
 .swap--god > .is-on { transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
