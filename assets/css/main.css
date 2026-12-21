@@ -9,6 +9,7 @@
   --ink: #171618;
   --white: #fff;
   --off-white: #f3f2f0;
+  --paper-bg: #faf8f5;   /* the opening section of the home page and the Verse of the Day page (user, 2026-12-21) */
   --muted: #5b5a5e;
   --yellow: #f7d545;
   --lime-green: #c4e456;
@@ -292,7 +293,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 @media (width <= 400px) { .hero h1 { font-size: 11vw; } }
 /* Two columns on wide screens: words on the left, the right side is kept for later */
 .hero__grid { display: grid; gap: clamp(24px, 3vw, 48px); align-items: center; }
-@media (width > 900px) { .hero__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+@media (width > 900px) { .hero__grid { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); } }
 .hero__side img { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto 0; }
 @media (width <= 900px) { .hero__side:empty { display: none; } .hero__side img { max-width: min(78%, 420px); margin-inline: auto; } }
 .hero__line { display: block; }
@@ -300,12 +301,15 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
 .swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .swap > .is-out { transform: translateY(-.3em); }
-/* The answer word: on the light opening, ink letters on a block of the site yellow; on a dark opening, yellow letters */
-.swap--god > span { padding-inline: .12em; background: var(--yellow); line-height: 1.02; }
-.on-dark .swap--god > span { padding-inline: 0; background: none; color: var(--yellow); }
+/* The answer word has its own colour, never a block behind it (user, 2026-12-21): forest green on the paper opening
+   (red was tried and felt alarming to the user), yellow on a dark one */
+.swap--god > span { color: var(--green); }
+.on-dark .swap--god > span { color: var(--yellow); }
 .swap--god > .is-on { transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
 .hero__lead { margin-top: clamp(20px, 2.4vw, 32px); font-size: 20px; line-height: 1.5; }
+.hero__break { display: none; }
+@media (width > 1100px) { .hero__break { display: inline; } }
 
 .verse p { font: 400 clamp(1.375rem, 1.05rem + 1.3vw, 2.125rem) / 1.36 var(--f-sans); text-wrap: pretty; }
 .verse footer { margin-top: 16px; font: 500 var(--fs-note) / 1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
@@ -363,7 +367,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__more { display: flex; justify-content: center; margin-top: clamp(28px, 3.2vw, 44px); }
 
 /* Verse of the Day page: today's word on top, then the past days, one row for each day, newest first */
-.today--page { padding-top: clamp(36px, 5vw, 72px); background: var(--off-white); }
+.today--page { padding-top: clamp(36px, 5vw, 72px); background: var(--paper-bg); }
 /* A link to the past days lands with the section right under the header (the page already keeps the header's height plus 16px clear) */
 .past { background: var(--white); }
 .past[id] { scroll-margin-top: -16px; }
@@ -410,9 +414,11 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw .rf { fill: var(--red); }
 .draw .t { fill: none; stroke: var(--pen); stroke-opacity: .5; stroke-width: calc(var(--line-w) * .7); }
 .draw { --glow: var(--white); }
-.hero .draw { --paper: var(--tone, var(--off-white)); --spot: var(--yellow); --glow: var(--yellow); --line-w: 1.6; max-width: 560px; margin-inline: auto 0; }
+.hero .draw { --paper: var(--tone, var(--paper-bg)); --spot: var(--yellow); --glow: var(--yellow); --line-w: 1.6; max-width: 620px; margin-inline: auto 0; }
+/* On wide screens the drawing is a little wider than its column and reaches into the space beside the headline (user, 2026-12-21: bigger) */
+@media (width > 1100px) { .hero .draw { width: 108%; margin-left: -8%; } }
 .on-dark .hero .draw { --pen: var(--white); }
-@media (width <= 900px) { .hero .draw { max-width: min(78%, 380px); margin-inline: auto; } }
+@media (width <= 900px) { .hero .draw { max-width: min(90%, 430px); margin-inline: auto; } }
 .hub-card__art--drawn { --panel: color-mix(in srgb, var(--c) 30%, var(--white)); display: grid; place-items: center; overflow: hidden; border-left: var(--border); }
 .hub-card__art--drawn .draw { width: min(96%, 520px); --line-w: 1.6; --paper: var(--panel); --glow: var(--c); }
 .q-card__icon { position: absolute; right: 18px; bottom: 16px; width: 16%; max-width: 70px; --line-w: 2; --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }

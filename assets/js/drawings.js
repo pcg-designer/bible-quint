@@ -1,5 +1,5 @@
 /* Line drawings: each one draws itself once when it comes into view, flows into one small movement and comes to rest,
-   all within five seconds. Plain browser code (Web Animations), no library (user, 2026-12-19).
+   all within about two and a half seconds. Plain browser code (Web Animations), no library (user, 2026-12-19).
    Every movement ends on the finished drawing as it stands in the file, so nothing has to be kept or cleaned up.
    Readers who ask for less motion see the finished drawings at once.
    Moving parts are marked data-m="..." in src/drawings/*.svg. */
@@ -13,8 +13,11 @@
   const IN_OUT = 'cubic-bezier(.65, 0, .35, 1)';   // moving from one place to another
   const SWAY = 'cubic-bezier(.37, 0, .63, 1)';     // rocking to and fro
 
+  // Every wait and every length below goes through here, so SPEED sets the pace of all drawings at once
+  // (user, 2026-12-21: the drawing was too slow to arrive; .55 means a little over half the time it used to take)
+  const SPEED = .55;
   const play = (el, frames, delay, duration, easing = IN_OUT, fill = 'backwards') =>
-    el.animate(frames, { delay, duration, easing, fill });
+    el.animate(frames, { delay: delay * SPEED, duration: duration * SPEED, easing, fill });
 
   // Draws a line from its first point to its last
   const line = (el, delay, duration = 800) => play(el, [

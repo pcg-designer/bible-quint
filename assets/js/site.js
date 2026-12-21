@@ -141,9 +141,9 @@
       watch.disconnect();
       arrow.classList.remove('is-waiting');
       arrow.querySelector('.today__pen').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-        { delay: 200, duration: 1100, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
+        { delay: 100, duration: 620, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
       arrow.querySelector('.today__head').animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }],
-        { delay: 1200, duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+        { delay: 660, duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
     }, { threshold: .6 }).observe(arrow);
   }
 
