@@ -15,7 +15,6 @@
   --lime-green: #c4e456;
   --red: #b3001b;
   --green: #004e35;
-  --fresh-green: #2f8a3b;   /* the answer word in the home headline (user, 2026-12-21); readable on paper at headline size only */
   --night: #092332;
   --hub-emotions: #bbf452;
   --hub-character: #f0f66e;
@@ -302,10 +301,11 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
 .swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .swap > .is-out { transform: translateY(-.3em); }
-/* The answer word has its own colour, never a block behind it (user, 2026-12-21): a fresh green on the paper opening
-   (red felt alarming to the user and forest green looked the same as the ink), yellow on a dark one */
-.swap--god > span { color: var(--fresh-green); }
-.on-dark .swap--god > span { color: var(--yellow); }
+/* The answer word has its own colour, never a block behind it (user, 2026-12-21): on the paper opening the Emotions lime #BBF452,
+   the user's choice. Lime letters alone cannot be read on paper, so each letter has a thin ink line around it, drawn behind
+   the colour so the letter shapes stay whole. On a dark opening the word is yellow, with no line. */
+.swap--god > span { color: var(--hub-emotions); -webkit-text-stroke: .04em var(--ink); paint-order: stroke fill; }
+.on-dark .swap--god > span { color: var(--yellow); -webkit-text-stroke: 0; }
 .swap--god > .is-on { transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
 .hero__lead { margin-top: clamp(20px, 2.4vw, 32px); font-size: 20px; line-height: 1.5; }
