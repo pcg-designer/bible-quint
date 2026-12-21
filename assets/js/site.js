@@ -81,63 +81,88 @@
   }
 })();
 
-// Home: the day's verse with a look back, and question cards that turn over
+// Home: the day's verse and question cards that turn over. Past days: the verses of the days before today.
 (() => {
   document.documentElement.classList.add('js');
 
-  // A word for today: the visitor's own day, read from that month's file, and a look back over the past 30 days.
-  // If the file cannot be read, the verse the page came with stays and the look-back buttons stay hidden.
+  // A word for today comes from one small file for each month, read for the visitor's own date.
+  // If a file cannot be read, the words the page came with stay as they are.
+  const two = n => String(n).padStart(2, '0');
+  const long = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' });
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const months = {};
+  const entry = (from, d) => {
+    const mm = two(d.getMonth() + 1);
+    months[mm] ||= fetch(`${from}${mm}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+    return months[mm].then(m => m[two(d.getDate())]);
+  };
+  const ago = n => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n);
+  };
+  // Easter and other days that move keep their name for their own year only
+  const named = (e, d) => e.day && (!e.year || e.year === d.getFullYear()) ? e.day : '';
+  const fill = (el, e, d) => {
+    const q = s => el.querySelector(s);
+    el.style.setProperty('--c', e.color);
+    q('.verse p').textContent = e.verse;
+    q('cite').textContent = e.ref;
+    const name = q('.today__name');
+    name.textContent = named(e, d);
+    name.hidden = !name.textContent;
+    return q;
+  };
+
   const box = document.querySelector('.today__items[data-today]');
   if (box) {
-    const q = s => box.querySelector(s);
-    const item = q('.today__item'), nav = q('.today__nav'), back = q('.today__back');
-    const [earlier, later] = box.querySelectorAll('.today__step');
-    const two = n => String(n).padStart(2, '0');
-    const now = new Date();
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const long = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' });
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const BACK = 30;
-    const months = {};
-    const month = mm => months[mm] || (months[mm] = fetch(`${box.dataset.today}${mm}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))));
-    let at = 0, turn = 0;
-
-    const show = async n => {
-      const d = new Date(start);
-      d.setDate(d.getDate() + n);
-      const mine = ++turn;
-      let e;
-      try { e = (await month(two(d.getMonth() + 1)))[two(d.getDate())]; } catch { return; }
-      if (!e || mine !== turn) return;
-      const moved = n !== at;
-      at = n;
-      item.style.setProperty('--c', e.color);
-      q('.verse p').textContent = e.verse;
-      q('cite').textContent = e.ref;
+    const d = ago(0);
+    entry(box.dataset.today, d).then(e => {
+      if (!e) return;
+      const q = fill(box.querySelector('.today__item'), e, d);
       q('.today__topic').textContent = e.name;
       q('.today__line').textContent = e.line;
       const link = q('.today__card--day .btn');
       link.href = e.href;
       link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
-      const named = e.day && (!e.year || e.year === d.getFullYear());   // Easter and other moving days keep their name for their own year
-      const name = q('.today__name');
-      name.textContent = named ? e.day : '';
-      name.hidden = !named;
-      q('.today__label').textContent = n ? 'Verse for the day' : 'Today’s verse';
-      q('.today__date').textContent = (n ? '' : 'Today, ') + long.format(d);
-      earlier.setAttribute('aria-disabled', n <= -BACK);
-      later.setAttribute('aria-disabled', n >= 0);
-      back.hidden = n > -2;
-      nav.hidden = false;
-      if (moved && !calm.matches) item.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-    };
+    }).catch(() => {});
+  }
 
-    nav.addEventListener('click', ev => {
-      const b = ev.target.closest('button');
-      if (!b || b.getAttribute('aria-disabled') === 'true') return;
-      if (b === back) { earlier.focus(); show(0); } else show(at + Number(b.dataset.step));
-    });
-    show(0);
+  // The arrow between the two cards draws itself from the verse to the day's thought when it comes into view,
+  // and its head lands last. Readers who ask for less motion see it finished.
+  const arrow = document.querySelector('.today__arrow');
+  if (arrow && !calm.matches && 'IntersectionObserver' in window && arrow.animate) {
+    arrow.classList.add('is-waiting');
+    new IntersectionObserver((seen, watch) => {
+      if (!seen[0].isIntersecting) return;
+      watch.disconnect();
+      arrow.classList.remove('is-waiting');
+      arrow.querySelector('.today__pen').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+        { delay: 200, duration: 1100, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
+      arrow.querySelector('.today__head').animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }],
+        { delay: 1200, duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+    }, { threshold: .6 }).observe(arrow);
+  }
+
+  // Verses from the past days: the page comes with the days before it was built; here each row gets the visitor's own days
+  const past = document.querySelector('.past__list[data-today]');
+  if (past) {
+    const rows = [...past.children];
+    const days = rows.map((_, i) => ago(i + 1));
+    Promise.all(days.map(d => entry(past.dataset.today, d))).then(all => {
+      if (all.some(e => !e)) return;
+      rows.forEach((row, i) => {
+        const e = all[i], d = days[i];
+        const q = fill(row, e, d);
+        const time = q('time');
+        time.dateTime = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+        time.textContent = long.format(d);
+        q('.past__topic').textContent = e.name;
+        q('.past__line').textContent = e.line;
+        const link = q('.past__go');
+        link.href = e.href;
+        link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
+      });
+    }).catch(() => {});
   }
 
   // Opening headline: the two words change together. Readers who ask for less motion keep the first pair.

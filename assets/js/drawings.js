@@ -53,6 +53,8 @@
   const MOVES = {
     // The home page Bible scenes (traced from our own pictures, research/drawing-trial/traced.py) have no moving parts:
     // they draw themselves line by line, top to bottom.
+    // The sun's rays come out from the middle once the book is drawn, and shine again under the mouse
+    'open-bible-at-sunrise': { own: ['ray'], at: 1000, live: (p, t) => rays(p.ray, t) },
     'lilies-of-the-field': { at: 1400, live: (p, t) => [sway(p.lily[0], '60px 105px', [2.5, -2, 1], t, 2600)] },
     'heart-held-in-a-hand': { at: 1000, live: (p, t) => [beat(p.heart[0], '60px 45px', t)] },
     'hourglass': {
@@ -129,7 +131,7 @@
   // With a mouse, the closing movement plays again
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     drawings.forEach(svg => {
-      const area = svg.closest('.hub-card__art, .q-card__front, .hero__side') || svg;
+      const area = svg.closest('.hub-card__art, .q-card__front, .hero__side, .today__card') || svg;
       area.addEventListener('pointerenter', () => {
         const move = MOVES[svg.dataset.draw];
         if (move?.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
