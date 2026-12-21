@@ -81,15 +81,63 @@
   }
 })();
 
-// Home: a different verse each day, and question cards that turn over
+// Home: the day's verse with a look back, and question cards that turn over
 (() => {
   document.documentElement.classList.add('js');
 
-  const words = [...document.querySelectorAll('.today__item')];
-  if (words.length) {
-    const d = new Date();
-    const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-    words.forEach((el, i) => { el.hidden = i !== day % words.length; });
+  // A word for today: the visitor's own day, read from that month's file, and a look back over the past 30 days.
+  // If the file cannot be read, the verse the page came with stays and the look-back buttons stay hidden.
+  const box = document.querySelector('.today__items[data-today]');
+  if (box) {
+    const q = s => box.querySelector(s);
+    const item = q('.today__item'), nav = q('.today__nav'), back = q('.today__back');
+    const [earlier, later] = box.querySelectorAll('.today__step');
+    const two = n => String(n).padStart(2, '0');
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const long = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const BACK = 30;
+    const months = {};
+    const month = mm => months[mm] || (months[mm] = fetch(`${box.dataset.today}${mm}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    let at = 0, turn = 0;
+
+    const show = async n => {
+      const d = new Date(start);
+      d.setDate(d.getDate() + n);
+      const mine = ++turn;
+      let e;
+      try { e = (await month(two(d.getMonth() + 1)))[two(d.getDate())]; } catch { return; }
+      if (!e || mine !== turn) return;
+      const moved = n !== at;
+      at = n;
+      item.style.setProperty('--c', e.color);
+      q('.verse p').textContent = e.verse;
+      q('cite').textContent = e.ref;
+      q('.today__topic').textContent = e.name;
+      q('.today__line').textContent = e.line;
+      const link = q('.today__card--day .btn');
+      link.href = e.href;
+      link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
+      const named = e.day && (!e.year || e.year === d.getFullYear());   // Easter and other moving days keep their name for their own year
+      const name = q('.today__name');
+      name.textContent = named ? e.day : '';
+      name.hidden = !named;
+      q('.today__label').textContent = n ? 'Verse for the day' : 'Today’s verse';
+      q('.today__date').textContent = (n ? '' : 'Today, ') + long.format(d);
+      earlier.setAttribute('aria-disabled', n <= -BACK);
+      later.setAttribute('aria-disabled', n >= 0);
+      back.hidden = n > -2;
+      nav.hidden = false;
+      if (moved && !calm.matches) item.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+
+    nav.addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      if (b === back) { earlier.focus(); show(0); } else show(at + Number(b.dataset.step));
+    });
+    show(0);
   }
 
   // Opening headline: the two words change together. Readers who ask for less motion keep the first pair.
@@ -134,16 +182,20 @@
   }
 
   // How we read the Bible here: as the photograph comes up the screen, its frame opens from 6% side margins
-  // to the full width and the picture settles from 118% to its own size, tied to the scroll (GSAP ScrollTrigger).
+  // to the full width and the picture settles from 118% to its own size (--o goes from 0 to 1 with the scroll).
   // Readers who ask for less motion get the photograph still and full width.
   const read = document.querySelector('.read__clip');
-  if (read && window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ scrollTrigger: { trigger: read, start: 'top bottom', end: 'top 15%', scrub: true } })
-        .fromTo(read, { clipPath: 'inset(0% 6%)' }, { clipPath: 'inset(0% 0%)', ease: 'none' }, 0)
-        .fromTo(read.querySelector('img'), { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
-    });
+  if (read && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let waiting = false;
+    const open = () => {
+      waiting = false;
+      const vh = window.innerHeight;
+      read.style.setProperty('--o', Math.min(1, Math.max(0, (vh - read.getBoundingClientRect().top) / (vh * .85))).toFixed(4));
+    };
+    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(open); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    open();
   }
 
   document.querySelectorAll('.q-card').forEach(card => {

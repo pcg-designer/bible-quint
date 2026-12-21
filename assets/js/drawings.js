@@ -1,0 +1,139 @@
+/* Line drawings: each one draws itself once when it comes into view, flows into one small movement and comes to rest,
+   all within five seconds. Plain browser code (Web Animations), no library (user, 2026-12-19).
+   Every movement ends on the finished drawing as it stands in the file, so nothing has to be kept or cleaned up.
+   Readers who ask for less motion see the finished drawings at once.
+   Moving parts are marked data-m="..." in src/drawings/*.svg. */
+(() => {
+  const root = document.documentElement;
+  const drawings = [...document.querySelectorAll('.draw')];
+  if (!drawings.length || !root.classList.contains('draws')) return;
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) { root.classList.remove('draws'); return; }
+
+  const OUT = 'cubic-bezier(.22, 1, .36, 1)';      // arriving: quick start, long soft landing
+  const IN_OUT = 'cubic-bezier(.65, 0, .35, 1)';   // moving from one place to another
+  const SWAY = 'cubic-bezier(.37, 0, .63, 1)';     // rocking to and fro
+
+  const play = (el, frames, delay, duration, easing = IN_OUT, fill = 'backwards') =>
+    el.animate(frames, { delay, duration, easing, fill });
+
+  // Draws a line from its first point to its last
+  const line = (el, delay, duration = 800) => play(el, [
+    { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 },
+    { strokeOpacity: 1, offset: .12 },
+    { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 },
+  ], delay, duration);
+
+  // Rocks to and fro, a little less each time, until it rests
+  const sway = (el, origin, angles, delay, duration, more = () => '') => {
+    el.style.transformOrigin = origin;
+    const steps = [0, ...angles, 0];
+    return play(el, steps.map((a, i) => ({ transform: `rotate(${a}deg)${more(i, steps.length - 1)}`, easing: SWAY })), delay, duration, 'linear');
+  };
+  const slide = (el, xs, delay, duration) =>
+    play(el, [0, ...xs, 0].map(x => ({ transform: `translateX(${x}px)`, easing: SWAY })), delay, duration, 'linear');
+  const beat = (el, origin, delay) => {
+    el.style.transformOrigin = origin;
+    return play(el, [1, 1.1, 1, 1.07, 1].map(s => ({ transform: `scale(${s})`, easing: SWAY })), delay, 1500, 'linear');
+  };
+  // A page lifts off the right side and lands on the left
+  const turnPage = (el, origin, delay) => {
+    el.style.transformOrigin = origin;
+    return play(el, [
+      { visibility: 'visible', transform: 'skewY(0deg) scaleX(1)' },
+      { transform: 'skewY(-13deg) scaleX(.72)' },
+      { transform: 'skewY(0deg) scaleX(0)' },
+      { transform: 'skewY(13deg) scaleX(-.72)' },
+      { visibility: 'visible', transform: 'skewY(0deg) scaleX(-1)' },
+    ], delay, 1500, IN_OUT, 'none');
+  };
+  const rays = (els, delay, step = 80) => els.map((r, i) => line(r, delay + Math.abs(i - (els.length - 1) / 2) * step, 650));
+
+  // own: parts that do not draw themselves with the rest; arrive: how those parts come in;
+  // live: the closing movement, also played again when the mouse comes over the drawing
+  const MOVES = {
+    // The home page Bible scenes (traced from our own pictures, research/drawing-trial/traced.py) have no moving parts:
+    // they draw themselves line by line, top to bottom.
+    'lilies-of-the-field': { at: 1400, live: (p, t) => [sway(p.lily[0], '60px 105px', [2.5, -2, 1], t, 2600)] },
+    'heart-held-in-a-hand': { at: 1000, live: (p, t) => [beat(p.heart[0], '60px 45px', t)] },
+    'hourglass': {
+      at: 1000,
+      live: (p, t) => {
+        p.glass[0].style.transformOrigin = '60px 60px';
+        return [ // the glass turns over, then the sand runs again
+          play(p.glass[0], [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], t, 1300, IN_OUT, 'none'),
+          play(p.sand[0], [{ strokeOpacity: 1 }, { strokeOpacity: 0, offset: .3 }, { strokeOpacity: 0 }], t, 1300, 'linear', 'none'),
+          play(p.sand[0], [
+            { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 }, { strokeOpacity: 1, offset: .03 },
+            { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 }], t + 1300, 1100, IN_OUT, 'none'),
+        ];
+      },
+    },
+    'signpost-with-two-ways': { at: 900, live: (p, t) => [sway(p.sign[0], '60px 32px', [-7, 4, -2], t, 1700), sway(p.sign[1], '60px 60px', [7, -4, 2], t + 120, 1700)] },
+    'hammer': { at: 900, live: (p, t) => [sway(p.hammer[0], '91px 99px', [-20, 8, -12, 3], t, 1700)] },
+    'strong-tower': { at: 1100, live: (p, t) => [sway(p.flag[0], '60px 9.5px', [-9, 6, -3], t, 1800)] },
+  };
+
+  const parts = svg => {
+    const out = {};
+    svg.querySelectorAll('[data-m]').forEach(el => (out[el.dataset.m] ||= []).push(el));
+    return out;
+  };
+  const busy = new WeakSet();
+  const until = (svg, moves) => {
+    busy.add(svg);
+    Promise.allSettled(moves.map(a => a.finished)).then(() => busy.delete(svg));
+  };
+
+  const start = (svg, wait) => {
+    const move = MOVES[svg.dataset.draw] || {};
+    const p = parts(svg);
+    const own = (move.own || []).join('|');
+    const lines = [...svg.querySelectorAll('[pathLength]')].filter(el => {
+      const part = el.closest('[data-m]');
+      return !part || !own || !own.split('|').includes(part.dataset.m);
+    });
+    // Small drawings draw almost together; big ones (hundreds of lines) draw in order over about three seconds
+    const big = lines.length > 60;
+    const step = big ? 2400 / lines.length : Math.min(70, 800 / lines.length);
+    svg.classList.add('is-on');
+    // The parts of the drawing: colour blooms first, then the lines follow one another
+    lines.forEach((el, i) => {
+      const kind = el.getAttribute('class');
+      const at = wait + 120 + i * step;
+      if (kind === 'c' || kind === 'g') {
+        el.style.transformBox = 'fill-box';
+        el.style.transformOrigin = '50% 50%';
+        play(el, [{ fillOpacity: 0, transform: 'scale(.72)' }, { fillOpacity: 1, transform: 'none' }], i ? at : wait, 1100, OUT);
+        return;
+      }
+      if (!['l', 'r', 't'].includes(kind)) play(el, [{ fillOpacity: 0 }, { fillOpacity: 1 }], at, 450, 'ease-out');
+      if (['l', 'r', 'w', 'rw', 't'].includes(kind)) line(el, at, move.slow || (big ? 600 : 850));
+    });
+    if (move.arrive) move.arrive(p);
+    if (move.live) until(svg, move.live(p, wait + move.at));
+    else busy.add(svg);
+  };
+
+  root.classList.add('draws-ready');
+  const seen = new IntersectionObserver(entries => {
+    let wait = 0;
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      start(e.target, wait);
+      wait += 110;
+    });
+  }, { threshold: .35 });
+  drawings.forEach(d => seen.observe(d));
+
+  // With a mouse, the closing movement plays again
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    drawings.forEach(svg => {
+      const area = svg.closest('.hub-card__art, .q-card__front, .hero__side') || svg;
+      area.addEventListener('pointerenter', () => {
+        const move = MOVES[svg.dataset.draw];
+        if (move?.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
+      });
+    });
+  }
+})();

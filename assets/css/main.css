@@ -332,6 +332,11 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__card--day { background: var(--c, var(--yellow)); }
 .today__label { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 2.4vw, 32px); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .today__label::before { content: ""; width: 12px; height: 12px; background: var(--ink); }
+/* The verse card's top row: its label, and the name of the day when the day has one (Easter Sunday, Christmas Day) */
+.today__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.today__top .today__label { margin-bottom: 0; }
+.today__name { padding: 6px 10px; background: var(--ink); color: var(--white); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.today__name[hidden], .today__nav[hidden], .today__back[hidden] { display: none; }
 .today__card .verse { margin-block: auto; }
 .today__card .verse p { font-size: clamp(1.25rem, 1.08rem + .6vw, 1.5625rem); line-height: 1.42; }
 .today__card .verse footer { margin-top: 20px; }
@@ -343,6 +348,16 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__line { margin-top: 16px; font-size: 18px; line-height: 1.5; }
 .today .btn { align-self: start; margin-top: auto; }
 .today__line { margin-bottom: 28px; }
+/* Looking back: step to earlier days and forward again, under the two cards */
+.today__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: clamp(26px, 3vw, 40px); }
+.today__date { min-width: 22ch; text-align: center; font: 500 var(--fs-note) / 1.3 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.today .today__step { align-self: center; gap: 10px; min-height: 44px; margin-top: 0; background: var(--white); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.today .today__step:hover { background: var(--white); color: var(--ink); }
+.today .today__step:focus-visible { background: var(--ink); color: var(--white); }
+@media (hover: hover) and (pointer: fine) { .today .today__step:hover { background: var(--ink); color: var(--white); } }
+.today .today__step[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+.today__back { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ink); font: 400 1rem / 1.2 var(--f-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; touch-action: manipulation; }
+.today__back:hover { text-decoration-thickness: 2px; }
 
 /* A divider line between A word for today and the topic cards, as wide as the page content */
 .start { padding-top: 0; }
@@ -352,6 +367,29 @@ section[id] { scroll-margin-top: var(--hh); }
    while the covered card shrinks a little and dims (site.js sets --p from 0 to 1). On phones they are plain cards in a column. */
 .start > .wrap > h2, .start > .wrap > .band__lead { max-width: none; text-align: center; }
 .start > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+/* Line drawings (src/drawings/, written into the page by drawing() in build.py): one even line, one flat shape in the
+   topic's colour, one touch of red. src/js/drawings.js draws them once, when they come into view. */
+.draw { display: block; width: 100%; height: auto; overflow: visible; --line-w: 4; --pen: var(--ink); --paper: var(--white); --spot: var(--c, var(--yellow)); }
+.draw * { stroke-linecap: round; stroke-linejoin: round; }
+.draw :is(.l, .r) { fill: none; stroke: var(--pen); stroke-width: var(--line-w); }
+.draw :is(.w, .rw) { fill: var(--paper); stroke: var(--pen); stroke-width: var(--line-w); }
+.draw .m { fill: var(--panel, var(--paper)); }
+.draw :is(.c, .cf) { fill: var(--spot); }
+.draw :is(.r, .rw) { stroke: var(--red); }
+.draw .rf { fill: var(--red); }
+.draw .t { fill: none; stroke: var(--pen); stroke-opacity: .5; stroke-width: calc(var(--line-w) * .7); }
+.draw { --glow: var(--white); }
+.hero .draw { --pen: var(--white); --paper: var(--night); --spot: var(--yellow); --glow: var(--yellow); --line-w: 1.6; max-width: 560px; margin-inline: auto 0; }
+@media (width <= 900px) { .hero .draw { max-width: min(78%, 380px); margin-inline: auto; } }
+.hub-card__art--drawn { --panel: color-mix(in srgb, var(--c) 30%, var(--white)); display: grid; place-items: center; overflow: hidden; border-left: var(--border); }
+.hub-card__art--drawn .draw { width: min(96%, 520px); --line-w: 1.6; --paper: var(--panel); --glow: var(--c); }
+.q-card__icon { position: absolute; right: 18px; bottom: 16px; width: 16%; max-width: 70px; --line-w: 2; --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
+.draw [data-m="page"] { visibility: hidden; }
+/* Hidden until drawings.js draws them; if that script never arrives, they show after four seconds */
+.draws .draw:not(.is-on) { visibility: hidden; }
+.draws:not(.draws-ready) .draw { animation: draw-show 0s 4s forwards; }
+@keyframes draw-show { to { visibility: visible; } }
+
 .hub-grid { --card-h: 580px; max-width: 1100px; margin: clamp(28px, 3.5vw, 48px) auto 0; padding: 0; list-style: none; }
 .hub-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; border: var(--border); background: var(--c, var(--yellow)); color: var(--ink); }
 .hub-card + .hub-card { margin-top: 16px; }
@@ -373,6 +411,8 @@ section[id] { scroll-margin-top: var(--hh); }
 @media (width <= 800px) {
   .hub-card { grid-template-columns: 1fr; }
   .hub-card__art { order: -1; }
+  .hub-card__art--drawn { border-left: 0; border-bottom: var(--border); }
+  .hub-card__art--drawn .draw { width: auto; height: 86%; }
   @media (width > 560px) { .hub-card__art { aspect-ratio: 4 / 3; } }
 }
 @media (width > 800px) and (height >= 700px) {
@@ -432,6 +472,10 @@ section[id] { scroll-margin-top: var(--hh); }
 @media (width <= 700px) {
   .today__item { grid-template-columns: 1fr; }
   .today__arrow { align-self: auto; justify-self: center; width: 84px; height: 64px; margin: 26px 0; rotate: 90deg; }
+  .today__nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .today__date { grid-column: 1 / -1; order: -1; min-width: 0; }
+  .today .today__step { justify-content: center; }
+  .today__back { grid-column: 1 / -1; justify-self: center; }
 }
 @media (width <= 600px) {
   .q-grid { grid-template-columns: 1fr; }
@@ -443,9 +487,9 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 
 /* How we read the Bible here: a full-width photograph, darkened, with the three promises on it.
-   site.js (GSAP ScrollTrigger) opens the frame from 6% side margins to the full width and lets the picture settle from 118% as it comes up the screen. */
-.read__clip { position: relative; display: grid; min-height: min(88svh, 820px); overflow: hidden; background: var(--ink); color: var(--white); }
-.read__clip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+   site.js (--o, from 0 to 1) opens the frame from 6% side margins to the full width and lets the picture settle from 118% as it comes up the screen. */
+.read__clip { clip-path: inset(0 calc(6% * (1 - var(--o, 1)))); position: relative; display: grid; min-height: min(88svh, 820px); overflow: hidden; background: var(--ink); color: var(--white); }
+.read__clip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.18 - .18 * var(--o, 1))); transform-origin: 50% 50%; }
 .read__overlay { position: relative; display: flex; align-items: center; padding-block: clamp(72px, 9vw, 128px); background: linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .55) 55%, rgb(0 0 0 / .7)); }
 .read__inner { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); text-align: center; }
 .read h2 { max-width: 13ch; font-size: clamp(2.5rem, 1.2rem + 4.2vw, 70px); line-height: .98; color: var(--white); text-wrap: balance; }
