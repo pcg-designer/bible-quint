@@ -15,7 +15,7 @@
   --lime-green: #c4e456;
   --red: #b3001b;
   --green: #004e35;
-  --orchid: #d355ec;   /* the answer word in the home headline: the Faith pink made deeper; for large words only */
+  --orchid: #cc3ae9;   /* the answer word in the home headline: the Faith pink made deeper; for large words only */
   --night: #092332;
   --hub-emotions: #bbf452;
   --hub-character: #f0f66e;
@@ -303,7 +303,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
 .swap > .is-out { transform: translateY(-.3em); }
 /* The answer word has its own colour, never a block behind it and no line around it (user, 2026-12-21): on the paper opening
-   a deeper shade of the Faith pink, the lightest one that can still be read there at headline size; yellow on a dark opening.
+   a deeper shade of the Faith pink, easy to read there at headline size; yellow on a dark opening.
    Tried and turned down by the user: red (alarming), forest green (looks like the ink), lime and pale pink with an ink line. */
 .swap--god > span { color: var(--orchid); }
 .on-dark .swap--god > span { color: var(--yellow); }
