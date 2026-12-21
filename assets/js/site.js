@@ -81,14 +81,14 @@
   }
 })();
 
-// Home: the day's verse and question cards that turn over. Past days: the verses of the days before today.
+// Home: the day's verse and question cards that turn over. Verse of the Day: the same verse, and the days before it.
 (() => {
   document.documentElement.classList.add('js');
 
   // A word for today comes from one small file for each month, read for the visitor's own date.
   // If a file cannot be read, the words the page came with stay as they are.
   const two = n => String(n).padStart(2, '0');
-  const long = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' });
+  const part = { month: new Intl.DateTimeFormat('en', { month: 'long' }), weekday: new Intl.DateTimeFormat('en', { weekday: 'long' }) };
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const months = {};
   const entry = (from, d) => {
@@ -124,6 +124,10 @@
       const link = q('.today__card--day .btn');
       link.href = e.href;
       link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
+      // The day's verse may be longer or shorter than the one the page came with, which moves what is below it.
+      // A visitor who came for a place further down (View past days) is put back on it.
+      const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (place && !box.closest('section').contains(place) && performance.now() < 4000) place.scrollIntoView({ behavior: 'instant' });
     }).catch(() => {});
   }
 
@@ -143,7 +147,7 @@
     }, { threshold: .6 }).observe(arrow);
   }
 
-  // Verses from the past days: the page comes with the days before it was built; here each row gets the visitor's own days
+  // Verse of the Day page, the past days: the page comes with the days before it was built; here each row gets the visitor's own days
   const past = document.querySelector('.past__list[data-today]');
   if (past) {
     const rows = [...past.children];
@@ -153,9 +157,10 @@
       rows.forEach((row, i) => {
         const e = all[i], d = days[i];
         const q = fill(row, e, d);
-        const time = q('time');
-        time.dateTime = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-        time.textContent = long.format(d);
+        q('time').dateTime = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+        q('.cal__month').textContent = part.month.format(d);
+        q('.cal__day').textContent = d.getDate();
+        q('.cal__week').textContent = part.weekday.format(d);
         q('.past__topic').textContent = e.name;
         q('.past__line').textContent = e.line;
         const link = q('.past__go');
