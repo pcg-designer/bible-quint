@@ -56,10 +56,9 @@
 
   const make = d => {
     const w = d.word, v = d.verse, e = d.example, st = d.step;
-    const word = el('p', 'rs__word');
+    const word = el('p', `rs__word${[...w.w].length > 8 ? ' rs__word--long' : ''}`);
     word.lang = w.lang === 'Greek' ? 'grc-Latn' : 'hbo-Latn';
     word.append(el('i', '', w.w));
-    Object.assign(word.dataset, { disc: '0 0.45 1.18', ring: '0 0.45 1.42' });
     const note = el('p', 'rs__small', w.note);
     note.append(el('span', 'rs__strong', `${w.lang}, Strong\u2019s ${w.strong}`));
     const who = el('p', 'rs__who', e.name);
@@ -89,7 +88,11 @@
         : 'It moves on by itself. Scroll at your own pace, or press and hold to pause.')],
         { svg: d.scene, kind: 'scene', disc: '0.04 0 1.04', ring: '-0.26 0.14 0.62' }),
       screen('answer', 'The answer', [answer]),
-      screen('word', 'The word', [word, el('p', 'rs__mean', `\u201c${w.mean}\u201d`), note]),
+      (() => {   // the round shape is sized from the whole block (word, meaning, verses), so the words stay inside it
+        const ws = screen('word', 'The word', [word, el('p', `rs__mean${w.mean.length > 44 ? ' rs__mean--long' : ''}`, `\u201c${w.mean}\u201d`), note]);
+        Object.assign(ws.querySelector('.rs__text').dataset, { disc: '0 0 1.08', ring: '0 0 1.3', round: '' });
+        return ws;
+      })(),
       screen('verse', 'The verse', [v.lead && el('p', 'rs__lead', v.lead), verse],
         { svg: d.verseIcon, kind: 'icon', disc: '0 0 0.96', ring: '0.2 0.12 1.16' }),
       screen('example', 'From the Bible', [who, el('p', 'rs__mid', e.story), e.lesson && el('p', 'rs__small', e.lesson)]),
@@ -156,10 +159,35 @@
     for (let n = n0; n && n !== s; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
     return { x, y, w: n0.offsetWidth, h: n0.offsetHeight };
   };
+  // The smallest circle round every line of a block of words (centred on the block), measured without the scroll movement
+  const range = document.createRange();
+  const circle = (mark, s) => {
+    const keep = mark.style.transform;
+    mark.style.transform = 'none';
+    const sr = s.getBoundingClientRect(), tb = mark.getBoundingClientRect();
+    const cx = tb.left + tb.width / 2, cy = tb.top + tb.height / 2;
+    let r = 0;
+    for (const n of mark.children) {
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) {
+        r = Math.max(r, Math.hypot(Math.max(Math.abs(b.left - cx), Math.abs(b.right - cx)), Math.max(Math.abs(b.top - cy), Math.abs(b.bottom - cy))));
+      }
+    }
+    mark.style.transform = keep;
+    return { x: cx - sr.left, y: cy - sr.top, r };
+  };
+
   const put = (shape, s, kind) => {
     const mark = s.querySelector(`[data-${kind}]`), st = shape.style;
     if (!mark) { ['--cx', '--cy', '--d'].forEach(p => st.removeProperty(p)); return; }
     const [dx, dy, k] = mark.dataset[kind].split(' ').map(Number);
+    if ('round' in mark.dataset) {   // the word screen: the shape goes round the words themselves
+      const c = circle(mark, s), unit = Math.min(frame.clientWidth, frame.clientHeight);
+      st.setProperty('--cx', `${c.x}px`);
+      st.setProperty('--cy', `${c.y}px`);
+      st.setProperty('--d', Math.min((2 * c.r * k + 16) / unit, 1.4).toFixed(3));
+      return;
+    }
     const b = within(mark, s), unit = Math.min(frame.clientWidth, frame.clientHeight);
     const art = mark.classList.contains('rs__art');
     // Round a drawing, measure the drawing itself (its viewBox, fitted and centred in the box), not the box
@@ -180,7 +208,9 @@
     const t = s.querySelector('.rs__text');
     let z = 1;
     t.style.removeProperty('--z');
-    while (s.scrollHeight > s.clientHeight + 1 && z > .7) {
+    // and on the word screen, a little (never below .88) so the circle round the words stays near the frame's size
+    const big = () => 'round' in t.dataset && 2 * circle(t, s).r * 1.08 + 16 > Math.min(frame.clientWidth, frame.clientHeight) * .96;
+    while ((s.scrollHeight > s.clientHeight + 1 && z > .7) || (z > .88 && big())) {
       z = Math.round((z - .06) * 100) / 100;
       t.style.setProperty('--z', z);
     }
