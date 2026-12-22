@@ -85,7 +85,8 @@
     const keep = quote(`rs__verse rs__verse--close${words(d.close.text) > 26 ? ' rs__verse--longclose' : ''}`, d.close.text, d.close.ref);
 
     return [
-      screen('cover', d.hub, [el('p', 'rs__q', d.cover), el('p', 'rs__hint', 'It moves on by itself, or scroll at your own pace.')],
+      screen('cover', d.hub, [el('p', 'rs__q', d.cover), el('p', 'rs__hint', still.matches ? 'Scroll down at your own pace.'
+        : 'It moves on by itself. Scroll at your own pace, or press and hold to pause.')],
         { svg: d.scene, kind: 'scene', disc: '0.04 0 1.04', ring: '-0.26 0.14 0.62' }),
       screen('answer', 'The answer', [answer]),
       screen('word', 'The word', [word, el('p', 'rs__mean', `\u201c${w.mean}\u201d`), note]),
