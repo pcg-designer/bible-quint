@@ -15,7 +15,7 @@
   const disc = reel.querySelector('.reel__shape'), ring = reel.querySelector('.reel__ring');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let slides = [], parts = [], now = -1, paused = false, held = false, pushed = false, opener = null, shutting = 0;
-  let current = '', seen = null, tick = 0;
+  let current = '', seen = null, tick = 0, shown = null;
   const drawings = new Map();
 
   reel.classList.add('is-live');
@@ -124,6 +124,7 @@
   };
 
   const fill = d => {
+    shown = d;
     if (seen) seen.disconnect();
     track.replaceChildren(...make(d));
     slides = [...track.querySelectorAll('.rs')];
@@ -237,6 +238,91 @@
     drawIn(s);
   };
 
+  // ---------- Sharing: the verse to keep as a picture, with the link to this quick look ----------
+  const shareBtn = reel.querySelector('.reel__share'), sheet = reel.querySelector('.reel__sheet');
+  const said = reel.querySelector('.reel__said');
+  const logo = new Image();
+  logo.src = `${base}assets/brand/logo/logo.svg`;
+  const link = () => `${location.origin}${location.pathname}#quick-look/${current}`;
+  const lines = (x, text, max) => text.split(' ').reduce((out, w) => {
+    const t = out.length ? `${out[out.length - 1]} ${w}` : w;
+    if (out.length && x.measureText(t).width > max) out.push(w); else if (out.length) out[out.length - 1] = t; else out.push(w);
+    return out;
+  }, []);
+  // 1080 by 1350 (4:5): the topic's colour, the verse in the heading font, the white round shape of the reel's last screen
+  const picture = async d => {
+    await Promise.all(['500 64px "League Spartan"', '500 30px Prompt', '400 30px Prompt'].map(f => document.fonts.load(f))).catch(() => {});
+    if (!logo.complete) await new Promise(r => { logo.onload = logo.onerror = r; });
+    const W = 1080, H = 1350, pad = 96, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    x.fillStyle = d.color; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#ffffff'; x.beginPath(); x.arc(W - 30, H - 30, 350, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2; x.beginPath(); x.arc(W - 30, H - 30, 460, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = '#171618';
+    x.fillRect(pad, 147, 44, 2);
+    x.font = '500 26px Prompt';
+    x.fillText('A VERSE TO KEEP', pad + 64, 157);
+    const n = d.close.text.split(/\s+/).length, size = n > 45 ? 50 : n > 28 ? 58 : 70;
+    x.font = `500 ${size}px "League Spartan"`;
+    let y = 250 + size;
+    lines(x, `\u201c${d.close.text}\u201d`, W - pad * 2).forEach(l => { x.fillText(l, pad, y); y += Math.round(size * 1.16); });
+    x.font = '500 32px Prompt';
+    x.fillText(d.close.ref, pad, y + 24);
+    if (logo.naturalWidth) x.drawImage(logo, pad, H - 176, 330, 330 * 122.2 / 671.3);
+    x.font = '400 28px Prompt';
+    x.fillText('biblequint.com', pad, H - 84);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  };
+  const file = async () => {
+    const blob = await picture(shown);
+    return blob && new File([blob], `bible-quint-${current}.png`, { type: 'image/png' });
+  };
+  const showSheet = on => {
+    sheet.hidden = !on;
+    shareBtn.setAttribute('aria-expanded', String(on));
+    if (on) sheet.querySelector('button').focus();
+  };
+  shareBtn.addEventListener('click', async () => {
+    if (!shown) return;
+    setPause(true);
+    if (!sheet.hidden) { showSheet(false); return; }
+    // On a phone: the phone's own share sheet, with the picture where it can take one
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        const f = await file();
+        if (f && navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: shown.title, text: `${shown.cover} ${link()}` });
+        else await navigator.share({ title: shown.title, text: shown.cover, url: link() });
+        return;
+      } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    showSheet(true);
+  });
+  sheet.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-copy')) {
+      try { await navigator.clipboard.writeText(link()); said.textContent = 'Link copied'; } catch (err) { said.textContent = link(); }
+      b.textContent = 'Link copied';
+      setTimeout(() => { b.textContent = 'Copy the link'; }, 1800);
+      return;
+    }
+    const f = await file();
+    if (!f) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(f);
+    a.download = f.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    said.textContent = 'Picture saved';
+    showSheet(false);
+    shareBtn.focus();
+  });
+  reel.addEventListener('keydown', e => {   // Escape closes the share panel first, then the reel
+    if (e.key === 'Escape' && !sheet.hidden) { e.stopImmediatePropagation(); showSheet(false); shareBtn.focus(); }
+  }, true);
+  frame.addEventListener('pointerdown', e => { if (!sheet.hidden && !sheet.contains(e.target) && !shareBtn.contains(e.target)) showSheet(false); });
+
   // A bar that has filled moves the reel on
   reel.addEventListener('animationend', e => {
     if (bars[now] && e.target.parentElement === bars[now]) go(now + 1);
@@ -263,6 +349,7 @@
       current = slug;
       fill(d);
     }
+    if (!sheet.hidden) showSheet(false);
     if (reel.hidden) opener = document.activeElement;
     reel.hidden = false;
     html.classList.add('reel-open');
@@ -277,6 +364,7 @@
 
   const close = fromHistory => {
     if (reel.hidden || shutting) return;
+    if (!sheet.hidden) showSheet(false);
     const done = () => {
       shutting = 0;
       reel.hidden = true;
