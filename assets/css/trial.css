@@ -196,6 +196,7 @@
 }
 .cover__play svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
 .cover:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cover { transition: transform .16s var(--ease); }
 .cover:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) {
   .cover { transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
