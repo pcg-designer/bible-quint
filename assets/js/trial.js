@@ -8,7 +8,7 @@
   if (!reel) return;
   const base = reel.dataset.base || '/';
   const html = document.documentElement;
-  const frame = reel.querySelector('.reel__frame');
+  const frame = reel.querySelector('.reel__frame'), dim = reel.querySelector('.reel__dim');
   const track = reel.querySelector('.reel__track');
   const bars = [...reel.querySelectorAll('.reel__bar')];
   const pauseBtn = reel.querySelector('.reel__pause');
@@ -431,35 +431,36 @@
   let pull = null;
   track.addEventListener('touchstart', e => {
     pull = e.touches.length === 1 && track.scrollTop <= 2
-      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, t: performance.now(), v: 0, on: false } : null;
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, t0: performance.now(), h: 0, on: false } : null;
   }, { passive: true });
   track.addEventListener('touchmove', e => {
     if (!pull) return;
     const t = e.touches[0], dy = t.clientY - pull.y, dx = t.clientX - pull.x;
     if (!pull.on) {
-      if (dy > 10 && dy > Math.abs(dx) * 1.5 && track.scrollTop <= 0) { pull.on = true; frame.style.transition = 'none'; }
+      if (dy > 10 && dy > Math.abs(dx) * 1.5 && track.scrollTop <= 0) {
+        pull.on = true; pull.h = frame.offsetHeight; pull.t0 = performance.now();   // measured once, not on every move
+        frame.style.transition = dim.style.transition = 'none';
+      }
       else { if (dy < -4 || Math.abs(dx) > 10) pull = null; return; }
     }
     e.preventDefault();
-    const at = performance.now();
-    pull.v = (dy - pull.dy) / Math.max(1, at - pull.t);
     pull.dy = dy;
-    pull.t = at;
     const y = Math.max(0, dy);
     frame.style.transform = `translateY(${y}px) scale(${1 - Math.min(y / 4000, .04)})`;
-    reel.style.setProperty('--pull', Math.min(y / (frame.offsetHeight * .7), 1).toFixed(3));
+    dim.style.opacity = (1 - Math.min(y / (pull.h * .7), 1) * .56).toFixed(3);   // the page behind shows through as the box goes
   }, { passive: false });
   const letGo = () => {
     const p = pull;
     pull = null;
     if (!p || !p.on) return;
-    frame.style.transition = '';
-    if (p.dy > frame.offsetHeight * .2 || (p.v > .5 && p.dy > 40)) {
-      frame.style.transform = `translateY(${Math.round(p.dy + frame.offsetHeight * .25)}px) scale(.96)`;
+    frame.style.transition = dim.style.transition = '';
+    const speed = p.dy / Math.max(1, performance.now() - p.t0);   // over the whole pull: a quick flick is enough
+    if (p.dy > p.h * .2 || (speed > .11 && p.dy > 40)) {
+      frame.style.transform = `translateY(${Math.round(p.dy + p.h * .25)}px) scale(.96)`;
       close(false);
     } else {
       frame.style.transform = '';
-      reel.style.removeProperty('--pull');
+      dim.style.removeProperty('opacity');   // fades back with the box
     }
   };
   track.addEventListener('touchend', letGo);
@@ -510,7 +511,7 @@
       reel.hidden = true;
       reel.classList.remove('is-closing');
       frame.style.removeProperty('transform');   // after a pull down
-      reel.style.removeProperty('--pull');
+      dim.style.removeProperty('opacity');
       reel.classList.remove('is-from');
       frame.style.removeProperty('--ox');
       frame.style.removeProperty('--oy');
@@ -526,7 +527,7 @@
     else if (location.hash.startsWith('#quick-look')) history.replaceState(null, '', location.pathname + location.search);
   };
   // A click on the dimmed page around the box closes it
-  reel.addEventListener('click', e => { if (e.target === reel) close(false); });
+  reel.addEventListener('click', e => { if (e.target === reel || e.target === dim) close(false); });
   reel.querySelector('.reel__close').addEventListener('click', () => close(false));
 
   document.addEventListener('click', async e => {
