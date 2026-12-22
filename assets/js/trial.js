@@ -12,7 +12,7 @@
   const bars = [...reel.querySelectorAll('.reel__bar')];
   const pauseBtn = reel.querySelector('.reel__pause');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let now = -1, paused = false, held = false, pushed = false, opener = null;
+  let now = -1, paused = false, held = false, pushed = false, opener = null, shutting = 0;
 
   reel.classList.add('is-live');
 
@@ -21,17 +21,53 @@
     track.scrollTo({ top: slides[i].offsetTop, behavior: jump || still.matches ? 'auto' : 'smooth' });
   };
 
-  // The shape sits behind the drawing on a screen that has one, or behind the part marked data-shape;
-  // otherwise trial.css places it for that colour
-  const place = s => {
-    const art = s.querySelector('.rs__art'), mark = art || s.querySelector('[data-shape]'), st = frame.style;
-    if (!mark) { ['--x', '--y', '--s'].forEach(p => st.removeProperty(p)); return; }
-    const W = frame.clientWidth, box = mark.getBoundingClientRect(), at = s.getBoundingClientRect();
-    const d = art ? Math.min(box.width, box.height) * .96 : Math.min(W * .92, Math.max(box.width, box.height) * 1.25);
-    st.setProperty('--x', `${box.left - at.left + box.width / 2 - W / 2}px`);
-    st.setProperty('--y', `${box.top - at.top + box.height / 2 - W / 2}px`);
-    st.setProperty('--s', (d / W).toFixed(3));
+  // The two shapes (a filled disc and a thin ring) move to a new place for every screen. Round a drawing, or round a part
+  // marked data-disc / data-ring ("across down size", parts of that box), trial.js works the place out; otherwise trial.css
+  // places them for that colour. Measured with offsets, so the movement of a screen in flight does not throw them off.
+  const disc = reel.querySelector('.reel__shape'), ring = reel.querySelector('.reel__ring');
+  const within = (el, s) => {
+    let x = 0, y = 0;
+    for (let n = el; n && n !== s; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
   };
+  const put = (shape, s, kind) => {
+    const mark = s.querySelector(`[data-${kind}]`), st = shape.style;
+    if (!mark) { ['--cx', '--cy', '--d'].forEach(p => st.removeProperty(p)); return; }
+    const [dx, dy, k] = mark.dataset[kind].split(' ').map(Number);
+    const b = within(mark, s), unit = Math.min(frame.clientWidth, frame.clientHeight);
+    const size = (mark.classList.contains('rs__art') ? Math.min(b.w, b.h) : Math.max(b.w, b.h)) * k;
+    st.setProperty('--cx', `${b.x + b.w / 2 + dx * b.w}px`);
+    st.setProperty('--cy', `${b.y + b.h / 2 + dy * b.h}px`);
+    st.setProperty('--d', Math.min(size / unit, 1.3).toFixed(3));
+  };
+  const place = s => { put(disc, s, 'disc'); put(ring, s, 'ring'); };
+
+  // As a screen is scrolled, its drawing and words move at their own pace: a screen that leaves lags behind, shrinks
+  // and fades under the next; a screen that arrives brings its drawing first and its words a beat later.
+  const parts = slides.map(s => ({ s, art: s.querySelector('.rs__art'), text: s.querySelector('.rs__text'), moved: false }));
+  let tick = 0;
+  const depth = () => {
+    tick = 0;
+    const H = track.clientHeight, top = track.scrollTop;
+    parts.forEach(o => {
+      const p = (o.s.offsetTop - top) / H;
+      const set = (el, y, sc, op) => { if (el) { el.style.transform = `translateY(${y}px) scale(${sc})`; el.style.opacity = op; } };
+      if (Math.abs(p) >= 1 || Math.abs(p) < .002) {
+        if (o.moved) { [o.art, o.text].forEach(el => { if (el) { el.style.transform = ''; el.style.opacity = ''; } }); o.moved = false; }
+        return;
+      }
+      o.moved = true;
+      if (p < 0) {
+        const q = -p;
+        set(o.text, q * H * .42, 1 - q * .06, Math.max(0, 1 - q * 1.7).toFixed(3));
+        set(o.art, q * H * .34, 1 - q * .14, Math.max(0, 1 - q * 1.5).toFixed(3));
+      } else {
+        set(o.text, p * H * .24, 1, Math.max(0, 1 - p * 1.3).toFixed(3));
+        set(o.art, p * H * .1, 1 - p * .1, Math.max(0, 1 - p * .9).toFixed(3));
+      }
+    });
+  };
+  track.addEventListener('scroll', () => { if (!still.matches && !tick) tick = requestAnimationFrame(depth); }, { passive: true });
 
   const setPause = p => {
     paused = p;
@@ -85,7 +121,8 @@
   reel.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(now + +b.dataset.go)));
 
   const open = push => {
-    if (!reel.hidden) return;
+    if (!reel.hidden && !shutting) return;
+    if (shutting) { clearTimeout(shutting); shutting = 0; reel.classList.remove('is-closing'); }
     opener = document.activeElement;
     reel.hidden = false;
     html.classList.add('reel-open');
@@ -98,15 +135,24 @@
   };
 
   const close = fromHistory => {
-    if (reel.hidden) return;
-    reel.hidden = true;
-    html.classList.remove('reel-open');
-    bars.forEach(b => b.classList.remove('now', 'done'));
+    if (reel.hidden || shutting) return;
+    const done = () => {
+      shutting = 0;
+      reel.hidden = true;
+      reel.classList.remove('is-closing');
+      html.classList.remove('reel-open');
+      bars.forEach(b => b.classList.remove('now', 'done'));
+    };
+    reel.classList.add('is-paused');
+    if (still.matches) done();
+    else { reel.classList.add('is-closing'); shutting = setTimeout(done, 230); }
     if (opener && opener.focus) opener.focus({ preventScroll: true });
     if (fromHistory) { pushed = false; return; }
     if (pushed) { pushed = false; history.back(); }
     else if (location.hash === '#quick-look') history.replaceState(null, '', location.pathname + location.search);
   };
+  // A click on the dimmed page around the box closes it
+  reel.addEventListener('click', e => { if (e.target === reel) close(false); });
 
   document.querySelectorAll('[data-open-reel]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
@@ -123,6 +169,7 @@
     if (reel.hidden || now < 0) return;
     track.scrollTop = slides[now].offsetTop;
     place(slides[now]);
+    depth();
   });
 
   reel.addEventListener('keydown', e => {
