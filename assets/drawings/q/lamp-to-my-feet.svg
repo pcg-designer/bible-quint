@@ -1,0 +1,18 @@
+<svg class="draw " data-draw="lamp-to-my-feet" aria-hidden="true" focusable="false" viewBox="0 20 120 140">
+<radialGradient id="glow-lamp"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".9"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-lamp)" cx="86" cy="60" rx="40" ry="34"/>
+<ellipse class="g" pathLength="1" fill="url(#glow-lamp)" cx="84" cy="116" rx="34" ry="40" opacity=".55"/>
+<path class="l" pathLength="1" d="M88 32V25"/>
+<path class="l" pathLength="1" d="M99 36L103.5 31.5"/>
+<path class="l" pathLength="1" d="M77 36L72.5 31.5"/>
+<path class="t" pathLength="1" d="M4 88C22 85.5 50 85 83 85M93 85C100 85 106 85.5 116 87"/>
+<path class="l" pathLength="1" d="M83 85C78 94 89 101 81 111C71 122 47 138 24 158"/>
+<path class="l" pathLength="1" d="M93 85C92 94 103 102 96 113C89 124 90 141 106 158"/>
+<path class="t" pathLength="1" d="M14 120L16 115L18 120M21 121.5L22.5 117.5L24.5 121.5M36 102L37.5 98L39.5 102M104 104L106 99L108 104M110 106L111.5 102L113.5 106"/>
+<path class="w" pathLength="1" d="M26 66C26 57 38 53 52 53C66 53 76 57 78 63L88 61.5C92 61 94 64 92.5 67C91 69.6 88 70.6 84 70.6H76C72 76.5 62 79 52 79C38 79 26 75 26 66Z"/>
+<path class="l" pathLength="1" d="M27 63C20 61 17 65 19 69C21 72 25 72 27 70"/>
+<path class="l" pathLength="1" d="M41 78C43 82.5 47 84.5 52 84.5C57 84.5 61 82.5 63 78"/>
+<path class="t" pathLength="1" d="M46 57.5A6 2 0 1 0 58 57.5A6 2 0 1 0 46 57.5"/>
+<path class="t" pathLength="1" d="M34 69C42 72 60 72.5 72 69"/>
+<path class="rf" pathLength="1" data-m="flame" d="M88 60.5C83.5 56 84 49 88 42C92 49 92.5 56 88 60.5Z"/>
+</svg>
