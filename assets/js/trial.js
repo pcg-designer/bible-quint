@@ -45,9 +45,11 @@
     return s;
   };
 
+  // A verse in quotation marks, unless it has its own (the WEB marks speech): then exactly as the WEB prints it
+  const marked = text => (/[\u201c\u201d]/.test(text) ? text : `\u201c${text}\u201d`);
   const quote = (cls, text, ref) => {
     const q = el('blockquote', cls);
-    q.append(el('p', '', `\u201c${text}\u201d`));
+    q.append(el('p', '', marked(text)));
     const f = el('footer');
     f.append(el('cite', '', ref));
     q.append(f);
@@ -304,7 +306,23 @@
     if (out.length && x.measureText(t).width > max) out.push(w); else if (out.length) out[out.length - 1] = t; else out.push(w);
     return out;
   }, []);
-  // 1080 by 1350 (4:5): the topic's colour, the verse in the heading font, the white round shape of the reel's last screen
+  // The topic's Bible scene as a picture for the canvas: the page's line styles written into the drawing itself
+  const sceneImage = async (name, spot) => {
+    let t = await svgText(name);
+    if (!t) return null;
+    const css = '*{stroke-linecap:round;stroke-linejoin:round}.l,.r{fill:none;stroke:#171618;stroke-width:2.3}'
+      + '.w,.rw{fill:#fff;stroke:#171618;stroke-width:2.3}.m{fill:#fff}.c,.cf{fill:' + spot + '}.r,.rw{stroke:#b3001b}.rf{fill:#b3001b}'
+      + '.t{fill:none;stroke:#171618;stroke-opacity:.5;stroke-width:1.6}.k{fill:#171618}.g{display:none}';
+    t = t.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/>/, `><style>${css}</style>`);
+    const url = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' }));
+    const img = new Image();
+    await new Promise(r => { img.onload = img.onerror = r; img.src = url; });
+    URL.revokeObjectURL(url);
+    return img.naturalWidth ? img : null;
+  };
+
+  // 1080 by 1350 (4:5): the topic's colour, the verse in the heading font, and the white round shape with the topic's
+  // Bible scene in it (as on the reel's first screen) when the verse leaves room for it
   const picture = async d => {
     await Promise.all(['500 64px "League Spartan"', '500 30px Prompt', '400 30px Prompt'].map(f => document.fonts.load(f))).catch(() => {});
     if (!logo.complete) await new Promise(r => { logo.onload = logo.onerror = r; });
@@ -312,16 +330,30 @@
     c.width = W; c.height = H;
     const x = c.getContext('2d');
     x.fillStyle = d.color; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#ffffff'; x.beginPath(); x.arc(W - 30, H - 30, 350, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2; x.beginPath(); x.arc(W - 30, H - 30, 460, 0, Math.PI * 2); x.stroke();
+    const n = d.close.text.split(/\s+/).length, size = n > 45 ? 50 : n > 28 ? 58 : 70;
+    x.font = `500 ${size}px "League Spartan"`;
+    const rows = lines(x, marked(d.close.text), W - pad * 2);
+    const end = 250 + size + rows.length * Math.round(size * 1.16) + 24;   // the foot of the reference
+    const r = Math.min(260, (H - 56 - (end + 56)) / 2);   // room left for the round shape, bottom right
+    const art = r >= 170 && await sceneImage(d.scene, d.color);
+    if (art) {
+      const cx = W - 78 - r, cy = H - 56 - r, side = 2 * r / 1.04;
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2;
+      x.beginPath(); x.arc(cx - side * .26, cy + side * .14, side * .31, 0, Math.PI * 2); x.stroke();
+      const h = side * art.naturalHeight / art.naturalWidth;
+      x.drawImage(art, cx - side / 2 - side * .04, cy - h / 2, side, h);
+    } else {
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(W - 30, H - 30, 350, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2; x.beginPath(); x.arc(W - 30, H - 30, 460, 0, Math.PI * 2); x.stroke();
+    }
     x.fillStyle = '#171618';
     x.fillRect(pad, 147, 44, 2);
     x.font = '500 26px Prompt';
     x.fillText('A VERSE TO KEEP', pad + 64, 157);
-    const n = d.close.text.split(/\s+/).length, size = n > 45 ? 50 : n > 28 ? 58 : 70;
     x.font = `500 ${size}px "League Spartan"`;
     let y = 250 + size;
-    lines(x, `\u201c${d.close.text}\u201d`, W - pad * 2).forEach(l => { x.fillText(l, pad, y); y += Math.round(size * 1.16); });
+    rows.forEach(l => { x.fillText(l, pad, y); y += Math.round(size * 1.16); });
     x.font = '500 32px Prompt';
     x.fillText(d.close.ref, pad, y + 24);
     if (logo.naturalWidth) x.drawImage(logo, pad, H - 176, 330, 330 * 122.2 / 671.3);
