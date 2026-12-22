@@ -79,12 +79,25 @@
       end.append(nx);
     }
 
-    const answer = el('p', `rs__big${words(d.answer) > 42 ? ' rs__big--long' : ''}`, d.answer);
+    // The answer: words quoted from Scripture get a highlighter stroke in the topic colour once the text is in
+    const answer = el('p', `rs__big${words(d.answer) > 42 ? ' rs__big--long' : ''}`);
+    d.answer.split(/(\u201c[^\u201d]+\u201d)/).forEach((bit, i) => answer.append(i % 2 ? el('mark', 'rs__mark', bit) : bit));
+    // The question comes in word by word (read out whole: the pieces are hidden from screen readers)
+    const q = el('p', 'rs__q');
+    const said = el('span', 'rs__words');
+    said.setAttribute('aria-hidden', 'true');
+    d.cover.split(' ').forEach((t, i) => {
+      if (i) said.append(' ');
+      const w = el('span', 'rs__w', t);
+      w.style.setProperty('--i', i);
+      said.append(w);
+    });
+    q.append(el('span', 'visually-hidden', d.cover), said);
     const verse = quote(`rs__verse${words(v.text) > 48 ? ' rs__verse--long' : ''}`, v.text, v.ref);
     const keep = quote(`rs__verse rs__verse--close${words(d.close.text) > 26 ? ' rs__verse--longclose' : ''}`, d.close.text, d.close.ref);
 
     return [
-      screen('cover', d.hub, [el('p', 'rs__q', d.cover), el('p', 'rs__hint', still.matches ? 'Scroll down at your own pace.'
+      screen('cover', d.hub, [q, el('p', 'rs__hint', still.matches ? 'Scroll down at your own pace.'
         : 'It moves on by itself. Scroll at your own pace, or press and hold to pause.')],
         { svg: d.scene, kind: 'scene', disc: '0.04 0 1.04', ring: '-0.26 0.14 0.62' }),
       screen('answer', 'The answer', [answer]),
