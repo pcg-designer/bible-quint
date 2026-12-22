@@ -1,0 +1,14 @@
+<svg class="draw " data-draw="stone-with-a-new-shoot" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-shoot"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-shoot)" cx="62" cy="50" rx="44" ry="38"/>
+<path class="w" pathLength="1" d="M12 103L19 85L34 73L52 67L63 65L75 67L93 73L105 87L109 103Z"/>
+<path class="l" pathLength="1" d="M63 65L59 74L65 82L60 92L63 103"/>
+<path class="t" pathLength="1" d="M34 73L41 88L30 103M93 73L86 89L97 103M52 67L48 78M75 67L80 79"/>
+<g data-m="shoot">
+<path class="l" pathLength="1" d="M63 65C63 55 61 47 63 35"/>
+<path class="rw" pathLength="1" d="M62 51C53 50 45 44 42 35C52 34 59 41 62 51Z"/>
+<path class="w" pathLength="1" d="M63 43C68 36 77 31 86 32C83 41 73 45 63 43Z"/>
+<path class="t" pathLength="1" d="M60 48C55 45 50 41 47 38M66 41C72 38 77 36 81 35"/>
+</g>
+<path class="t" pathLength="1" d="M4 103H116"/>
+</svg>
