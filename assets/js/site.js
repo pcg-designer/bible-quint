@@ -279,23 +279,6 @@
     });
   }
 
-  // How we read the Bible here: as the photograph comes up the screen, its frame opens from 6% side margins
-  // to the full width and the picture settles from 118% to its own size (--o goes from 0 to 1 with the scroll).
-  // Readers who ask for less motion get the photograph still and full width.
-  const read = document.querySelector('.read__clip');
-  if (read && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let waiting = false;
-    const open = () => {
-      waiting = false;
-      const vh = window.innerHeight;
-      read.style.setProperty('--o', Math.min(1, Math.max(0, (vh - read.getBoundingClientRect().top) / (vh * .85))).toFixed(4));
-    };
-    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(open); } };
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    open();
-  }
-
   document.querySelectorAll('.q-card').forEach(card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');

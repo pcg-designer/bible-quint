@@ -595,6 +595,29 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 
 
+/* How we read the Bible here (user, 2026-12-22, tried on /trial/ first; replaced the photo section): on night blue, as the old home opening.
+   The heading and intro centred on top; below, the lamp drawing (Psalm 119:105) as tall as the box beside it, and the box only as wide as its longest line. */
+.promise { padding-block: var(--section); background: var(--night); color: var(--white); }
+.promise :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.promise__head { max-width: 900px; margin-inline: auto; text-align: center; }
+.promise h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.02; color: var(--white); text-wrap: balance; }
+.promise__head > p { max-width: 860px; margin: 12px auto 0; font-size: 1.0625rem; line-height: 1.6; color: rgb(255 255 255 / .82); text-wrap: pretty; }
+.promise__inner { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(760px); gap: 16px; margin-top: clamp(24px, 3.5vw, 44px); }
+.promise__art { position: relative; min-height: 240px; }
+.promise__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --pen: var(--white); --paper: var(--night); --spot: var(--yellow); --glow: rgb(255 255 255 / .16); --line-w: .9; }
+.promise__card { padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
+.promise__label { font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.promise__list { margin-top: 4px; padding: 0; list-style: none; }
+.promise__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 14px; padding-block: 13px; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.promise__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.promise__tick { width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.promise__list h3 { font: 500 var(--fs-h5) / 1.25 var(--f-display); letter-spacing: -.01em; color: var(--white); }
+.promise__list p { margin-top: 4px; font-size: .875rem; line-height: 1.5; color: rgb(255 255 255 / .72); }
+@media (width <= 900px) {
+  .promise__inner { grid-template-columns: 1fr; }
+  .promise__art { min-height: 0; aspect-ratio: 120 / 140; width: 100%; max-width: 320px; margin-inline: auto; }
+}
+
 .closing { background: var(--hub-daily-living); padding-block: clamp(64px, 9vw, 128px); }
 .closing .btn { margin-top: clamp(28px, 3vw, 40px); }
 
@@ -624,19 +647,6 @@ section[id] { scroll-margin-top: var(--hh); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
-
-/* How we read the Bible here: a full-width photograph, darkened, with the three promises on it.
-   site.js (--o, from 0 to 1) opens the frame from 6% side margins to the full width and lets the picture settle from 118% as it comes up the screen. */
-.read__clip { clip-path: inset(0 calc(6% * (1 - var(--o, 1)))); position: relative; display: grid; min-height: min(88svh, 820px); overflow: hidden; background: var(--ink); color: var(--white); }
-.read__clip > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.18 - .18 * var(--o, 1))); transform-origin: 50% 50%; }
-.read__overlay { position: relative; display: flex; align-items: center; padding-block: clamp(72px, 9vw, 128px); background: linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .55) 55%, rgb(0 0 0 / .7)); }
-.read__inner { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); text-align: center; }
-.read h2 { max-width: 13ch; font-size: clamp(2.5rem, 1.2rem + 4.2vw, 70px); line-height: .98; color: var(--white); text-wrap: balance; }
-.read__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 48px); width: 100%; max-width: 1100px; padding: 0; list-style: none; text-align: left; }
-.read__list li { padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .6); }
-.read__list h3 { font: 500 var(--fs-h5) / 1.3 var(--f-sans); text-transform: none; letter-spacing: 0; color: var(--white); }
-.read__list p { margin-top: 8px; max-width: 36ch; font-size: 1rem; line-height: 1.6; }
-@media (width <= 800px) { .read__list { grid-template-columns: 1fr; } }
 
 /* ---------- Study and hub pages (launch, 2026-12-22): words from publish/, page from build/studies.py ---------- */
 .study-top { background: var(--hub); border-bottom: var(--border); padding-block: clamp(28px, 4.5vw, 64px) clamp(36px, 5vw, 72px); }
