@@ -363,6 +363,24 @@
     return n;
   };
   const getJSON = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
+
+  // The topic's Bible scene on each card, as on the reel's first screen. Put in when the card is next up, drawn when it
+  // comes to the top, taken out once answered (each copy gets its own id for the glow, so no two clash).
+  const scenes = new Map();
+  const scene = name => {
+    if (!scenes.has(name)) scenes.set(name, fetch(`${base}assets/drawings/q/${name}.svg`).then(r => (r.ok ? r.text() : '')).catch(() => ''));
+    return scenes.get(name);
+  };
+  const dress = async (li, top) => {
+    const art = li.querySelector('.ci__art');
+    if (!art.firstElementChild && !art.dataset.wait) {
+      art.dataset.wait = '1';
+      const t = (await scene(info[cards[li.dataset.i].slug].scene)).replace(/(id="|url\(#)glow-/g, `$1glow-c${li.dataset.i}-`);
+      art.innerHTML = t;
+    }
+    const svg = art.querySelector('svg');
+    if (top && svg && !svg.dataset.drawn && window.bqDraw) { svg.dataset.drawn = '1'; window.bqDraw(svg); }
+  };
   const key = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   const load = async () => {
@@ -383,7 +401,9 @@
     deck.replaceChildren(...cards.map((c, i) => {
       const li = el('li', 'ci__card');
       li.style.setProperty('--c', info[c.slug].color);
-      li.append(el('p', 'ci__ask', 'Is this you today?'), el('p', 'ci__moment', c.text),
+      const art = el('div', 'ci__art');
+      art.setAttribute('aria-hidden', 'true');
+      li.append(el('p', 'ci__ask', 'Is this you today?'), art, el('p', 'ci__moment', c.text),
         el('span', 'ci__tag ci__tag--yes', 'That\u2019s me'), el('span', 'ci__tag ci__tag--no', 'Not today'));
       li.querySelectorAll('.ci__tag').forEach(t => t.setAttribute('aria-hidden', 'true'));
       li.dataset.i = i;
@@ -405,6 +425,8 @@
       li.classList.toggle('is-top', k === 0);
       li.hidden = k < -1 || k > 2;   // the card just answered stays until it has flown off
       li.setAttribute('aria-hidden', String(k !== 0));
+      if (k === 0 || k === 1) dress(li, k === 0).then(() => { if (li.classList.contains('is-top')) dress(li, true); });
+      else if (k < -1) li.querySelector('.ci__art').replaceChildren();
     });
     sets.forEach((s, k) => {
       const inSet = cards.map((c, i) => [c, i]).filter(([c]) => c.set === k);

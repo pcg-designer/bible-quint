@@ -30,11 +30,14 @@
   transition: transform .45s var(--ease), opacity .35s var(--ease);
 }
 .ci__card { overflow: hidden; }
-.ci__card::before {   /* the same round shape as the quick look, half off the card */
-  content: ""; position: absolute; top: -18%; right: -22%; width: 78%; aspect-ratio: 1; border-radius: 50%;
-  background: var(--white); opacity: .55; pointer-events: none;
+.ci__card { container-type: inline-size; }
+.ci__card::before {   /* the white round shape of the reel's first screen, with the topic's Bible scene in it */
+  content: ""; position: absolute; top: 15%; left: 50%; width: 54%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--white); translate: -50% 0; pointer-events: none;
 }
-.ci__card::after { content: ""; position: absolute; top: 16%; right: 12%; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); pointer-events: none; }
+.ci__card::after { content: ""; position: absolute; top: 11%; left: 12%; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); pointer-events: none; }
+.ci__art { position: absolute; top: 13%; left: 50%; width: 62%; aspect-ratio: 1; translate: -50% 0; pointer-events: none; }
+.ci__art svg { width: 100%; height: 100%; --pen: var(--ink); --paper: var(--white); --spot: var(--c); --glow: var(--white); --line-w: 1.7; }
 .ci__ask { position: relative; }
 .ci__card:not(.is-top) .ci__ask, .ci__card:not(.is-top) .ci__moment { opacity: 0; }
 .ci__card:active { cursor: grabbing; }
@@ -42,7 +45,7 @@
 .ci__card.is-yes { transform: translateX(135%) rotate(16deg); opacity: 0; transition-duration: .4s, .4s; }
 .ci__card.is-no  { transform: translateX(-135%) rotate(-16deg); opacity: 0; transition-duration: .4s, .4s; }
 .ci__ask { font: 500 12px / 1.4 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; transition: opacity .3s var(--ease); }
-.ci__moment { position: relative; font: 500 clamp(26px, 7vw, 34px) / 1.14 var(--f-display); letter-spacing: -.01em; text-wrap: pretty; transition: opacity .3s var(--ease) .1s; }
+.ci__moment { position: relative; font: 500 clamp(20px, 8.6cqi, 32px) / 1.14 var(--f-display); letter-spacing: -.01em; text-wrap: pretty; transition: opacity .3s var(--ease) .1s; }
 .ci__tag {
   position: absolute; top: 38%; z-index: 1; padding: 6px 12px; border: 2px solid var(--ink); background: var(--white);
   font: 600 13px / 1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; pointer-events: none;
