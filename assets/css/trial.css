@@ -34,10 +34,13 @@
 .picker__panel[hidden] { display: none; }
 .picker__art {
   position: relative; aspect-ratio: 2 / 1; overflow: hidden;   /* one fixed shape: the wide pictures are made for it */
-  background: var(--paper-bg); border-bottom: var(--border);   /* solid paper for every topic (user, 2026-12-22) */
+  container-type: inline-size;
+  /* solid paper for every topic (user, 2026-12-22); a deeper paper than the opening's #FAF8F5, which read as white here */
+  --art-paper: #f3eee4;
+  background: var(--art-paper); border-bottom: var(--border);
 }
 /* The whole drawing always shows: it fits inside the box at its own shape (the SVG's default 'meet'), never cut */
-.picker__art .draw { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); --line-w: 1.6; --paper: var(--paper-bg); }
+.picker__art .draw { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); --line-w: 1.6; --paper: var(--art-paper); }
 .picker__art .draw .g { display: none; }   /* no coloured glow on the paper */
 .picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
 /* The studies as pills: they wrap to as many lines as they need */
@@ -71,4 +74,7 @@
 }
 
 /* A wide picture made for this box fills it edge to edge */
-.picker__art--wide .draw { inset: 0; width: 100%; height: 100%; --line-w: 1; }
+/* Fine lines (user, 2026-12-22: "too strong ... 1px or less, maybe 0.5"): the drawing is 480 units wide, so the
+   line in units is set by the box width to come out about 0.6px on screen, never thinner than 0.5px on phones */
+.picker__art--wide .draw { inset: 0; width: 100%; height: 100%; --line-w: .44; }
+@container (width < 560px) { .picker__art--wide .draw { --line-w: .7; } }

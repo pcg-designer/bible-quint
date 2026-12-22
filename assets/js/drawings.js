@@ -89,7 +89,34 @@
     Promise.allSettled(moves.map(a => a.finished)).then(() => busy.delete(svg));
   };
 
+  // Big scenes traced in parts (data-layer, research/drawing-trial/traced.py): sky and sea, then the boat, then the
+  // people with their beards and hair. The parts overlap and flow into one another, and the whole picture is drawn
+  // in about 1.1 seconds (user, 2026-12-22: "under 1 second or 1.1 ... smooth, relaxed, ease-in and ease-out").
+  // Real milliseconds here, not scaled by SPEED.
+  const LAYER = { offset: 250, span: 400, line: 200, tone: 450 };
+  const smooth = x => x * x * (3 - 2 * x);   // slow start, quick middle, slow end
+  const layered = (svg, groups, wait) => {
+    svg.classList.add('is-on');
+    groups.forEach((g, n) => {
+      const begin = wait + n * LAYER.offset;
+      const lines = [...g.querySelectorAll('[pathLength]')];
+      lines.forEach((el, i) => el.animate([
+        { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 },
+        { strokeOpacity: 1, offset: .15 },
+        { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 },
+      ], { delay: begin + LAYER.span * smooth(lines.length > 1 ? i / (lines.length - 1) : 0), duration: LAYER.line, easing: IN_OUT, fill: 'backwards' }));
+      g.querySelectorAll('.k').forEach(el => el.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
+        { delay: begin + 150, duration: LAYER.tone, easing: IN_OUT, fill: 'backwards' }));
+    });
+    const end = wait + (groups.length - 1) * LAYER.offset + LAYER.span + LAYER.line;
+    svg.querySelectorAll(':scope > .g').forEach(el => el.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
+      { delay: end - 400, duration: 600, easing: IN_OUT, fill: 'backwards' }));
+    busy.add(svg);
+  };
+
   const start = (svg, wait) => {
+    const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
+    if (groups.length) return layered(svg, groups, wait);
     const move = MOVES[svg.dataset.draw] || {};
     const p = parts(svg);
     const own = (move.own || []).join('|');
