@@ -432,8 +432,8 @@ section[id] { scroll-margin-top: var(--hh); }
 /* A divider line between A word for today and the topic cards, as wide as the page content */
 .start { padding-top: 0; }
 .start > .wrap { padding-top: var(--section); border-top: var(--border); }
-.start > .wrap > h2, .start > .wrap > .band__lead { max-width: none; text-align: center; }
-.start > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+:is(.start, .questions) > .wrap > h2, :is(.start, .questions) > .wrap > .band__lead { max-width: none; text-align: center; }
+:is(.start, .questions) > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
 /* Line drawings (src/drawings/, written into the page by drawing() in build.py): one even line, one flat shape in the
    topic's colour, one touch of red. src/js/drawings.js draws them once, when they come into view. */
 .draw { display: block; width: 100%; height: auto; overflow: visible; --line-w: 4; --pen: var(--ink); --paper: var(--white); --spot: var(--c, var(--yellow)); }
@@ -548,7 +548,9 @@ section[id] { scroll-margin-top: var(--hh); }
   .picker__btn .picker__line { font-size: var(--lf); }
 }
 
-.questions { background: var(--off-white); }
+/* On white under the topics, a divider between them as between today's word and the topics (user, 2026-12-22; was a grey band) */
+.questions { padding-top: 0; }
+.questions > .wrap { padding-top: var(--section); border-top: var(--border); }
 /* Eight questions on upright 4:5 cards (user, 2026-12-22): four in a row on wide screens, two on tablets, a row to swipe on phones */
 .q-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
 .q-card { display: grid; align-self: stretch; width: 100%; min-width: 0; aspect-ratio: 4 / 5; perspective: 1400px; }   /* the column sets the width; the row, the height */   /* upright 4:5; grows only if an answer needs more room */
