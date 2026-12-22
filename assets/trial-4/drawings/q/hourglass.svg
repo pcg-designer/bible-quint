@@ -1,0 +1,15 @@
+<svg class="draw " data-draw="hourglass" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-hourglass"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".8"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-hourglass)" cx="60" cy="60" rx="48" ry="48"/>
+<g data-m="glass">
+<path class="l" pathLength="1" d="M32 22V98M88 22V98"/>
+<ellipse class="w" pathLength="1" cx="32" cy="60" rx="3.2" ry="6"/>
+<ellipse class="w" pathLength="1" cx="88" cy="60" rx="3.2" ry="6"/>
+<path class="w" pathLength="1" d="M42 22C42 40 56 50 56 60C56 70 42 80 42 98H78C78 80 64 70 64 60C64 50 78 40 78 22Z"/>
+<path class="t" pathLength="1" d="M46 28C47 38 54 46 57 52"/>
+<path class="r" pathLength="1" data-m="sand" d="M47 38C52 40.5 68 40.5 73 38M60 60V84M45 98C48 88 54 84 60 84S72 88 75 98"/>
+<path class="w" pathLength="1" d="M22 14H98V22H22Z"/>
+<path class="w" pathLength="1" d="M22 98H98V106H22Z"/>
+<path class="t" pathLength="1" d="M26 18H94M26 102H94"/>
+</g>
+</svg>

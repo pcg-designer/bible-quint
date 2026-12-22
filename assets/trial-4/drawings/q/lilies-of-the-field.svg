@@ -1,0 +1,21 @@
+<svg class="draw " data-draw="lilies-of-the-field" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-lilies"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".8"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-lilies)" cx="61" cy="40" rx="48" ry="44"/>
+<path class="l" pathLength="1" d="M16 106C40 104 80 104 104 106"/>
+<path class="t" pathLength="1" d="M24 106C23 101 21 98 18 96M30 105C31 100 33 97 36 95M90 105C89 100 87 97 84 95M96 106C97 101 99 99 102 97"/>
+<g data-m="lily">
+<path class="w" pathLength="1" d="M59 104C52 96 42 92 30 92C40 96 49 100 55 105Z"/>
+<path class="w" pathLength="1" d="M62 104C67 94 77 88 90 86C80 91 71 97 65 105Z"/>
+<path class="w" pathLength="1" d="M60 97C56 87 50 81 41 78C47 83 53 89 57 97Z"/>
+<path class="l" pathLength="1" d="M60 105C60 90 59 74 61 58"/>
+<path class="l" pathLength="1" d="M60 86C52 82 42 76 36 70"/>
+<path class="l" pathLength="1" d="M60 71C67 67 73 61 77 55"/>
+<path class="w" pathLength="1" d="M77 55C74 49 76 41 80 38C83 42 82 50 77 55Z"/>
+<g transform="translate(36 70) rotate(-35) scale(.62) translate(-61 -58)"><path class="w" pathLength="1" d="M58 58C54 48 50 40 44 32C40 28 36 27 33 28C38 24 42 26 46 28C50 22 56 20 61 24C66 20 72 22 76 28C80 26 84 24 89 28C86 27 82 28 78 32C72 40 68 48 64 58Z"/><path class="t" pathLength="1" d="M58 56C55 46 51 37 46 29M61 56V25M64 56C67 46 71 37 76 29"/></g>
+<path class="w" pathLength="1" d="M58 58C54 48 50 40 44 32C40 28 36 27 33 28C38 24 42 26 46 28C50 22 56 20 61 24C66 20 72 22 76 28C80 26 84 24 89 28C86 27 82 28 78 32C72 40 68 48 64 58Z"/>
+<path class="t" pathLength="1" d="M58 56C55 46 51 37 46 29M61 56V25M64 56C67 46 71 37 76 29"/>
+<path class="r" pathLength="1" d="M61 42C60 34 58 26 55 18M61 42C62 34 64 26 67 18"/>
+<circle class="rf" pathLength="1" cx="55" cy="18" r="1.7"/>
+<circle class="rf" pathLength="1" cx="67" cy="18" r="1.7"/>
+</g>
+</svg>
