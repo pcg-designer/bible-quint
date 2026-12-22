@@ -136,10 +136,17 @@
   }, { threshold: .35 });
   drawings.forEach(d => seen.observe(d));
 
+  // For a drawing that has just come into sight by a reader's choice (a topic opened): draw it again from the start
+  window.bqDraw = svg => {
+    seen.unobserve(svg);
+    svg.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    start(svg, 0);
+  };
+
   // With a mouse, the closing movement plays again
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     drawings.forEach(svg => {
-      const area = svg.closest('.hub-card__art, .q-card__front, .hero__side, .today__card') || svg;
+      const area = svg.closest('.hub-card__art, .picker__art, .q-card__front, .hero__side, .today__card') || svg;
       area.addEventListener('pointerenter', () => {
         const move = MOVES[svg.dataset.draw];
         if (move?.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
