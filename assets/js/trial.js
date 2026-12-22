@@ -545,7 +545,7 @@
   const dateEl = box.querySelector('.ci__date');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const months = new Map();
-  let info = null, cards = [], at = 0, said = [], mine = [], ans = [], day = new Date(), busy = false;
+  let info = null, cards = [], at = 0, said = [], mine = [], ans = [], day = new Date(), busy = false, hint = () => {};
   const back = box.querySelector('.ci__back');
 
   const el = (tag, cls, text) => {
@@ -609,6 +609,7 @@
     btns.hidden = false;
     box.dataset.today = JSON.stringify(today);
     stack();
+    hint();
   };
 
   // The top card and the two under it; the rest wait out of sight
@@ -763,4 +764,25 @@
   // Load when the check-in comes near
   const near = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '300px' });
   near.observe(box);
+
+  // Once, when the deck is first well in view: the top card leans right ("That's me") then left ("Not today"), to show
+  // it can be swiped. Stops the moment the reader touches it; none for readers who ask for less motion.
+  const stopHint = () => deck.querySelector('.is-hint')?.classList.remove('is-hint');
+  let hinted = false, inView = false;
+  hint = () => {   // called when the deck comes into view and when its cards are ready, whichever is last
+    const li = deck.querySelector('.ci__card.is-top');
+    if (hinted || !inView || !li || at !== 0) return;
+    hinted = true;
+    seenDeck.disconnect();
+    if (still.matches) return;
+    setTimeout(() => {
+      if (at !== 0 || drag || !li.classList.contains('is-top')) return;
+      li.classList.add('is-hint');
+      li.addEventListener('animationend', e => { if (e.animationName === 'ci-hint') li.classList.remove('is-hint'); });
+    }, 900);
+  };
+  const seenDeck = new IntersectionObserver(es => { inView = es.some(x => x.isIntersecting); hint(); }, { threshold: .7 });
+  seenDeck.observe(deck);
+  deck.addEventListener('pointerdown', stopHint, true);
+  btns.addEventListener('click', stopHint, true);
 })();
