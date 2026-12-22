@@ -4,12 +4,12 @@
 .start--picker > .wrap { border-top: 0; }
 
 /* The picker: a list of topics and the open topic's panel */
-.picker { display: grid; max-width: 1100px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
+.picker { display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
 .picker__item { display: contents; }
 
 .picker__btn {
-  display: grid; grid-template-columns: 14px minmax(0, 1fr) 16px; align-items: center; column-gap: 16px;
-  width: 100%; min-height: 64px; padding: 14px clamp(18px, 2vw, 28px);
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) 14px; align-items: center; column-gap: 14px;
+  width: 100%; min-height: 48px; padding: 8px clamp(16px, 1.6vw, 22px);
   border: 0; border-top: var(--border); background: var(--white); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer;
   transition: background-color .2s ease-out;
@@ -21,12 +21,12 @@
 @media (hover: hover) and (pointer: fine) {
   .picker__btn[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--c) 35%, var(--white)); }
 }
-.picker__dot { width: 14px; height: 14px; background: var(--c); border: var(--border); }
-.picker__words { display: grid; gap: 4px; min-width: 0; }
-.picker__name { font: 500 var(--fs-h4) / 1.15 var(--f-display); letter-spacing: -.01em; }
-.picker__line { display: none; font-size: var(--fs-note); line-height: 1.4; }
+.picker__dot { width: 12px; height: 12px; background: var(--c); border: var(--border); }
+.picker__words { display: grid; gap: 2px; min-width: 0; }
+.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
+.picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
 .picker__btn[aria-expanded="true"] .picker__line { display: block; }
-.picker__mark { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: rotate .3s var(--ease); }
+.picker__mark { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: rotate .3s var(--ease); }
 .picker__btn[aria-expanded="true"] .picker__mark { rotate: 45deg; }
 
 /* The open topic: its drawing on a light tint of its colour, then its studies on the colour itself */
@@ -34,23 +34,29 @@
 .picker__panel[hidden] { display: none; }
 .picker__art {
   --tint: color-mix(in srgb, var(--c) 30%, var(--white));
-  display: grid; place-items: center; height: clamp(240px, 30vw, 380px); padding: 16px; overflow: hidden;
+  position: relative; height: clamp(240px, 22vw, 310px); overflow: hidden;
   background: var(--tint); border-bottom: var(--border);
 }
-.picker__art .draw { width: auto; height: 100%; max-width: 100%; --line-w: 1.6; --paper: var(--tint); --glow: var(--c); }
-.picker__text { display: grid; align-content: start; justify-items: start; gap: 14px; padding: clamp(20px, 2.4vw, 32px); }
+/* The whole drawing always shows: it fits inside the box at its own shape (the SVG's default 'meet'), never cut */
+.picker__art .draw { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); --line-w: 1.6; --paper: var(--tint); --glow: var(--c); }
+.picker__text { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
 .picker__label { font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
-.picker__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; width: 100%; padding: 0; list-style: none; }
-.picker__list li { border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-.picker__list li:nth-last-child(-n + 2) { border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-.picker__list a { display: block; padding-block: 7px; font-size: var(--fs-note); line-height: 1.35; text-decoration: none; }
-.picker__list a:hover { text-decoration: underline; }
-.picker__text .btn { margin-top: 8px; }
+/* The studies as pills: they wrap to as many lines as they need */
+.picker__list { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 0; list-style: none; }
+.picker__list a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: var(--border); border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
+  font-size: var(--fs-note); line-height: 1.2; text-decoration: none;
+  transition: background-color .2s ease-out, color .2s ease-out;
+}
+.picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .picker__list a:hover { background: var(--ink); color: var(--white); } }
+.picker__text .btn { margin-top: 6px; }
 .picker__text .btn:hover, .picker__text .btn:focus-visible { background: var(--white); }
 
 /* Wide screens: the list on the left, the open panel beside it as tall as the whole list */
 @media (width >= 900px) {
-  .picker { grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); }
+  .picker { grid-template-columns: minmax(240px, 4fr) minmax(0, 7fr); }
   .picker__btn { grid-column: 1; height: 100%; }
   .picker__panel { grid-column: 2; border-left: var(--border); }
   .picker__btn[aria-expanded="true"] .picker__mark { rotate: 0deg; }
@@ -60,9 +66,5 @@
 /* Phones and tablets: each topic opens under its own name */
 @media (width < 900px) {
   .picker__panel { grid-row: auto !important; border-top: var(--border); }
-  .picker__art { height: clamp(200px, 58vw, 340px); }
-}
-@media (width < 480px) {
-  .picker__list { grid-template-columns: 1fr; }
-  .picker__list li:nth-last-child(2) { border-bottom: 0; }
+  .picker__art { height: clamp(240px, 72vw, 340px); }
 }
