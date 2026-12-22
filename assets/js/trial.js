@@ -303,3 +303,185 @@
     }
   });
 })();
+
+// ---------- The daily check-in (user, 2026-12-22) ----------
+// Three sets of everyday moments for the visitor's own date (assets/data/checkin/MM.json; the list is made by
+// research/checkin/calendar.py). Each set is one study. The reader answers each moment "That's me" or "Not today",
+// by swiping the card or with the buttons or arrow keys; at the end the studies they recognised are suggested,
+// to scroll (the quick look) or to read in full. The day buttons are for the trial only.
+(() => {
+  const box = document.querySelector('.ci');
+  if (!box) return;
+  const base = document.getElementById('quick-look')?.dataset.base || '/';
+  const deck = box.querySelector('.ci__deck'), result = box.querySelector('.ci__result');
+  const btns = box.querySelector('.ci__btns'), live = box.querySelector('.ci__live');
+  const sets = [...box.querySelectorAll('.ci__sets > span')];
+  const dateEl = box.querySelector('.ci__date');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const months = new Map();
+  let info = null, cards = [], at = 0, said = [], day = new Date(), busy = false;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const getJSON = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const key = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  const load = async () => {
+    info = info || await getJSON(`${base}assets/data/checkin/studies.json`);
+    const mm = key(day).slice(0, 2);
+    if (!months.has(mm)) months.set(mm, await getJSON(`${base}assets/data/checkin/${mm}.json`));
+    const today = months.get(mm)?.[key(day)];
+    dateEl.textContent = day.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    if (!info || !today) { deck.replaceChildren(el('li', 'ci__card ci__card--none', 'The moments for today could not be loaded.')); return; }
+    start(today);
+  };
+
+  // One card for each moment, three for each set
+  const start = today => {
+    said = today.map(() => 0);
+    cards = [];
+    today.forEach(([slug, idx], k) => idx.forEach(j => cards.push({ slug, set: k, text: info[slug].moments[j] })));
+    deck.replaceChildren(...cards.map((c, i) => {
+      const li = el('li', 'ci__card');
+      li.style.setProperty('--c', info[c.slug].color);
+      li.append(el('p', 'ci__ask', 'Is this you today?'), el('p', 'ci__moment', c.text),
+        el('span', 'ci__tag ci__tag--yes', 'That\u2019s me'), el('span', 'ci__tag ci__tag--no', 'Not today'));
+      li.querySelectorAll('.ci__tag').forEach(t => t.setAttribute('aria-hidden', 'true'));
+      li.dataset.i = i;
+      return li;
+    }));
+    at = 0;
+    result.hidden = true;
+    deck.hidden = false;
+    btns.hidden = false;
+    box.dataset.today = JSON.stringify(today);
+    stack();
+  };
+
+  // The top card and the two under it; the rest wait out of sight
+  const stack = () => {
+    [...deck.children].forEach((li, i) => {
+      const k = i - at;
+      li.style.setProperty('--k', Math.max(0, Math.min(k, 3)));
+      li.classList.toggle('is-top', k === 0);
+      li.hidden = k < -1 || k > 2;   // the card just answered stays until it has flown off
+      li.setAttribute('aria-hidden', String(k !== 0));
+    });
+    sets.forEach((s, k) => {
+      const inSet = cards.map((c, i) => [c, i]).filter(([c]) => c.set === k);
+      const done = inSet.filter(([, i]) => i < at).length;
+      s.style.setProperty('--f', done / inSet.length);
+    });
+    if (at < cards.length) live.textContent = cards[at].text;
+  };
+
+  const answer = (yes, li = deck.children[at]) => {
+    if (busy || !li || at >= cards.length) return;
+    busy = true;
+    if (yes) said[cards[at].set]++;
+    li.classList.add(yes ? 'is-yes' : 'is-no');
+    li.style.transition = '';
+    li.style.transform = '';
+    at++;
+    stack();
+    const next = () => { busy = false; li.hidden = true; if (at >= cards.length) finish(); };
+    if (still.matches) next(); else setTimeout(next, 320);
+  };
+
+  const finish = () => {
+    const today = JSON.parse(box.dataset.today);
+    const picked = today.map(([slug], k) => ({ slug, n: said[k] })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    const list = picked.length ? picked : today.map(([slug]) => ({ slug, n: 0 }));
+    result.replaceChildren(
+      el('h3', 'ci__resultTitle', picked.length ? 'For you today' : 'A quiet day'),
+      el('p', 'ci__resultLead', picked.length
+        ? 'From what sounds like you today, these studies may help. Scroll through one in a minute, or read it in full.'
+        : 'None of these sounded like you today. Here they are anyway, for a day when they might.'),
+      (() => {
+        const ul = el('ul', 'ci__list');
+        list.forEach(({ slug }) => {
+          const s = info[slug], li = el('li', 'ci__pick');
+          li.style.setProperty('--c', s.color);
+          const href = base + s.url.replace(/^\//, '');
+          const scroll = el('a', 'ci__go ci__go--main', 'Scroll it');
+          scroll.href = href;
+          scroll.dataset.reel = slug;
+          scroll.setAttribute('aria-label', `Scroll it: a quick look at ${s.name}`);
+          const read = el('a', 'ci__go', 'Read it');
+          read.href = href;
+          read.setAttribute('aria-label', `Read it: the full study of ${s.name}`);
+          const go = el('div', 'ci__goes');
+          go.append(scroll, read);
+          li.append(el('p', 'ci__hub', s.hub), el('h4', 'ci__name', s.name), el('p', 'ci__line', s.line), go);
+          ul.append(li);
+        });
+        return ul;
+      })(),
+      (() => { const b = el('button', 'ci__again', 'Start again'); b.type = 'button'; return b; })());
+    deck.hidden = true;
+    btns.hidden = true;
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+  };
+
+  btns.addEventListener('click', e => {
+    const b = e.target.closest('[data-ans]');
+    if (b) answer(b.dataset.ans === '1');
+  });
+  deck.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); answer(false); }
+  });
+  result.addEventListener('click', e => {
+    if (e.target.closest('.ci__again')) { start(JSON.parse(box.dataset.today)); deck.focus(); }
+  });
+  box.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
+    day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + +b.dataset.day);
+    load();
+  }));
+
+  // Swipe: the card follows the finger exactly; let go past a third of its width (or with a quick flick) to answer,
+  // otherwise it springs back
+  let drag = null;
+  deck.addEventListener('pointerdown', e => {
+    const li = e.target.closest('.ci__card.is-top');
+    if (!li || busy) return;
+    drag = { li, x: e.clientX, t: performance.now(), dx: 0, v: 0, w: li.offsetWidth };
+    li.setPointerCapture(e.pointerId);
+    li.style.transition = 'none';
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now(), dx = e.clientX - drag.x;
+    drag.v = (dx - drag.dx) / Math.max(1, now - drag.t);
+    drag.dx = dx;
+    drag.t = now;
+    drag.li.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
+    drag.li.style.setProperty('--yes', Math.max(0, Math.min(1, dx / (drag.w * .3))));
+    drag.li.style.setProperty('--no', Math.max(0, Math.min(1, -dx / (drag.w * .3))));
+  });
+  const release = () => {
+    if (!drag) return;
+    const { li, dx, v, w } = drag;
+    drag = null;
+    li.style.removeProperty('--yes');
+    li.style.removeProperty('--no');
+    if (Math.abs(dx) > w * .3 || (Math.abs(v) > .5 && Math.abs(dx) > 24)) {
+      li.style.transition = '';
+      answer(dx > 0, li);
+    } else {
+      li.style.transition = 'transform .25s cubic-bezier(.23, 1, .32, 1)';
+      li.style.transform = '';
+    }
+  };
+  deck.addEventListener('pointerup', release);
+  deck.addEventListener('pointercancel', release);
+
+  // Load when the check-in comes near
+  const near = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '300px' });
+  near.observe(box);
+})();
