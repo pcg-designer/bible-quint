@@ -453,7 +453,9 @@ section[id] { scroll-margin-top: var(--hh); }
 .on-dark .hero .draw { --pen: var(--white); }
 @media (width <= 900px) { .hero .draw { max-width: min(90%, 430px); margin-inline: auto; } }
 /* The drawing in the open middle of the upright card, above the words at its foot */
-.q-card__icon { position: absolute; left: 0; right: 0; bottom: 58px; margin-inline: auto; width: 46%; max-width: 140px; --line-w: 2; --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
+/* The icon sits in the middle of the space between the question and the hint, both ways (user, 2026-12-22: bigger, centred) */
+.q-card__icon { display: block; flex: none; margin: auto; width: min(62%, 210px); height: auto; --line-w: .82;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */
+  --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
 .draw [data-m="page"] { visibility: hidden; }
 /* Hidden until drawings.js draws them; if that script never arrives, they show after four seconds */
 .draws .draw:not(.is-on) { visibility: hidden; }
@@ -558,12 +560,14 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-card__turn::after { content: ""; position: absolute; inset: 0; }
 .q-card__turn:focus-visible { outline: 0; }
 .q-card__front:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-.q-card__hint { margin-top: auto; padding-top: 24px; font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.q-card__hint { padding-top: 20px; font: 400 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .q-card__back { background: var(--white); border-top: 0; }
 .q-card__back p { font-size: 1rem; line-height: 1.55; }
 .q-card__back:focus-visible { outline-offset: 3px; }
 .q-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: auto; padding-top: 24px; font-size: 1rem; }
-.q-card__foot a { font-weight: 500; }
+.q-card__back { container-type: inline-size; }
+/* One line (user, 2026-12-22): 14px where there is room, smaller on narrow cards (the longest, 'Read the anxiety and worry study', is about 16.6 letters' widths); never under 11px, so only a 320px phone wraps it */
+.q-card__foot a { font-size: clamp(11px, 100cqi / 16.9, .875rem); font-weight: 400; }
 .q-card__return {
   display: none; min-height: 44px; padding: 0 14px; border: var(--border); background: none;
   font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase;
@@ -589,6 +593,7 @@ section[id] { scroll-margin-top: var(--hh); }
 
 @media (width <= 1100px) {
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q-card__icon { --line-w: .6; }   /* the icons are larger here (about 185 to 210px), so a thinner line still draws about 1px */
 }
 @media (width <= 900px) {
   /* One card under the other, the arrow pointing down */
@@ -606,6 +611,7 @@ section[id] { scroll-margin-top: var(--hh); }
   }
   .q-grid::-webkit-scrollbar { display: none; }
   .q-card { scroll-snap-align: start; }
+  .q-card__icon { --line-w: .95; }   /* smaller icons (about 110 to 145px) */
 }
 
 @media (prefers-reduced-motion: reduce) {
