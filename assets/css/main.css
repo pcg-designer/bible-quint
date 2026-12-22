@@ -468,8 +468,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__item { display: contents; }
 
 .picker__btn {
-  display: grid; grid-template-columns: var(--dot) minmax(0, 1fr) 14px; align-items: center; column-gap: 16px;
-  --dot: calc(var(--fs-h5) * 1.025 + 2px + var(--fs-label) * 1.19);   /* from the top of the capital letters in the name to the foot of the letters in its line */
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: center; column-gap: 16px;
   width: 100%; min-height: 64px; padding: 8px clamp(16px, 1.6vw, 22px);
   border: 0; border-top: var(--border); background: var(--white); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer;
@@ -477,14 +476,17 @@ section[id] { scroll-margin-top: var(--hh); }
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .picker__item:first-child .picker__btn { border-top: 0; }
-.picker__btn[aria-expanded="true"] { background: var(--paper-bg); }   /* paper #FAF8F5, as the Verse of the Day opening (user, 2026-12-22: #f3eee4 was too dark on phones) */
+/* No square (user, 2026-12-22): a closed topic is white with an ink name; pointed at, the box turns paper and the name takes the topic colour;
+   open, paper again with the name in a deeper shade of the topic colour (--c-deep, worked out by deep_shade() in build.py so it reads) */
+.picker__btn[aria-expanded="true"] { background: var(--paper-bg); }
 .picker__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) {
-  .picker__btn[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--c) 35%, var(--white)); }
+  .picker__btn[aria-expanded="false"]:hover { background: var(--paper-bg); }
+  .picker__btn[aria-expanded="false"]:hover .picker__name { color: var(--c); }
 }
-.picker__dot { width: var(--dot); height: var(--dot); background: var(--c); border: var(--border); }   /* square from the top of the name to the foot of its line, open or closed (user, 2026-12-22) */
 .picker__words { display: grid; gap: 2px; min-width: 0; }
-.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
+.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; transition: color .2s ease-out; }
+.picker__btn[aria-expanded="true"] .picker__name { color: var(--c-deep); }
 /* Every topic box is as tall as the open one (user, 2026-12-22): room for the name and its line, the name centred when closed */
 .picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
 .picker__btn[aria-expanded="true"] .picker__line { display: block; }
@@ -527,7 +529,7 @@ section[id] { scroll-margin-top: var(--hh); }
   /* the seven boxes share the height evenly; the list is at least wide enough for the longest topic line on one line (user, 2026-12-22):
      padding, square, two gaps, the mark, and about 23.4 letters' widths of the line (the longest, Character's, measures 23.2) */
   .picker {
-    grid-template-columns: minmax(calc(2 * clamp(16px, 1.6vw, 22px) + var(--fs-h5) * 1.025 + var(--fs-label) * 24.6 + 52px), 4fr) minmax(0, 7fr);
+    grid-template-columns: minmax(calc(2 * clamp(16px, 1.6vw, 22px) + var(--fs-label) * 23.4 + 34px), 4fr) minmax(0, 7fr);
     grid-auto-rows: 1fr;
   }
   .picker__line { white-space: nowrap; }
@@ -542,10 +544,9 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Phones and tablets: each topic opens under its own name */
 @media (width < 900px) {
   .picker__panel { grid-row: auto !important; border-top: var(--border); }
-  /* The topic line stays on one line: its letters shrink a little to fit the box (never below 10px; only phones under about 385px wide still wrap) */
-  .picker__btn { container-type: inline-size; column-gap: 12px; --lf: clamp(10px, (100cqi - 40px - var(--fs-h5) * 1.025) / 24.6, var(--fs-label)); }
+  /* The topic line stays on one line: its letters shrink a little to fit the box (never below 10px; only the longest line wraps on a 320px phone) */
+  .picker__btn { container-type: inline-size; column-gap: 12px; --lf: clamp(10px, (100cqi - 26px) / 23.4, var(--fs-label)); }
   .picker__btn .picker__line { font-size: var(--lf); }
-  .picker__btn { --dot: calc(var(--fs-h5) * 1.025 + 2px + var(--lf) * 1.19); }
 }
 
 .questions { background: var(--off-white); }
