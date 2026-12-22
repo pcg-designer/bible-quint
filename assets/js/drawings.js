@@ -6,7 +6,9 @@
 (() => {
   const root = document.documentElement;
   const drawings = [...document.querySelectorAll('.draw')];
-  if (!drawings.length || !root.classList.contains('draws')) return;
+  // A page may have no drawings at first and add them later (the quick look on /trial/), so keep going with none:
+  // window.bqDraw below must be there for it.
+  if (!root.classList.contains('draws')) return;
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) { root.classList.remove('draws'); return; }
 
   const OUT = 'cubic-bezier(.22, 1, .36, 1)';      // arriving: quick start, long soft landing

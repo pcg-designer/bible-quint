@@ -85,7 +85,9 @@
         { svg: d.verseIcon, kind: 'icon', disc: '0 0 0.96', ring: '0.2 0.12 1.16' }),
       screen('example', 'From the Bible', [who, el('p', 'rs__mid', e.story), e.lesson && el('p', 'rs__small', e.lesson)]),
       screen('step', 'A step for today', [el('p', 'rs__big rs__big--xl', st.head), el('p', 'rs__small', st.text)],
-        { svg: d.icon, kind: 'icon', disc: '0 0.04 0.98', ring: '0.34 -0.3 0.4' }),
+        d.icon === 'lamp-to-my-feet'   // Psalm 119:105: the round shape is the light round the flame, the lamp stands free
+          ? { svg: d.icon, kind: 'icon', shape: 'round', disc: '0.23 -0.28 0.6', ring: '0.23 -0.28 0.86' }
+          : { svg: d.icon, kind: 'icon', disc: '0 0.04 0.98', ring: '0.34 -0.3 0.4' }),
       screen('close', 'A verse to keep', [keep, end]),
     ].map((s, i, all) => {
       s.dataset.d = d.secs[i];
@@ -105,7 +107,10 @@
   const drawIn = async s => {
     const a = s.querySelector('.rs__art');
     if (!a) return;
-    if (!a.firstElementChild) a.innerHTML = await svgText(a.dataset.svg);
+    if (!a.firstElementChild) {
+      a.innerHTML = await svgText(a.dataset.svg);
+      if (slides[now] === s) place(s);   // now the drawing is there, the shapes can find it
+    }
     const svg = a.querySelector('svg');
     if (svg && s.classList.contains('is-on') && window.bqDraw) window.bqDraw(svg);
   };
@@ -146,6 +151,12 @@
     const [dx, dy, k] = mark.dataset[kind].split(' ').map(Number);
     const b = within(mark, s), unit = Math.min(frame.clientWidth, frame.clientHeight);
     const art = mark.classList.contains('rs__art');
+    // Round a drawing, measure the drawing itself (its viewBox, fitted and centred in the box), not the box
+    const vb = art && mark.querySelector('svg')?.viewBox?.baseVal;
+    if (vb && vb.width && vb.height) {
+      const r = vb.width / vb.height, w = Math.min(b.w, b.h * r), h = w / r;
+      b.x += (b.w - w) / 2; b.y += (b.h - h) / 2; b.w = w; b.h = h;
+    }
     const size = art ? Math.min(b.w, b.h) * k : Math.max(Math.max(b.w, b.h) * k, unit * (kind === 'disc' ? .62 : .78));
     st.setProperty('--cx', `${b.x + b.w / 2 + dx * b.w}px`);
     st.setProperty('--cy', `${b.y + b.h / 2 + dy * b.h}px`);
@@ -191,6 +202,7 @@
     const lost = document.activeElement && slides[now] && slides[now].contains(document.activeElement);
     now = i;
     frame.dataset.tone = s.dataset.tone;
+    frame.dataset.shape = s.querySelector('.rs__art')?.dataset.shape || '';
     slides.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.inert = k !== i; });
     if (lost) track.focus({ preventScroll: true });
     place(s);
