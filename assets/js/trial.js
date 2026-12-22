@@ -443,7 +443,8 @@
   const dateEl = box.querySelector('.ci__date');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const months = new Map();
-  let info = null, cards = [], at = 0, said = [], mine = [], day = new Date(), busy = false;
+  let info = null, cards = [], at = 0, said = [], mine = [], ans = [], day = new Date(), busy = false;
+  const back = box.querySelector('.ci__back');
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -486,6 +487,7 @@
   const start = today => {
     said = today.map(() => 0);
     mine = today.map(() => []);   // the moments the reader said 'That's me' to, set by set
+    ans = [];
     cards = [];
     today.forEach(([slug, idx], k) => idx.forEach(j => cards.push({ slug, set: k, text: info[slug].moments[j] })));
     deck.replaceChildren(...cards.map((c, i) => {
@@ -516,8 +518,9 @@
       li.hidden = k < -1 || k > 2;   // the card just answered stays until it has flown off
       li.setAttribute('aria-hidden', String(k !== 0));
       if (k === 0 || k === 1) dress(li, k === 0).then(() => { if (li.classList.contains('is-top')) dress(li, true); });
-      else if (k < -1) li.querySelector('.ci__art').replaceChildren();
+      else if (k < -1) { const a = li.querySelector('.ci__art'); a.replaceChildren(); delete a.dataset.wait; }
     });
+    back.disabled = at === 0 || at >= cards.length;
     sets.forEach((s, k) => {
       const inSet = cards.map((c, i) => [c, i]).filter(([c]) => c.set === k);
       const done = inSet.filter(([, i]) => i < at).length;
@@ -530,6 +533,7 @@
     if (busy || !li || at >= cards.length) return;
     busy = true;
     if (yes) { said[cards[at].set]++; mine[cards[at].set].push(cards[at].text); }
+    ans[at] = yes;
     li.classList.add(yes ? 'is-yes' : 'is-no');
     li.style.transition = '';
     li.style.transform = '';
@@ -537,6 +541,20 @@
     stack();
     const next = () => { busy = false; li.hidden = true; if (at >= cards.length) finish(); };
     if (still.matches) next(); else setTimeout(next, 320);
+  };
+
+  // Go back one: the last card comes back from the side it left by, and its answer is taken back
+  const undo = () => {
+    if (busy || at === 0 || at >= cards.length) return;
+    at--;
+    const li = deck.children[at], c = cards[at];
+    if (ans[at]) { said[c.set]--; mine[c.set].pop(); }
+    li.hidden = false;
+    li.classList.add(ans[at] ? 'is-yes' : 'is-no');
+    li.getBoundingClientRect();   // start from where it flew off to
+    li.classList.remove('is-yes', 'is-no');
+    stack();
+    live.textContent = `Back one. ${c.text}`;
   };
 
   const finish = () => {
@@ -587,7 +605,9 @@
     const b = e.target.closest('[data-ans]');
     if (b) answer(b.dataset.ans === '1');
   });
+  back.addEventListener('click', undo);
   deck.addEventListener('keydown', e => {
+    if (e.key === 'Backspace') { e.preventDefault(); undo(); }
     if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); answer(false); }
   });

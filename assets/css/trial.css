@@ -55,7 +55,21 @@
 .ci__card.is-yes .ci__tag--yes, .ci__card.is-no .ci__tag--no { opacity: 1; }
 .ci__card--none { position: static; display: block; aspect-ratio: auto; padding: 24px; background: var(--paper-bg); }
 
-.ci__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 40px; }   /* clear of the two cards stacked behind (14px each) */
+.ci__btns { display: grid; grid-template-columns: 1fr 52px 1fr; gap: 10px; margin-top: 40px; }   /* clear of the two cards stacked behind (14px each) */
+.ci__back {   /* go back one: a square between the two answers */
+  display: grid; place-items: center; min-height: 52px; padding: 0; border: var(--border); background: var(--white); color: var(--ink); cursor: pointer;
+}
+.ci__back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ci__back:disabled { cursor: default; border-color: color-mix(in srgb, var(--ink) 25%, transparent); color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ci__back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ci__back { transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .ci__back:not(:disabled):hover { background: var(--ink); color: var(--white); }
+}
+@media (max-width: 400px) {
+  .ci__btns { grid-template-columns: 1fr 46px 1fr; gap: 8px; }
+  .ci__btns .ci__btn { padding-inline: 6px; font-size: 14px; letter-spacing: .04em; }
+}
 .ci__btns[hidden] { display: none; }
 .ci__btn {
   min-height: 52px; padding: 10px 16px; border: var(--border); background: var(--white); color: var(--ink); cursor: pointer;
