@@ -1,123 +1,145 @@
-// Trial page only (/trial/): Play for one study (user, 2026-12-22). Plain browser code, no library.
+// Trial page only (/trial/): the quick look as a vertical reel (user, 2026-12-22). Plain browser code, no library.
+// One idea to a screen. It moves on by itself (each screen has its own time, data-d, from its number of words);
+// the reader can scroll at any time, hold a finger down to stop it, or pause it with the button.
+// Readers who ask for less motion get no autoplay and no movement: they scroll.
 (() => {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reel = document.getElementById('quick-look');
+  if (!reel) return;
+  const html = document.documentElement;
+  const frame = reel.querySelector('.reel__frame');
+  const track = reel.querySelector('.reel__track');
+  const slides = [...track.querySelectorAll('.rs')];
+  const bars = [...reel.querySelectorAll('.reel__bar')];
+  const pauseBtn = reel.querySelector('.reel__pause');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let now = -1, paused = false, held = false, pushed = false, opener = null;
 
-  // Part one, the Quint: arrows and dots move the snapping row one card at a time; the dots follow the scroll.
-  const row = document.querySelector('.quint');
-  if (row) {
-    const cards = [...row.children];
-    const dots = [...document.querySelectorAll('.quint__dot')];
-    const [prev, next] = document.querySelectorAll('.quint__btn');
-    let at = 0;
-    const show = i => { at = i; dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false')); prev.disabled = i === 0; next.disabled = i === cards.length - 1; };
-    const go = i => {
-      const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
-      row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
-    };
-    // The card nearest the middle of the row is the current one (on wide screens several show at once)
-    let waiting = false;
-    const nearest = () => {
-      waiting = false;
-      const mid = row.scrollLeft + row.clientWidth / 2;
-      let best = 0, gap = Infinity;
-      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < gap) { gap = d; best = i; } });
-      if (best !== at || !dots[best].hasAttribute('aria-current')) show(best);
-    };
-    row.addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(nearest); } }, { passive: true });
-    row.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
-    });
-    prev.addEventListener('click', () => go(at - 1));
-    next.addEventListener('click', () => go(at + 1));
-    dots.forEach((d, i) => d.addEventListener('click', e => { e.preventDefault(); go(i); }));
-    show(0);
-    cards.forEach(c => c.addEventListener('click', () => go(cards.indexOf(c))));
-  }
+  reel.classList.add('is-live');
 
-  // Part two, the deck. While the finger is down the top card IS the finger (transform written directly, no easing);
-  // on release it flies off if dragged far enough or flicked fast, otherwise it springs back.
-  const stack = document.querySelector('.deck__stack');
-  if (!stack) return;
-  const cards = [...stack.children];
-  const end = document.querySelector('.deck__end');
-  const btns = document.querySelector('.deck__btns');
-  const live = document.querySelector('.deck__live');
-  const said = document.querySelector('.deck__said');
-  let top = 0, yes = 0;
-
-  const lay = () => cards.forEach((c, j) => {
-    const k = j - top;
-    c.style.transition = still ? 'none' : 'transform .3s cubic-bezier(.23, 1, .32, 1), opacity .3s ease-out';
-    c.style.zIndex = String(cards.length - j);
-    c.style.visibility = k < 0 || k > 2 ? 'hidden' : 'visible';
-    if (k >= 0) { c.style.transform = `translateY(${k * 12}px) scale(${1 - k * .04})`; c.style.opacity = '1'; }
-    c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
-    c.querySelectorAll('.swipe__tag').forEach(t => { t.style.opacity = '0'; });
-  });
-
-  const finish = () => {
-    stack.hidden = true; btns.hidden = true; end.hidden = false;
-    said.textContent = yes === 0 ? 'None of these today. Keep this close for the days that come.'
-      : yes === 1 ? 'One of these is yours today. Here is what God says to you:'
-      : 'Some of these are yours today. Here is what God says to you:';
-    end.focus();
+  const go = (i, jump) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ top: slides[i].offsetTop, behavior: jump || still.matches ? 'auto' : 'smooth' });
   };
 
-  const fling = dir => {
-    const c = cards[top];
-    if (!c) return;
-    c.style.transition = still ? 'opacity .15s linear' : 'transform .42s cubic-bezier(.2, .7, .2, 1), opacity .42s ease-out';
-    if (still) c.style.opacity = '0';
-    else { c.style.transform = `translateX(${dir * 1.25 * window.innerWidth}px) rotate(${dir * 24}deg)`; }
-    if (dir > 0) yes++;
-    live.textContent = dir > 0 ? 'That’s me' : 'Not today';
-    top++;
-    setTimeout(() => (top >= cards.length ? finish() : lay()), still ? 150 : 260);
+  // The shape sits behind the drawing on a screen that has one, or behind the part marked data-shape;
+  // otherwise trial.css places it for that colour
+  const place = s => {
+    const art = s.querySelector('.rs__art'), mark = art || s.querySelector('[data-shape]'), st = frame.style;
+    if (!mark) { ['--x', '--y', '--s'].forEach(p => st.removeProperty(p)); return; }
+    const W = frame.clientWidth, box = mark.getBoundingClientRect(), at = s.getBoundingClientRect();
+    const d = art ? Math.min(box.width, box.height) * .96 : Math.min(W * .92, Math.max(box.width, box.height) * 1.25);
+    st.setProperty('--x', `${box.left - at.left + box.width / 2 - W / 2}px`);
+    st.setProperty('--y', `${box.top - at.top + box.height / 2 - W / 2}px`);
+    st.setProperty('--s', (d / W).toFixed(3));
   };
 
-  // Pointer tracking on the top card
-  let down = null;
-  stack.addEventListener('pointerdown', e => {
-    const c = cards[top];
-    if (!c || !c.contains(e.target) || e.button !== 0) return;
-    c.setPointerCapture(e.pointerId);
-    c.style.transition = 'none';
-    down = { c, x: e.clientX, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0 };
-  });
-  stack.addEventListener('pointermove', e => {
-    if (!down) return;
-    const dx = e.clientX - down.x, now = performance.now();
-    down.v = (e.clientX - down.lx) / Math.max(1, now - down.lt);   // px per ms, from the last move
-    down.lx = e.clientX; down.lt = now;
-    down.c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
-    const [yesTag, noTag] = down.c.querySelectorAll('.swipe__tag');
-    yesTag.style.opacity = String(Math.min(1, Math.max(0, dx / 90)));
-    noTag.style.opacity = String(Math.min(1, Math.max(0, -dx / 90)));
-  });
-  const up = e => {
-    if (!down) return;
-    const dx = e.clientX - down.x, w = down.c.offsetWidth, v = down.v;
-    const c = down.c; down = null;
-    if (Math.abs(dx) > w * .35 || (Math.abs(v) > .5 && Math.abs(dx) > 24)) fling(Math.sign(dx || v));
-    else {   // not far enough: back to rest, quickly
-      c.style.transition = 'transform .25s cubic-bezier(.23, 1, .32, 1)';
-      c.style.transform = 'none';
-      c.querySelectorAll('.swipe__tag').forEach(t => { t.style.transition = 'opacity .2s ease-out'; t.style.opacity = '0'; });
+  const setPause = p => {
+    paused = p;
+    reel.classList.toggle('is-paused', paused || held || document.hidden);
+    pauseBtn.setAttribute('aria-pressed', String(p));
+    pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+  };
+
+  const show = i => {
+    if (i === now) return;
+    const s = slides[i];
+    const lost = document.activeElement && slides[now] && slides[now].contains(document.activeElement);
+    now = i;
+    frame.dataset.tone = s.dataset.tone;
+    slides.forEach((x, k) => { x.classList.toggle('is-on', k === i); x.inert = k !== i; });
+    if (lost) track.focus({ preventScroll: true });
+    place(s);
+    const secs = parseFloat(s.dataset.d) || 0;
+    bars.forEach((b, k) => { b.classList.remove('now'); b.classList.toggle('done', k < i || (k === i && !secs)); });
+    if (secs) {
+      void bars[i].offsetWidth;   // start the bar again from empty
+      bars[i].style.setProperty('--d', `${secs}s`);
+      bars[i].classList.add('now');
     }
+    pauseBtn.hidden = !secs || still.matches;
+    const draw = s.querySelector('.draw');
+    if (draw && window.bqDraw) window.bqDraw(draw);
   };
-  stack.addEventListener('pointerup', up);
-  stack.addEventListener('pointercancel', up);
 
-  btns.addEventListener('click', e => { const b = e.target.closest('[data-dir]'); if (b) fling(Number(b.dataset.dir)); });
-  stack.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); fling(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); fling(-1); }
+  // A bar that has filled moves the reel on
+  reel.addEventListener('animationend', e => {
+    if (bars[now] && e.target.parentElement === bars[now]) go(now + 1);
   });
-  document.querySelector('.deck__again').addEventListener('click', () => {
-    top = 0; yes = 0; end.hidden = true; stack.hidden = false; btns.hidden = false;
-    cards.forEach(c => { c.style.transition = 'none'; c.style.transform = 'none'; c.style.opacity = '1'; });
-    lay(); stack.focus();
+
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) show(slides.indexOf(e.target)); });
+  }, { root: track, threshold: .6 });
+  slides.forEach(s => seen.observe(s));
+
+  // Hold a finger (or the mouse) down to stop for a moment
+  const hold = on => { held = on; setPause(paused); };
+  track.addEventListener('pointerdown', () => hold(true));
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => track.addEventListener(t, () => hold(false)));
+  document.addEventListener('visibilitychange', () => setPause(paused));
+  pauseBtn.addEventListener('click', () => setPause(!paused));
+
+  reel.querySelector('[data-again]').addEventListener('click', () => {
+    go(0, true);
+    setPause(still.matches);
   });
-  lay();
+  reel.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(now + +b.dataset.go)));
+
+  const open = push => {
+    if (!reel.hidden) return;
+    opener = document.activeElement;
+    reel.hidden = false;
+    html.classList.add('reel-open');
+    now = -1;
+    track.scrollTop = 0;
+    setPause(still.matches);
+    show(0);
+    track.focus({ preventScroll: true });
+    if (push) { history.pushState({ reel: 1 }, '', '#quick-look'); pushed = true; }
+  };
+
+  const close = fromHistory => {
+    if (reel.hidden) return;
+    reel.hidden = true;
+    html.classList.remove('reel-open');
+    bars.forEach(b => b.classList.remove('now', 'done'));
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+    if (fromHistory) { pushed = false; return; }
+    if (pushed) { pushed = false; history.back(); }
+    else if (location.hash === '#quick-look') history.replaceState(null, '', location.pathname + location.search);
+  };
+
+  document.querySelectorAll('[data-open-reel]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    open(true);
+  }));
+  reel.querySelector('.reel__close').addEventListener('click', () => close(false));
+  window.addEventListener('popstate', () => {
+    if (location.hash === '#quick-look') open(false);
+    else close(true);
+  });
+  if (location.hash === '#quick-look') open(false);
+
+  window.addEventListener('resize', () => {
+    if (reel.hidden || now < 0) return;
+    track.scrollTop = slides[now].offsetTop;
+    place(slides[now]);
+  });
+
+  reel.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'Escape') { e.preventDefault(); close(false); return; }
+    if (['ArrowDown', 'PageDown'].includes(k)) { e.preventDefault(); go(now + 1); return; }
+    if (['ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(now - 1); return; }
+    if (k === 'Home') { e.preventDefault(); go(0); return; }
+    if (k === 'End') { e.preventDefault(); go(slides.length - 1); return; }
+    if (k === ' ' && !e.target.closest('a, button')) { e.preventDefault(); if (!still.matches) setPause(!paused); return; }
+    if (k === 'Tab') {   // keep the keyboard inside the reel while it is open
+      const can = [...reel.querySelectorAll('a[href], button')]
+        .filter(el => !el.hidden && el.tabIndex >= 0 && !el.closest('[inert]') && el.getClientRects().length);
+      if (!can.length) return;
+      const first = can[0], last = can[can.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === track)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();

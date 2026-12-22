@@ -1,80 +1,161 @@
-/* Trial page only (/trial/). Trial now: Play for one study, the Anxiety study (user, 2026-12-22). */
+/* Trial page only (/trial/). Trial now: the quick look as a vertical reel, for the Anxiety study (user, 2026-12-22). */
 
 .trial-note .wrap { display: block; }
 .trial-note { padding-block: 10px; background: var(--ink); color: var(--white); font-size: var(--fs-note); }
 
-/* The top of a study in Play: its topic, its title, and the Read | Play switch */
-.play__top { display: grid; justify-items: center; gap: 10px; padding-block: clamp(28px, 4vw, 48px) 8px; text-align: center; }
-.play__hub { padding: 4px 12px; border: var(--border); background: var(--c); font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
-.play__title { font: 500 clamp(1.25rem, 1rem + 1vw, 1.75rem) / 1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
-.play__switch { display: inline-flex; margin-top: 6px; border: var(--border); }
-.play__switch a { min-width: 96px; padding: 8px 18px; font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-align: center; text-decoration: none; color: var(--ink); }
-.play__switch a + a { border-left: var(--border); }
-.play__switch [aria-current] { background: var(--ink); color: var(--white); }
+/* The top of the study, with the two ways in */
+.look { background: var(--paper-bg); border-bottom: var(--border); }
+.look__inner { display: grid; justify-items: center; gap: 16px; max-width: 760px; padding-block: clamp(40px, 7vw, 88px); text-align: center; }
+.look__hub { padding: 4px 12px; border: var(--border); background: var(--c); font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
+.look__title { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); line-height: 1.05; text-wrap: balance; }
+.look__answer { max-width: 60ch; font-size: 1.0625rem; line-height: 1.6; }
+.look__choose { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.look__choose .btn { font-size: 15px; padding-inline: 22px; }
+.look .btn--outline { background: transparent; color: var(--ink); }
+.look .btn--outline:hover, .look .btn--outline:focus-visible { background: var(--ink); color: var(--white); }
+.look__help { font-size: .9375rem; color: color-mix(in srgb, var(--ink) 72%, transparent); }
 
-.play__part { padding-block: clamp(32px, 4vw, 56px); }
-.play__part h2 { text-align: center; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
-.play__lead { margin-top: 8px; text-align: center; font-size: 1rem; color: color-mix(in srgb, var(--ink) 75%, transparent); }
-.play__part--deck { background: var(--paper-bg); border-top: var(--border); }
+/* ---------- The reel ---------- */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #faf8f5; }
+@property --fg { syntax: '<color>'; inherits: true; initial-value: #171618; }
+@property --sh { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 
-/* Part one, the Quint: a row of upright cards that snaps one card at a time */
-.quint {
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(340px, 78vw); gap: 16px;
-  margin: clamp(24px, 3vw, 36px) calc(50% - 50vw) 0; padding: 4px calc(50vw - min(340px, 78vw) / 2) 8px;   /* runs to the screen edges, the current card in the middle */
-  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; list-style: none;
+html.reel-open { overflow: hidden; }
+.reel {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  background: var(--night); overscroll-behavior: contain;
+  --io: cubic-bezier(.77, 0, .175, 1);
 }
-.quint::-webkit-scrollbar { display: none; }
-.quint:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.pcard { display: flex; flex-direction: column; aspect-ratio: 4 / 5; padding: 24px; border: var(--border); background: var(--white); scroll-snap-align: center; scroll-snap-stop: always; }
-.pcard--hub { background: var(--c); }
-.pcard--ink { background: var(--ink); color: var(--white); }
-.pcard__label { font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
-.pcard__body { display: grid; gap: 12px; margin-top: auto; margin-bottom: auto; padding-block: 16px; font-size: .9375rem; line-height: 1.55; }
-.pcard__big { font: 500 clamp(1.125rem, 1rem + .4vw, 1.3rem) / 1.35 var(--f-display); letter-spacing: -.005em; }
-.pcard__word { font: 500 2rem / 1.1 var(--f-sans); }
-.pcard__word span { font-size: .9375rem; font-weight: 300; }
-.pcard__mean { font: 500 1.125rem / 1.3 var(--f-display); }
-.pcard__who { font: 500 1.375rem / 1.2 var(--f-display); }
-.pcard__who span { font: 300 .875rem / 1 var(--f-sans); }
-.pcard blockquote p { font-size: 1.0625rem; line-height: 1.55; }
-.pcard blockquote footer { margin-top: 12px; font-size: .875rem; }
-.pcard--ink cite { color: var(--yellow); font-style: normal; }
+.reel[hidden] { display: none; }
 
-.quint__nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
-.quint__btn { display: grid; place-items: center; width: 44px; height: 44px; border: var(--border); background: var(--white); cursor: pointer; }
-.quint__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.quint__btn:disabled { opacity: .35; cursor: default; }
-@media (hover: hover) and (pointer: fine) { .quint__btn:not(:disabled):hover { background: var(--ink); color: var(--white); } }
-.quint__dots { display: flex; gap: 4px; }
-.quint__dot { position: relative; width: 10px; height: 10px; border: var(--border); background: var(--white); transition: background-color .2s ease-out; }
-.quint__dot::before { content: ""; position: absolute; inset: -12px -4px; }   /* a bigger tap area */
-.quint__dot[aria-current="true"] { background: var(--ink); }
-
-/* Part two, the deck: cards stacked, the top one follows the finger */
-.deck { display: grid; justify-items: center; margin-top: clamp(24px, 3vw, 36px); }
-.deck__stack { position: relative; width: min(340px, 80vw); aspect-ratio: 4 / 5; padding: 0; list-style: none; outline: none; }
-.deck__stack:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-.swipe {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; border: var(--border); background: var(--c);
-  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
-  transform-origin: 50% 100%;
+/* A phone-shaped screen: the whole width on a phone, a tall column in the middle of a wide screen */
+.reel__frame {
+  position: relative; overflow: hidden; container-type: size;
+  width: min(100vw, 100vh * 9 / 16); height: 100vh;
+  width: min(100vw, 100dvh * 9 / 16); height: 100dvh;
+  background: var(--bg); color: var(--fg);
+  transition: --bg .6s var(--ease), --fg .6s var(--ease), --sh .6s var(--ease);
+  --bg: var(--paper-bg); --fg: var(--ink); --sh: var(--c);
 }
-.swipe:active { cursor: grabbing; }
-.swipe p { font: 500 clamp(1.25rem, 1.05rem + .6vw, 1.5rem) / 1.3 var(--f-display); letter-spacing: -.01em; text-align: center; text-wrap: balance; }
-.swipe__tag { position: absolute; top: 20px; padding: 6px 12px; border: 2px solid var(--ink); background: var(--white); font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; opacity: 0; }
-.swipe__tag--yes { left: 20px; rotate: -8deg; }
-.swipe__tag--no { right: 20px; rotate: 8deg; }
-.deck__btns { display: flex; gap: 12px; margin-top: 44px; }
-.deck__btn { min-width: 140px; min-height: 44px; padding: 8px 20px; border: var(--border); background: var(--white); font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
-.deck__btn--yes { background: var(--ink); color: var(--white); }
-@media (hover: hover) and (pointer: fine) { .deck__btn:hover { background: var(--c); color: var(--ink); } }
-.deck__btns[hidden] { display: none; }
+.reel__track:focus { outline: none; }
+.reel__track:focus-visible { outline: none; }   /* the whole screen is the dialog; a ring round it all only gets in the way */
 
-.deck__end { display: grid; justify-items: center; gap: 20px; max-width: 560px; text-align: center; outline: none; }
-.deck__end[hidden] { display: none; }
-.deck__said { font-size: 1.0625rem; line-height: 1.6; }
-.deck__end blockquote { padding: 28px 24px; border: var(--border); background: var(--white); }
-.deck__end blockquote p { font: 500 clamp(1.375rem, 1.1rem + 1vw, 1.875rem) / 1.3 var(--f-display); letter-spacing: -.01em; }
-.deck__end cite { display: block; margin-top: 12px; font: 400 .9375rem / 1 var(--f-sans); font-style: normal; }
-.deck__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; align-items: center; }
-.deck__again { padding: 8px 4px; border: 0; background: none; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+/* The colour of each screen, and where the shape goes. On a screen with a drawing, trial.js puts the shape behind it. */
+.reel__frame[data-tone="cover"]   { --bg: var(--c);        --sh: var(--white); }
+.reel__frame[data-tone="answer"]  { --bg: var(--paper-bg); --sh: var(--c); --x: 44cqi; --y: calc(9cqh - 50cqi); --s: .84; }
+.reel__frame[data-tone="word"]    { --bg: var(--white);    --sh: var(--c); }
+.reel__frame[data-tone="verse"]   { --bg: var(--ink);      --fg: var(--white); --sh: #2a292c; }
+.reel__frame[data-tone="example"] { --bg: var(--paper-bg); --sh: var(--c); --x: -38cqi; --y: calc(92cqh - 50cqi); --s: .96; }
+.reel__frame[data-tone="step"]    { --bg: var(--c);        --sh: var(--white); }
+.reel__frame[data-tone="close"]   { --bg: var(--yellow);   --sh: var(--white); --x: 46cqi; --y: calc(96cqh - 50cqi); --s: .92; }
+
+.reel__shape {
+  position: absolute; left: 0; top: 0; width: 100cqi; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: var(--sh);
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, .7));
+  transition: transform 1s var(--io), border-radius 1s var(--io);
+}
+.reel__frame[data-tone="step"] .reel__shape { border-radius: 50% 50% 4% 4%; }
+
+.reel__track {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  scroll-snap-type: y mandatory; scrollbar-width: none;
+}
+.reel__track::-webkit-scrollbar { display: none; }
+
+/* One screen */
+.rs {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+  height: 100%; padding: 76px 48px 52px 26px; scroll-snap-align: start; scroll-snap-stop: always;
+}
+.rs__art { position: relative; flex: 1 1 0; min-height: 30cqh; max-height: 48cqh; }
+.rs__art .draw {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  --pen: var(--fg); --paper: var(--sh); --spot: var(--c); --glow: var(--sh); --line-w: 1.5;
+}
+.rs--verse .rs__art .draw { --spot: var(--yellow); --glow: rgb(255 255 255 / .12); }
+.rs__text { display: grid; gap: 14px; }
+.rs--word .rs__text { justify-items: center; text-align: center; }
+.rs__label { font: 500 12px / 1.4 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; }
+
+.rs__q { font: 500 clamp(30px, 9.6cqi, 50px) / 1.06 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.rs__hint { font: 300 clamp(14px, 3.9cqi, 17px) / 1.5 var(--f-sans); }
+.rs__big { font: 500 clamp(22px, 6.5cqi, 34px) / 1.24 var(--f-display); letter-spacing: -.01em; text-wrap: pretty; }
+.rs__big--xl { font-size: clamp(32px, 10.4cqi, 54px); line-height: 1.04; text-wrap: balance; }
+.rs__word { font: 500 clamp(44px, 15cqi, 78px) / 1 var(--f-sans); letter-spacing: -.02em; }
+.rs__mean { font: 500 clamp(26px, 8cqi, 42px) / 1.1 var(--f-display); text-wrap: balance; }
+.rs__small { font: 300 clamp(15px, 4.3cqi, 20px) / 1.5 var(--f-sans); text-wrap: pretty; }
+.rs__strong { display: block; margin-top: 6px; font-size: .8em; opacity: .8; }
+.rs__mid { font: 400 clamp(18px, 5.4cqi, 27px) / 1.42 var(--f-sans); text-wrap: pretty; }
+.rs__who { display: grid; gap: 4px; font: 500 clamp(34px, 10cqi, 52px) / 1 var(--f-display); }
+.rs__who span { font: 400 clamp(13px, 3.6cqi, 16px) / 1.3 var(--f-sans); letter-spacing: .04em; }
+.rs__verse p { font: 400 clamp(19px, 5.6cqi, 29px) / 1.45 var(--f-sans); text-wrap: pretty; }
+.rs__verse footer { margin-top: 12px; font: 500 clamp(13px, 3.6cqi, 16px) / 1.3 var(--f-sans); letter-spacing: .04em; }
+.rs__verse--close p { font: 500 clamp(28px, 8.6cqi, 46px) / 1.14 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.rs__end { display: grid; gap: 10px; margin-top: 18px; }
+.rs__btn {
+  display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 20px;
+  border: 1px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer;
+  font: 500 15px / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+.rs__btn--main { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.rs__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .rs__btn:hover { background: var(--ink); color: var(--white); }
+  .rs__btn--main:hover { background: var(--white); color: var(--ink); }
+}
+
+/* Words come up as their screen arrives (only once the script runs) */
+.reel.is-live .rs__text > * { opacity: 0; transform: translateY(18px); }
+.reel.is-live .rs.is-on .rs__text > * {
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--ease), transform .7s var(--ease);
+}
+.reel.is-live .rs.is-on .rs__text > :nth-child(2) { transition-delay: .08s; }
+.reel.is-live .rs.is-on .rs__text > :nth-child(3) { transition-delay: .16s; }
+.reel.is-live .rs.is-on .rs__text > :nth-child(4) { transition-delay: .24s; }
+
+/* The progress marker down the right edge: one thin bar for each screen */
+.reel__bars {
+  position: absolute; z-index: 2; top: 76px; bottom: 76px; right: 16px; width: 3px;
+  display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+}
+.reel__bar { position: relative; flex: 1; overflow: hidden; background: color-mix(in srgb, var(--fg) 22%, transparent); }
+.reel__bar i { position: absolute; inset: 0; background: var(--fg); transform: scaleY(0); transform-origin: top; }
+.reel__bar.done i { transform: none; }
+.reel__bar.now i { animation: reel-fill var(--d, 5s) linear forwards; }
+.reel.is-paused .reel__bar.now i { animation-play-state: paused; }
+@keyframes reel-fill { to { transform: none; } }
+
+/* Close and pause, at the top */
+.reel__icon {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; background: transparent; color: var(--fg); cursor: pointer;
+}
+.reel__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reel__icon:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.reel__frame > .reel__icon { position: absolute; z-index: 2; top: 14px; }
+.reel__close { left: 12px; }
+.reel__pause { right: 4px; }
+.reel__pause[hidden] { display: none; }
+.reel__pause .i-play { display: none; }
+.reel__pause[aria-pressed="true"] .i-pause { display: none; }
+.reel__pause[aria-pressed="true"] .i-play { display: block; fill: currentColor; }
+
+/* Up and down beside the screen, for a mouse on a wide screen */
+.reel__step { display: none; }
+@media (min-width: 640px) and (min-aspect-ratio: 4 / 5) {
+  .reel__step {
+    position: absolute; top: 50%; left: calc(50% + min(50vw, 100dvh * 9 / 32) + 20px); translate: 0 -50%;
+    display: grid; gap: 12px;
+  }
+  .reel__step .reel__icon { border: 1px solid rgb(255 255 255 / .5); color: var(--white); }
+  .reel__step .reel__icon:hover { border-color: var(--white); background: rgb(255 255 255 / .08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel__frame, .reel__shape { transition: none; }
+  .reel.is-live .rs__text > *, .reel.is-live .rs.is-on .rs__text > * { opacity: 1; transform: none; transition: none; }
+  .reel__bar.now i { animation: none; transform: none; }
+}
