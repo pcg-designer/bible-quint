@@ -466,11 +466,24 @@
   track.addEventListener('touchcancel', letGo);
 
   // ---------- Opening and closing ----------
+  // A reel's words (and then its drawings) start loading as soon as a finger touches its link or a mouse rests on it
+  const reels = new Map();
+  const warm = slug => {
+    if (!reels.has(slug)) {
+      reels.set(slug, fetch(`${base}assets/data/quick/${slug}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        .then(d => { if (d) [d.scene, d.verseIcon, d.icon].forEach(n => n && svgText(n)); else reels.delete(slug); return d; }));
+    }
+    return reels.get(slug);
+  };
+  const warmFrom = e => { const a = e.target.closest && e.target.closest('a[data-reel]'); if (a) warm(a.dataset.reel); };
+  document.addEventListener('pointerover', warmFrom, { passive: true });
+  document.addEventListener('touchstart', warmFrom, { passive: true });
+  document.addEventListener('focusin', warmFrom);
+
   const open = async (slug, push) => {
     if (shutting) { clearTimeout(shutting); shutting = 0; reel.classList.remove('is-closing'); }
     if (slug !== current) {
-      let d;
-      try { d = await (await fetch(`${base}assets/data/quick/${slug}.json`)).json(); } catch (err) { d = null; }
+      const d = await warm(slug);
       if (!d) return false;
       current = slug;
       fill(d);
