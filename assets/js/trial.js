@@ -70,14 +70,6 @@
     again.type = 'button';
     again.dataset.again = '';
     end.append(read, again);
-    if (d.next) {   // the next quick look: the first study in this one's Further reading
-      const nx = el('a', 'rs__next');
-      nx.href = base + d.next.url.replace(/^\//, '');
-      nx.dataset.reel = d.next.slug;
-      nx.style.setProperty('--nc', d.next.color);
-      nx.append(el('span', 'rs__nextLabel', 'Next quick look'), el('span', 'rs__nextName', d.next.name));
-      end.append(nx);
-    }
 
     // The answer: words quoted from Scripture get a highlighter stroke in the topic colour once the text is in
     const answer = el('p', `rs__big${words(d.answer) > 42 ? ' rs__big--long' : ''}`);
@@ -119,6 +111,25 @@
       s.setAttribute('aria-label', `${i + 1} of ${all.length}: ${s.querySelector('.rs__label').textContent}`);
       return s;
     });
+  };
+
+  // The way on from the last screen: the next study on the reader's own list from today's check-in, if they came
+  // from there; otherwise the first study in this one's Further reading
+  let queue = null;
+  const nextLink = d => {
+    const end = track.querySelector('.rs__end');
+    if (!end) return;
+    end.querySelector('.rs__next')?.remove();
+    const k = queue ? queue.findIndex(x => x.slug === current) : -1;
+    const mine = k > -1 ? queue[k + 1] : null;
+    const n = mine || d.next;
+    if (!n) return;
+    const nx = el('a', 'rs__next');
+    nx.href = base + n.url.replace(/^\//, '');
+    nx.dataset.reel = n.slug;
+    nx.style.setProperty('--nc', n.color);
+    nx.append(el('span', 'rs__nextLabel', mine ? 'Next for you today' : 'Next quick look'), el('span', 'rs__nextName', n.name));
+    end.append(nx);
   };
 
   const svgText = name => {
@@ -432,6 +443,7 @@
       current = slug;
       fill(d);
     }
+    nextLink(shown);
     if (!sheet.hidden) showSheet(false);
     if (reel.hidden) opener = document.activeElement;
     reel.hidden = false;
@@ -474,6 +486,12 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const inside = reel.contains(a);   // 'Next quick look': the new reel takes the place of this one in the history
+    const list = a.closest('.ci__result');   // the check-in's suggestions: their order becomes the reader's own list
+    if (list) {
+      queue = [...list.querySelectorAll('a[data-reel].ci__go--main')].map(x => ({
+        slug: x.dataset.reel, url: x.getAttribute('href').slice(base.length - 1), name: x.dataset.name, color: x.dataset.color,
+      }));
+    } else if (!inside) queue = null;
     if (!(await open(a.dataset.reel, !inside))) location.href = a.href;   // no data: go to the full study
     else if (inside) history.replaceState({ reel: a.dataset.reel }, '', `#quick-look/${a.dataset.reel}`);
   });
@@ -659,6 +677,8 @@
           const scroll = el('a', 'ci__go ci__go--main', 'Scroll it');
           scroll.href = href;
           scroll.dataset.reel = slug;
+          scroll.dataset.name = s.name;
+          scroll.dataset.color = s.color;
           scroll.setAttribute('aria-label', `Scroll it: a quick look at ${s.name}`);
           const read = el('a', 'ci__go', 'Read it');
           read.href = href;
