@@ -443,7 +443,7 @@
   const dateEl = box.querySelector('.ci__date');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const months = new Map();
-  let info = null, cards = [], at = 0, said = [], day = new Date(), busy = false;
+  let info = null, cards = [], at = 0, said = [], mine = [], day = new Date(), busy = false;
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -485,6 +485,7 @@
   // One card for each moment, three for each set
   const start = today => {
     said = today.map(() => 0);
+    mine = today.map(() => []);   // the moments the reader said 'That's me' to, set by set
     cards = [];
     today.forEach(([slug, idx], k) => idx.forEach(j => cards.push({ slug, set: k, text: info[slug].moments[j] })));
     deck.replaceChildren(...cards.map((c, i) => {
@@ -528,7 +529,7 @@
   const answer = (yes, li = deck.children[at]) => {
     if (busy || !li || at >= cards.length) return;
     busy = true;
-    if (yes) said[cards[at].set]++;
+    if (yes) { said[cards[at].set]++; mine[cards[at].set].push(cards[at].text); }
     li.classList.add(yes ? 'is-yes' : 'is-no');
     li.style.transition = '';
     li.style.transform = '';
@@ -540,8 +541,8 @@
 
   const finish = () => {
     const today = JSON.parse(box.dataset.today);
-    const picked = today.map(([slug], k) => ({ slug, n: said[k] })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
-    const list = picked.length ? picked : today.map(([slug]) => ({ slug, n: 0 }));
+    const picked = today.map(([slug], k) => ({ slug, n: said[k], you: mine[k] })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    const list = picked.length ? picked : today.map(([slug]) => ({ slug, n: 0, you: [] }));
     result.replaceChildren(
       el('h3', 'ci__resultTitle', picked.length ? 'For you today' : 'A quiet day'),
       el('p', 'ci__resultLead', picked.length
@@ -549,7 +550,7 @@
         : 'None of these sounded like you today. Here they are anyway, for a day when they might.'),
       (() => {
         const ul = el('ul', 'ci__list');
-        list.forEach(({ slug }) => {
+        list.forEach(({ slug, you }) => {
           const s = info[slug], li = el('li', 'ci__pick');
           li.style.setProperty('--c', s.color);
           const href = base + s.url.replace(/^\//, '');
@@ -562,7 +563,15 @@
           read.setAttribute('aria-label', `Read it: the full study of ${s.name}`);
           const go = el('div', 'ci__goes');
           go.append(scroll, read);
-          li.append(el('p', 'ci__hub', s.hub), el('h4', 'ci__name', s.name), el('p', 'ci__line', s.line), go);
+          // why this study: the moments the reader recognised
+          let why = null;
+          if (you.length) {
+            why = el('div', 'ci__why');
+            const ul2 = el('ul');
+            you.forEach(t => ul2.append(el('li', '', t)));
+            why.append(el('p', 'ci__whyLabel', 'You said \u201cthat\u2019s me\u201d to'), ul2);
+          }
+          li.append(el('p', 'ci__hub', s.hub), el('h4', 'ci__name', s.name), why || '', el('p', 'ci__line', s.line), go);
           ul.append(li);
         });
         return ul;
