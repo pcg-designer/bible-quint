@@ -511,6 +511,9 @@
       reel.classList.remove('is-closing');
       frame.style.removeProperty('transform');   // after a pull down
       reel.style.removeProperty('--pull');
+      reel.classList.remove('is-from');
+      frame.style.removeProperty('--ox');
+      frame.style.removeProperty('--oy');
       html.classList.remove('reel-open');
       bars.forEach(b => b.classList.remove('now', 'done'));
     };
@@ -537,6 +540,13 @@
         slug: x.dataset.reel, url: x.getAttribute('href').slice(base.length - 1), name: x.dataset.name, color: x.dataset.color,
       }));
     } else if (!inside) queue = null;
+    if (!inside && reel.hidden) {
+      // The box grows out of the link that was tapped, and goes back into it on closing
+      const r = a.getBoundingClientRect(), k = innerWidth < 768 ? .95 : .85;
+      frame.style.setProperty('--ox', `${Math.round(r.left + r.width / 2 - innerWidth * (1 - k) / 2)}px`);
+      frame.style.setProperty('--oy', `${Math.round(r.top + r.height / 2 - innerHeight * (1 - k) / 2)}px`);
+      reel.classList.add('is-from');
+    }
     if (!(await open(a.dataset.reel, !inside))) location.href = a.href;   // no data: go to the full study
     else if (inside) history.replaceState({ reel: a.dataset.reel }, '', `#quick-look/${a.dataset.reel}`);
   });

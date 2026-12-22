@@ -243,6 +243,14 @@ html.reel-open { overflow: hidden; }
 }
 .reel.is-closing { opacity: 0; transition-duration: .22s; }
 .reel.is-closing .reel__frame { opacity: 0; transform: translateY(16px) scale(.98); transition-duration: .22s; }
+/* Opened from a link on the page: it grows out of that link and goes back into it */
+.reel.is-from .reel__frame { transform-origin: var(--ox, 50%) var(--oy, 50%); }
+@starting-style { .reel.is-from .reel__frame { opacity: 0; transform: scale(.86); } }
+.reel.is-from.is-closing .reel__frame { transform: scale(.9); }
+@media (prefers-reduced-motion: reduce) {
+  @starting-style { .reel .reel__frame, .reel.is-from .reel__frame { transform: none; } }
+  .reel.is-closing .reel__frame, .reel.is-from.is-closing .reel__frame { transform: none; }
+}
 
 /* The colour of each screen */
 .reel__frame[data-tone="cover"]   { --bg: var(--c); --sh: var(--white); }
