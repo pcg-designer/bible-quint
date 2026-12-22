@@ -569,11 +569,12 @@ section[id] { scroll-margin-top: var(--hh); }
 /* One line (user, 2026-12-22): 14px where there is room, smaller on narrow cards (the longest, 'Read the anxiety and worry study', is about 16.6 letters' widths); never under 11px, so only a 320px phone wraps it */
 .q-card__foot a { font-size: clamp(11px, 100cqi / 16.9, .875rem); font-weight: 400; }
 .q-card__return {
-  display: none; min-height: 44px; padding: 0 14px; border: var(--border); background: none;
+  display: none; position: relative; min-height: 34px; padding: 4px 16px; border: var(--border); background: var(--c);   /* the topic colour, flatter (user, 2026-12-22) */
   font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase;
   transition: background-color .2s ease, color .2s ease;
 }
 .q-card__return:hover { background: var(--ink); color: var(--white); }
+@media (pointer: coarse) { .q-card__return::after { content: ""; position: absolute; inset: -5px -2px; } }   /* a finger still gets a 44px target */
 /* With JavaScript the two faces share one space and the card turns over. Without it, the answer sits under the question. */
 /* The face coming in is visible (and focusable) at once; the face going out hides when the turn ends. */
 .js .q-card__face { grid-area: 1 / 1; backface-visibility: hidden; transition: transform .5s var(--ease), visibility 0s; }
