@@ -476,16 +476,14 @@ section[id] { scroll-margin-top: var(--hh); }
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .picker__item:first-child .picker__btn { border-top: 0; }
-/* No square (user, 2026-12-22): a closed topic is white with an ink name; pointed at, the box turns paper and the name stays ink;
-   open, paper again with the name in a deeper shade of the topic colour (--c-deep, worked out by deep_shade() in build.py so it reads) */
-.picker__btn[aria-expanded="true"] { background: var(--paper-bg); }
+/* No square (user, 2026-12-22): a closed topic is white; pointed at or open, the box takes the topic colour itself. The words stay ink throughout */
+.picker__btn[aria-expanded="true"] { background: var(--c); }
 .picker__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) {
-  .picker__btn[aria-expanded="false"]:hover { background: var(--paper-bg); }
+  .picker__btn[aria-expanded="false"]:hover { background: var(--c); }
 }
 .picker__words { display: grid; gap: 2px; min-width: 0; }
-.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; transition: color .2s ease-out; }
-.picker__btn[aria-expanded="true"] .picker__name { color: var(--c-deep); }
+.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
 /* Every topic box is as tall as the open one (user, 2026-12-22): room for the name and its line, the name centred when closed */
 .picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
 .picker__btn[aria-expanded="true"] .picker__line { display: block; }
