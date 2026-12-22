@@ -71,6 +71,14 @@
     again.type = 'button';
     again.dataset.again = '';
     end.append(read, again);
+    if (d.next) {   // the next quick look: the first study in this one's Further reading
+      const nx = el('a', 'rs__next');
+      nx.href = base + d.next.url.replace(/^\//, '');
+      nx.dataset.reel = d.next.slug;
+      nx.style.setProperty('--nc', d.next.color);
+      nx.append(el('span', 'rs__nextLabel', 'Next quick look'), el('span', 'rs__nextName', d.next.name));
+      end.append(nx);
+    }
 
     const answer = el('p', `rs__big${words(d.answer) > 42 ? ' rs__big--long' : ''}`, d.answer);
     const verse = quote(`rs__verse${words(v.text) > 48 ? ' rs__verse--long' : ''}`, v.text, v.ref);
@@ -119,6 +127,7 @@
     if (seen) seen.disconnect();
     track.replaceChildren(...make(d));
     slides = [...track.querySelectorAll('.rs')];
+    requestAnimationFrame(() => slides.forEach(fit));
     parts = slides.map(s => ({ s, art: s.querySelector('.rs__art'), text: s.querySelector('.rs__text'), moved: false }));
     frame.style.setProperty('--c', d.color);
     reel.style.setProperty('--c', d.color);
@@ -163,6 +172,17 @@
     st.setProperty('--d', Math.min(size / unit, 1.3).toFixed(3));
   };
   const place = s => { put(disc, s, 'disc'); put(ring, s, 'ring'); };
+
+  // A screen whose words do not fit (a long verse on a small phone): the words get a little smaller until they do
+  const fit = s => {
+    const t = s.querySelector('.rs__text');
+    let z = 1;
+    t.style.removeProperty('--z');
+    while (s.scrollHeight > s.clientHeight + 1 && z > .7) {
+      z = Math.round((z - .06) * 100) / 100;
+      t.style.setProperty('--z', z);
+    }
+  };
 
   // As a screen is scrolled, its drawing and words move at their own pace: a screen that leaves lags behind, shrinks
   // and fades under the next; a screen that arrives brings its drawing first and its words a beat later.
@@ -280,7 +300,9 @@
     const a = e.target.closest('a[data-reel]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    if (!(await open(a.dataset.reel, true))) location.href = a.href;   // no data: go to the full study
+    const inside = reel.contains(a);   // 'Next quick look': the new reel takes the place of this one in the history
+    if (!(await open(a.dataset.reel, !inside))) location.href = a.href;   // no data: go to the full study
+    else if (inside) history.replaceState({ reel: a.dataset.reel }, '', `#quick-look/${a.dataset.reel}`);
   });
   const fromHash = () => (location.hash.match(/^#quick-look\/([\w-]+)$/) || [])[1];
   window.addEventListener('popstate', () => {
@@ -292,6 +314,7 @@
 
   window.addEventListener('resize', () => {
     if (reel.hidden || now < 0) return;
+    slides.forEach(fit);
     track.scrollTop = slides[now].offsetTop;
     place(slides[now]);
     depth();
