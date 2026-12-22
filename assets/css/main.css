@@ -448,6 +448,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw :is(.r, .rw) { stroke: var(--red); }
 .draw .rf { fill: var(--red); }
 .draw .t { fill: none; stroke: var(--pen); stroke-opacity: .5; stroke-width: calc(var(--line-w) * .7); }
+.draw .k { fill: var(--pen); stroke: none; }   /* dense patches such as beards, each path at the shade it has in the source (traced.py tones) */
 .draw { --glow: var(--white); }
 .hero .draw { --paper: var(--tone, var(--paper-bg)); --spot: var(--yellow); --glow: var(--yellow); --line-w: 1.6; max-width: 620px; margin-inline: auto 0; }
 /* On wide screens the drawing is a little wider than its column and reaches into the space beside the headline (user, 2026-12-21: bigger) */
