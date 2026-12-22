@@ -1,0 +1,9 @@
+<svg class="draw " data-draw="heart-held-in-a-hand" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-heart"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-heart)" cx="60" cy="46" rx="46" ry="40"/>
+<path class="rw" pathLength="1" data-m="heart" d="M60.5 71.5C40.5 56.5 33 46.5 33 35.25C33 24 41.75 19 48 19C55.5 19 59.25 24 60.5 29C61.75 24 65.5 19 73 19C79.25 19 88 24 88 35.25C88 46.5 80.5 56.5 60.5 71.5Z"/>
+<path class="t" pathLength="1" d="M40 33C40.5 28 44 25 48 25"/>
+<path class="w" pathLength="1" d="M8 81.5H23C33 74 43 76.5 50.5 84H68C78 84 78 96.5 68 96.5H50.5C60.5 99 73 99 80.5 94L98 81.5C108 75.25 115.5 85.25 108 92.75L85.5 110.25C78 114 65.5 114 53 112.75L30.5 107.75H8Z"/>
+<path class="l" pathLength="1" d="M23 81.5V107.75"/>
+<path class="t" pathLength="1" d="M50.5 96.5C46 95 41 94.5 36 95M88 106C93 102 99 97 104 93M94 100C98 96 102 92 106 88"/>
+</svg>
