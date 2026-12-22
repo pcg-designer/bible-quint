@@ -463,19 +463,19 @@ section[id] { scroll-margin-top: var(--hh); }
    its drawing and its studies beside the list on wide screens, under its own name on phones. site.js opens the topics and
    fetches each drawing when it is needed. */
 /* The picker: a list of topics and the open topic's panel */
-.picker { display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
+.picker { --art-paper: #f3eee4; display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
 .picker__item { display: contents; }
 
 .picker__btn {
   display: grid; grid-template-columns: 12px minmax(0, 1fr) 14px; align-items: center; column-gap: 14px;
-  width: 100%; min-height: 48px; padding: 8px clamp(16px, 1.6vw, 22px);
+  width: 100%; min-height: 64px; padding: 8px clamp(16px, 1.6vw, 22px);
   border: 0; border-top: var(--border); background: var(--white); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer;
   transition: background-color .2s ease-out;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .picker__item:first-child .picker__btn { border-top: 0; }
-.picker__btn[aria-expanded="true"] { background: var(--c); }
+.picker__btn[aria-expanded="true"] { background: var(--art-paper); }   /* the paper of the drawing, not the topic colour (user, 2026-12-22) */
 .picker__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) {
   .picker__btn[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--c) 35%, var(--white)); }
@@ -483,6 +483,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__dot { width: 12px; height: 12px; background: var(--c); border: var(--border); }
 .picker__words { display: grid; gap: 2px; min-width: 0; }
 .picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
+/* Every topic box is as tall as the open one (user, 2026-12-22): room for the name and its line, the name centred when closed */
 .picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
 .picker__btn[aria-expanded="true"] .picker__line { display: block; }
 .picker__mark { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: rotate .3s var(--ease); }
@@ -494,8 +495,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__art {
   position: relative; aspect-ratio: 2 / 1; overflow: hidden;   /* one fixed shape: the wide pictures are made for it */
   container-type: inline-size;
-  /* solid paper for every topic (user, 2026-12-22); a deeper paper than the opening's #FAF8F5, which read as white here */
-  --art-paper: #f3eee4;
+  /* solid paper for every topic (--art-paper #f3eee4 on .picker); deeper than the opening's #FAF8F5, which read as white here */
   background: var(--art-paper); border-bottom: var(--border);
 }
 /* The wide drawing (made for this box, picture-guide.md) fills it edge to edge. Fine lines (user, 2026-12-22: "too strong ...
@@ -505,12 +505,13 @@ section[id] { scroll-margin-top: var(--hh); }
 @container (width < 560px) { .picker__art .draw { --line-w: .7; } }
 .picker__art .draw .g { display: none; }
 .picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
-/* The studies as pills: they wrap to as many lines as they need */
+/* The studies as tags: they wrap to as many lines as they need */
 .picker__list { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 0; list-style: none; }
+/* Square like the buttons, 12px (user, 2026-12-22); normal letters, so ten names do not shout over the main button */
 .picker__list a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: var(--border); border-radius: 999px;
+  display: inline-flex; align-items: center; min-height: 30px; padding: 4px 16px; border: var(--border);   /* flatter and wider than a button (user, 2026-12-22) */
   background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
-  font-size: var(--fs-note); line-height: 1.2; text-decoration: none;
+  font: 300 12px / 1.2 var(--f-sans); letter-spacing: .01em; text-decoration: none;   /* weight 300 (user, 2026-12-22) */
   transition: background-color .2s ease-out, color .2s ease-out;
 }
 .picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -521,7 +522,7 @@ section[id] { scroll-margin-top: var(--hh); }
 
 /* Wide screens: the list on the left, the open panel beside it as tall as the whole list */
 @media (width >= 900px) {
-  .picker { grid-template-columns: minmax(240px, 4fr) minmax(0, 7fr); }
+  .picker { grid-template-columns: minmax(240px, 4fr) minmax(0, 7fr); grid-auto-rows: 1fr; }   /* the seven boxes share the height evenly */
   .picker__btn { grid-column: 1; height: 100%; }
   .picker__panel { grid-column: 2; border-left: var(--border); }
   /* Every panel sits in the same place, the closed ones unseen, so the section keeps the height of the tallest topic */
