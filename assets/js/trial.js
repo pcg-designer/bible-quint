@@ -818,3 +818,22 @@
   deck.addEventListener('pointerdown', stopHint, true);
   btns.addEventListener('click', stopHint, true);
 })();
+
+// ---------- The shelves of covers: arrow buttons for a mouse (phones swipe) ----------
+(() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.shelf').forEach(shelf => {
+    const row = shelf.querySelector('.shelf__row');
+    const [back, more] = shelf.querySelectorAll('.shelf__arrow');
+    const ends = () => {
+      back.disabled = row.scrollLeft <= 2;
+      more.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    };
+    shelf.querySelectorAll('.shelf__arrow').forEach(b => b.addEventListener('click', () => {
+      row.scrollBy({ left: +b.dataset.dir * row.clientWidth * .85, behavior: still.matches ? 'auto' : 'smooth' });
+    }));
+    row.addEventListener('scroll', () => requestAnimationFrame(ends), { passive: true });
+    window.addEventListener('resize', ends);
+    ends();
+  });
+})();
