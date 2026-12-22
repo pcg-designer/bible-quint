@@ -15,7 +15,7 @@
 
   // Every wait and every length below goes through here, so SPEED sets the pace of all drawings at once
   // (user, 2026-12-21: the drawing was too slow to arrive; .55 means a little over half the time it used to take)
-  const SPEED = .55;
+  const SPEED = .35;   // user, 2026-12-22: faster again (was .55, before that 1)
   const play = (el, frames, delay, duration, easing = IN_OUT, fill = 'backwards') =>
     el.animate(frames, { delay: delay * SPEED, duration: duration * SPEED, easing, fill });
 
@@ -108,6 +108,11 @@
       if (kind === 'c' || kind === 'g') {
         el.style.transformBox = 'fill-box';
         el.style.transformOrigin = '50% 50%';
+        // In the big scenes the soft light comes last and slowly, once the lines are drawn (user, 2026-12-22)
+        if (big && kind === 'g') {
+          play(el, [{ fillOpacity: 0, transform: 'scale(.8)' }, { fillOpacity: 1, transform: 'none' }], wait + 120 + lines.length * step + 300, 4600, OUT);
+          return;
+        }
         play(el, [{ fillOpacity: 0, transform: 'scale(.72)' }, { fillOpacity: 1, transform: 'none' }], i ? at : wait, 1100, OUT);
         return;
       }

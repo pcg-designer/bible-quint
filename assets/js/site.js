@@ -245,3 +245,18 @@
     back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
   });
 })();
+
+// Study pages: the side list shows which part the reader is in
+(() => {
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const parts = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  const mark = id => links.forEach(a => (a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  const seen = new Set();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    const first = parts.find(p => seen.has(p));
+    if (first) mark(first.id);
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  parts.forEach(p => io.observe(p));
+})();
