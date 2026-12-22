@@ -13,6 +13,9 @@
 .ci__dayBtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .ci__dayBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .ci__box { max-width: 400px; margin: 24px auto 0; }
+@media (min-width: 768px) {   /* card and buttons in one view on a laptop: the card is sized from the screen's height */
+  .ci__box { max-width: clamp(280px, calc((100svh - 470px) * .8), 400px); }
+}
 .ci__sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ci__sets span { height: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
 .ci__sets i { display: block; height: 100%; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: left; transition: transform .4s var(--ease); }
@@ -49,7 +52,7 @@
 .ci__card.is-yes .ci__tag--yes, .ci__card.is-no .ci__tag--no { opacity: 1; }
 .ci__card--none { position: static; display: block; aspect-ratio: auto; padding: 24px; background: var(--paper-bg); }
 
-.ci__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+.ci__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 40px; }   /* clear of the two cards stacked behind (14px each) */
 .ci__btns[hidden] { display: none; }
 .ci__btn {
   min-height: 52px; padding: 10px 16px; border: var(--border); background: var(--white); color: var(--ink); cursor: pointer;
