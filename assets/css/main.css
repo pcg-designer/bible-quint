@@ -511,7 +511,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__list a {
   display: inline-flex; align-items: center; min-height: 30px; padding: 4px 16px; border: var(--border);   /* flatter and wider than a button (user, 2026-12-22) */
   background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
-  font: 300 12px / 1.2 var(--f-sans); letter-spacing: .01em; text-decoration: none;   /* weight 300 (user, 2026-12-22) */
+  font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; text-decoration: none;   /* weight 400 (user, 2026-12-22) */
   transition: background-color .2s ease-out, color .2s ease-out;
 }
 .picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
