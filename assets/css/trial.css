@@ -184,12 +184,12 @@ html.reel-open { overflow: hidden; }
 .reel__frame[data-tone="close"] .reel__shape    { --cx: 98cqi; --cy: 97cqh; --d: .9; }
 .reel__frame[data-tone="close"] .reel__ring     { --cx: 98cqi; --cy: 97cqh; --d: 1.24; }
 @container reel (orientation: landscape) {
-  .reel__frame[data-tone="answer"] .reel__shape  { --cx: 84cqi; --cy: 50cqh; --d: .94; }
+  .reel__frame[data-tone="answer"] .reel__shape  { --cx: 92cqi; --cy: 50cqh; --d: .94; }
   .reel__frame[data-tone="answer"] .reel__ring   { --cx: 66cqi; --cy: 18cqh; --d: .4; }
-  .reel__frame[data-tone="example"] .reel__shape { --cx: 87cqi; --cy: 66cqh; --d: 1; }
-  .reel__frame[data-tone="example"] .reel__ring  { --cx: 66cqi; --cy: 86cqh; --d: .36; }
-  .reel__frame[data-tone="close"] .reel__shape   { --cx: 80cqi; --cy: 50cqh; --d: .86; }
-  .reel__frame[data-tone="close"] .reel__ring    { --cx: 80cqi; --cy: 50cqh; --d: 1.1; }
+  .reel__frame[data-tone="example"] .reel__shape { --cx: 95cqi; --cy: 64cqh; --d: .94; }
+  .reel__frame[data-tone="example"] .reel__ring  { --cx: 74cqi; --cy: 88cqh; --d: .36; }
+  .reel__frame[data-tone="close"] .reel__shape   { --cx: 92cqi; --cy: 50cqh; --d: .84; }
+  .reel__frame[data-tone="close"] .reel__ring    { --cx: 92cqi; --cy: 50cqh; --d: 1.08; }
 }
 
 .reel__track {
@@ -226,7 +226,7 @@ html.reel-open { overflow: hidden; }
   .rs--art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; column-gap: 6cqi; }
   .rs--cover, .rs--step { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .rs--art .rs__art { height: 70cqh; min-height: 0; max-height: none; }
-  .rs:not(.rs--art, .rs--word) .rs__text { max-width: min(58cqi, 700px); }
+  .rs:not(.rs--art, .rs--word) .rs__text { max-width: min(52cqi, 700px); }   /* clear of the big shape on the right */
 }
 
 .rs__q { font: 500 clamp(30px, calc(var(--u) * 9.6), 52px) / 1.06 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
