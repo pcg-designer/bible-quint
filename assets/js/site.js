@@ -191,24 +191,92 @@
     run();
   }
 
-  // Topic cards: while the next card slides up over a card, the covered one shrinks a little and dims (--p goes from 0 to 1)
-  const stack = [...document.querySelectorAll('.hub-card')];
-  if (stack.length > 1) {
-    let waiting = false;
-    const cover = () => {
-      waiting = false;
-      stack.forEach((card, i) => {
-        const next = stack[i + 1];
-        if (!next) return;
-        const h = card.offsetHeight;
-        const p = Math.min(1, Math.max(0, (card.getBoundingClientRect().top + h - next.getBoundingClientRect().top) / h));
-        card.style.setProperty('--p', p.toFixed(3));
-      });
+  // What is on your heart today? (user, 2026-12-22): the topics as a picker.
+  // Wide screens: one topic is always open; choosing another swaps the panel beside the list, and its drawing draws itself.
+  // Phones: each topic opens and closes under its own name. Up and down arrows move between topics.
+  // Each topic's drawing is its own file, fetched when the picker comes near (the open topic), when a reader points at or
+  // focuses a topic, or when it is chosen, so the page does not carry all seven.
+  const picker = document.querySelector('.picker');
+  if (picker) {
+    const btns = [...picker.querySelectorAll('.picker__btn')];
+    const wide = matchMedia('(width >= 900px)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const panelOf = b => document.getElementById(b.getAttribute('aria-controls'));
+    const isOpen = b => b.getAttribute('aria-expanded') === 'true';
+    const artOf = b => panelOf(b).querySelector('.picker__art[data-art]');
+
+    const got = new Map();
+    const load = art => {
+      if (!art) return Promise.resolve(null);
+      if (!got.has(art)) {
+        got.set(art, fetch(art.dataset.art)
+          .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+          .then(svg => { art.innerHTML = svg; return art.querySelector('svg'); })
+          .catch(() => { got.delete(art); return null; }));   // try again the next time the topic is chosen
+      }
+      return got.get(art);
     };
-    const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(cover); } };
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    cover();
+    // Draw it in, or show it finished for readers who ask for less motion (or if the drawing script is missing)
+    const play = svg => {
+      if (!svg) return;
+      if (!calm.matches && window.bqDraw) window.bqDraw(svg);
+      else svg.classList.add('is-on');
+    };
+
+    // The open topic: fetched once the picker is near, drawn once it is in sight
+    const seen = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      load(e.target).then(play);
+    }), { threshold: .35 });
+    const near = seen && new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      btns.filter(isOpen).forEach(b => load(artOf(b)));
+    }, { rootMargin: '600px 0px' });
+    if (seen) {
+      near.observe(picker);
+      btns.filter(isOpen).forEach(b => artOf(b) && seen.observe(artOf(b)));
+    } else {
+      btns.filter(isOpen).forEach(b => load(artOf(b)).then(play));
+    }
+
+    const show = (b, on) => {
+      b.setAttribute('aria-expanded', on);
+      panelOf(b).hidden = !on;
+    };
+
+    // Only the drawing moves (user, 2026-12-22): the panel and its studies appear at once, the drawing draws itself in
+    const open = b => {
+      if (wide.matches) btns.forEach(o => o !== b && show(o, false));
+      show(b, true);
+      if (seen && artOf(b)) seen.unobserve(artOf(b));
+      load(artOf(b)).then(play);
+    };
+
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        if (isOpen(b)) { if (!wide.matches) show(b, false); return; }
+        open(b);
+      });
+      // A reader about to choose a topic: start fetching its drawing
+      b.addEventListener('pointerenter', () => load(artOf(b)));
+      b.addEventListener('focus', () => load(artOf(b)));
+      b.addEventListener('keydown', e => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); btns[(i + step + btns.length) % btns.length].focus(); }
+        if (e.key === 'Home') { e.preventDefault(); btns[0].focus(); }
+        if (e.key === 'End') { e.preventDefault(); btns.at(-1).focus(); }
+      });
+    });
+
+    // Going from a phone-sized window to a wide one: keep exactly one topic open
+    wide.addEventListener('change', () => {
+      if (!wide.matches) return;
+      const keep = btns.find(isOpen) || btns[0];
+      btns.forEach(b => show(b, b === keep));
+      load(artOf(keep)).then(svg => svg && svg.classList.add('is-on'));
+    });
   }
 
   // How we read the Bible here: as the photograph comes up the screen, its frame opens from 6% side margins

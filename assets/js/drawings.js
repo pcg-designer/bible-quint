@@ -173,7 +173,7 @@
   // With a mouse, the closing movement plays again
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     drawings.forEach(svg => {
-      const area = svg.closest('.hub-card__art, .picker__art, .q-card__front, .hero__side, .today__card') || svg;
+      const area = svg.closest('.picker__art, .q-card__front, .hero__side, .today__card') || svg;
       area.addEventListener('pointerenter', () => {
         const move = MOVES[svg.dataset.draw];
         if (move?.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));

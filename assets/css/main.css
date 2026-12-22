@@ -432,9 +432,6 @@ section[id] { scroll-margin-top: var(--hh); }
 /* A divider line between A word for today and the topic cards, as wide as the page content */
 .start { padding-top: 0; }
 .start > .wrap { padding-top: var(--section); border-top: var(--border); }
-/* Topic cards (user, after the "What we do" stack on a reference site): one card per topic, 580px tall, words on the left and the
-   photograph on the right, dark and white cards in turn. On desktop each card sticks under the header and the next one slides up over it,
-   while the covered card shrinks a little and dims (site.js sets --p from 0 to 1). On phones they are plain cards in a column. */
 .start > .wrap > h2, .start > .wrap > .band__lead { max-width: none; text-align: center; }
 .start > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
 /* Line drawings (src/drawings/, written into the page by drawing() in build.py): one even line, one flat shape in the
@@ -455,8 +452,6 @@ section[id] { scroll-margin-top: var(--hh); }
 @media (width > 1100px) { .hero .draw { width: 108%; margin-left: -8%; } }
 .on-dark .hero .draw { --pen: var(--white); }
 @media (width <= 900px) { .hero .draw { max-width: min(90%, 430px); margin-inline: auto; } }
-.hub-card__art--drawn { --panel: color-mix(in srgb, var(--c) 30%, var(--white)); display: grid; place-items: center; overflow: hidden; border-left: var(--border); }
-.hub-card__art--drawn .draw { width: min(96%, 520px); --line-w: 1.6; --paper: var(--panel); --glow: var(--c); }
 .q-card__icon { position: absolute; right: 18px; bottom: 16px; width: 16%; max-width: 70px; --line-w: 2; --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
 .draw [data-m="page"] { visibility: hidden; }
 /* Hidden until drawings.js draws them; if that script never arrives, they show after four seconds */
@@ -464,39 +459,80 @@ section[id] { scroll-margin-top: var(--hh); }
 .draws:not(.draws-ready) .draw { animation: draw-show 0s 4s forwards; }
 @keyframes draw-show { to { visibility: visible; } }
 
-.hub-grid { --card-h: 580px; max-width: 1100px; margin: clamp(28px, 3.5vw, 48px) auto 0; padding: 0; list-style: none; }
-.hub-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; border: var(--border); background: var(--c, var(--yellow)); color: var(--ink); }
-.hub-card + .hub-card { margin-top: 16px; }
-.hub-card__text { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
-.hub-card__name { font: 500 clamp(2rem, 1.3rem + 2.6vw, 3.25rem) / .95 var(--f-display); letter-spacing: -.035em; }
-.hub-card__line { margin-top: 12px; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.4; }
-.hub-card__inside { margin-top: auto; padding-top: 28px; }
-.hub-card__label { margin-bottom: 8px; font: 500 .75rem / 1.2 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
-.hub-card__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 24px; margin: 0; padding: 0; border-top: 1px solid rgb(23 22 24 / .25); list-style: none; }
-.hub-card__list a { display: block; padding: 6px 0 5px; border-bottom: 1px solid rgb(23 22 24 / .25); font-size: .9375rem; line-height: 1.35; color: inherit; text-decoration: none; }
-.hub-card__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hub-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.hub-card .hub-card__go { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.hub-card .hub-card__alt { background: transparent; color: inherit; border-color: currentColor; }
-.hub-card .hub-card__go:hover, .hub-card .hub-card__go:focus-visible { background: var(--white); color: var(--ink); }
-.hub-card .hub-card__alt:hover, .hub-card .hub-card__alt:focus-visible { background: var(--ink); color: var(--white); }
-.hub-card__art { position: relative; aspect-ratio: 1; background: color-mix(in srgb, var(--c, var(--yellow)) 30%, var(--white)); }
-.hub-card__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (width <= 800px) {
-  .hub-card { grid-template-columns: 1fr; }
-  .hub-card__art { order: -1; }
-  .hub-card__art--drawn { border-left: 0; border-bottom: var(--border); }
-  .hub-card__art--drawn .draw { width: auto; height: 86%; }
-  @media (width > 560px) { .hub-card__art { aspect-ratio: 4 / 3; } }
+/* What is on your heart today? (user, 2026-12-22, tried on /trial/ first): the topics as a picker, one open at a time,
+   its drawing and its studies beside the list on wide screens, under its own name on phones. site.js opens the topics and
+   fetches each drawing when it is needed. */
+/* The picker: a list of topics and the open topic's panel */
+.picker { display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
+.picker__item { display: contents; }
+
+.picker__btn {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) 14px; align-items: center; column-gap: 14px;
+  width: 100%; min-height: 48px; padding: 8px clamp(16px, 1.6vw, 22px);
+  border: 0; border-top: var(--border); background: var(--white); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: background-color .2s ease-out;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-@media (width > 800px) and (height >= 700px) {
-  .hub-card { position: sticky; top: max(calc(var(--hh) + 20px), calc((100svh + var(--hh) - var(--card-h)) / 2)); height: var(--card-h); box-shadow: 0 18px 40px -28px rgb(0 0 0 / .35); transform: scale(calc(1 - .06 * var(--p, 0))); transform-origin: 50% 0; }
-  .hub-card + .hub-card { margin-top: 216px; }
-  .hub-card__art { aspect-ratio: auto; }
-  .hub-card::after { content: ""; position: absolute; inset: 0; z-index: 3; background: color-mix(in srgb, var(--c, var(--yellow)) 55%, #000); mix-blend-mode: multiply; opacity: calc(.85 * var(--p, 0)); pointer-events: none; }
+.picker__item:first-child .picker__btn { border-top: 0; }
+.picker__btn[aria-expanded="true"] { background: var(--c); }
+.picker__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .picker__btn[aria-expanded="false"]:hover { background: color-mix(in srgb, var(--c) 35%, var(--white)); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hub-card { transform: none; }
+.picker__dot { width: 12px; height: 12px; background: var(--c); border: var(--border); }
+.picker__words { display: grid; gap: 2px; min-width: 0; }
+.picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
+.picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
+.picker__btn[aria-expanded="true"] .picker__line { display: block; }
+.picker__mark { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: rotate .3s var(--ease); }
+.picker__btn[aria-expanded="true"] .picker__mark { rotate: 45deg; }
+
+/* The open topic: its drawing on paper, then its studies on the topic colour */
+.picker__panel { display: grid; grid-template-rows: auto 1fr; background: var(--c); }
+.picker__panel[hidden] { display: none; }
+.picker__art {
+  position: relative; aspect-ratio: 2 / 1; overflow: hidden;   /* one fixed shape: the wide pictures are made for it */
+  container-type: inline-size;
+  /* solid paper for every topic (user, 2026-12-22); a deeper paper than the opening's #FAF8F5, which read as white here */
+  --art-paper: #f3eee4;
+  background: var(--art-paper); border-bottom: var(--border);
+}
+/* The wide drawing (made for this box, picture-guide.md) fills it edge to edge. Fine lines (user, 2026-12-22: "too strong ...
+   1px or less, maybe 0.5"): the drawing is 480 units wide, so the line in units is set by the box width to come out about
+   0.6px on screen, never thinner than 0.5px on phones. No coloured glow on the paper. */
+.picker__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --line-w: .44; --paper: var(--art-paper); }
+@container (width < 560px) { .picker__art .draw { --line-w: .7; } }
+.picker__art .draw .g { display: none; }
+.picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
+/* The studies as pills: they wrap to as many lines as they need */
+.picker__list { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 0; list-style: none; }
+.picker__list a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: var(--border); border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
+  font-size: var(--fs-note); line-height: 1.2; text-decoration: none;
+  transition: background-color .2s ease-out, color .2s ease-out;
+}
+.picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .picker__list a:hover { background: var(--ink); color: var(--white); } }
+.picker__text .btn { margin-top: auto; }
+.picker__list { margin-bottom: 14px; }
+.picker__text .btn:hover, .picker__text .btn:focus-visible { background: var(--white); }
+
+/* Wide screens: the list on the left, the open panel beside it as tall as the whole list */
+@media (width >= 900px) {
+  .picker { grid-template-columns: minmax(240px, 4fr) minmax(0, 7fr); }
+  .picker__btn { grid-column: 1; height: 100%; }
+  .picker__panel { grid-column: 2; border-left: var(--border); }
+  /* Every panel sits in the same place, the closed ones unseen, so the section keeps the height of the tallest topic */
+  .picker__panel[hidden] { display: grid; visibility: hidden; }
+  .picker__btn[aria-expanded="true"] .picker__mark { rotate: 0deg; }
+  .picker__btn[aria-expanded="true"] .picker__mark path { d: path("M3 8h10M9 4l4 4-4 4"); }
+}
+
+/* Phones and tablets: each topic opens under its own name */
+@media (width < 900px) {
+  .picker__panel { grid-row: auto !important; border-top: var(--border); }
 }
 
 .questions { background: var(--off-white); }
