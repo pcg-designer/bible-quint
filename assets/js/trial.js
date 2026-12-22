@@ -370,6 +370,45 @@
   });
   reel.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(now + +b.dataset.go)));
 
+  // Pull down on the first screen to close (touch): the box follows the finger; let go past a fifth of its height,
+  // or with a quick flick, and it closes downward; otherwise it springs back
+  let pull = null;
+  track.addEventListener('touchstart', e => {
+    pull = e.touches.length === 1 && track.scrollTop <= 2
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, t: performance.now(), v: 0, on: false } : null;
+  }, { passive: true });
+  track.addEventListener('touchmove', e => {
+    if (!pull) return;
+    const t = e.touches[0], dy = t.clientY - pull.y, dx = t.clientX - pull.x;
+    if (!pull.on) {
+      if (dy > 10 && dy > Math.abs(dx) * 1.5 && track.scrollTop <= 0) { pull.on = true; frame.style.transition = 'none'; }
+      else { if (dy < -4 || Math.abs(dx) > 10) pull = null; return; }
+    }
+    e.preventDefault();
+    const at = performance.now();
+    pull.v = (dy - pull.dy) / Math.max(1, at - pull.t);
+    pull.dy = dy;
+    pull.t = at;
+    const y = Math.max(0, dy);
+    frame.style.transform = `translateY(${y}px) scale(${1 - Math.min(y / 4000, .04)})`;
+    reel.style.setProperty('--pull', Math.min(y / (frame.offsetHeight * .7), 1).toFixed(3));
+  }, { passive: false });
+  const letGo = () => {
+    const p = pull;
+    pull = null;
+    if (!p || !p.on) return;
+    frame.style.transition = '';
+    if (p.dy > frame.offsetHeight * .2 || (p.v > .5 && p.dy > 40)) {
+      frame.style.transform = `translateY(${Math.round(p.dy + frame.offsetHeight * .25)}px) scale(.96)`;
+      close(false);
+    } else {
+      frame.style.transform = '';
+      reel.style.removeProperty('--pull');
+    }
+  };
+  track.addEventListener('touchend', letGo);
+  track.addEventListener('touchcancel', letGo);
+
   // ---------- Opening and closing ----------
   const open = async (slug, push) => {
     if (shutting) { clearTimeout(shutting); shutting = 0; reel.classList.remove('is-closing'); }
@@ -400,6 +439,8 @@
       shutting = 0;
       reel.hidden = true;
       reel.classList.remove('is-closing');
+      frame.style.removeProperty('transform');   // after a pull down
+      reel.style.removeProperty('--pull');
       html.classList.remove('reel-open');
       bars.forEach(b => b.classList.remove('now', 'done'));
     };

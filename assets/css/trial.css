@@ -161,10 +161,11 @@
 @property --fg { syntax: '<color>'; inherits: true; initial-value: #171618; }
 @property --sh { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 
+@property --pull { syntax: '<number>'; inherits: false; initial-value: 0; }   /* how far the box is pulled down (0 to 1) */
 html.reel-open { overflow: hidden; }
 .reel {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
-  background: rgb(9 35 50 / .8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: rgb(9 35 50 / calc(.8 - var(--pull) * .45)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   overscroll-behavior: contain;
   --io: cubic-bezier(.77, 0, .175, 1);
   transition: opacity .3s var(--ease);
