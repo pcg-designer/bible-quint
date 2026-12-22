@@ -524,7 +524,13 @@ section[id] { scroll-margin-top: var(--hh); }
 
 /* Wide screens: the list on the left, the open panel beside it as tall as the whole list */
 @media (width >= 900px) {
-  .picker { grid-template-columns: minmax(240px, 4fr) minmax(0, 7fr); grid-auto-rows: 1fr; }   /* the seven boxes share the height evenly */
+  /* the seven boxes share the height evenly; the list is at least wide enough for the longest topic line on one line (user, 2026-12-22):
+     padding, square, two gaps, the mark, and about 23.4 letters' widths of the line (the longest, Character's, measures 23.2) */
+  .picker {
+    grid-template-columns: minmax(calc(2 * clamp(16px, 1.6vw, 22px) + var(--fs-h5) * 1.025 + var(--fs-label) * 24.6 + 52px), 4fr) minmax(0, 7fr);
+    grid-auto-rows: 1fr;
+  }
+  .picker__line { white-space: nowrap; }
   .picker__btn { grid-column: 1; height: 100%; }
   .picker__panel { grid-column: 2; border-left: var(--border); }
   /* Every panel sits in the same place, the closed ones unseen, so the section keeps the height of the tallest topic */
@@ -536,6 +542,10 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Phones and tablets: each topic opens under its own name */
 @media (width < 900px) {
   .picker__panel { grid-row: auto !important; border-top: var(--border); }
+  /* The topic line stays on one line: its letters shrink a little to fit the box (never below 10px; only phones under about 385px wide still wrap) */
+  .picker__btn { container-type: inline-size; column-gap: 12px; --lf: clamp(10px, (100cqi - 40px - var(--fs-h5) * 1.025) / 24.6, var(--fs-label)); }
+  .picker__btn .picker__line { font-size: var(--lf); }
+  .picker__btn { --dot: calc(var(--fs-h5) * 1.025 + 2px + var(--lf) * 1.19); }
 }
 
 .questions { background: var(--off-white); }
