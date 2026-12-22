@@ -10,10 +10,10 @@
 .promise__inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: 16px; margin-top: clamp(20px, 3.5svh, 44px); }
 .promise :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 
-/* The tall panel on the left: the drawing fills it, the corrections link at its foot */
-.promise__panel { display: flex; flex-direction: column; padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
+/* The left side: a tall drawing (Psalm 119:105), the corrections link at its foot */
+.promise__panel { display: flex; flex-direction: column; }   /* no box: the drawing stands on the night blue (user, 2026-12-22) */
 .promise__art { position: relative; flex: 1 1 0; min-height: 220px; }
-.promise__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --pen: var(--white); --paper: var(--night); --spot: var(--yellow); --glow: rgb(255 255 255 / .16); --line-w: 1; }
+.promise__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --pen: var(--white); --paper: var(--night); --spot: var(--yellow); --glow: rgb(255 255 255 / .16); --line-w: .9; }
 .promise__actions { margin-top: 16px; text-align: center; }
 .promise__note { font-size: .9375rem; color: rgb(255 255 255 / .82); text-underline-offset: 4px; }
 .promise__note:hover { color: var(--white); }
@@ -40,5 +40,5 @@
 }
 @media (width <= 900px) {
   .promise__inner { grid-template-columns: 1fr; }
-  .promise__art { flex: none; min-height: 0; aspect-ratio: 112 / 98; width: 100%; max-width: 360px; margin-inline: auto; }
+  .promise__art { flex: none; min-height: 0; aspect-ratio: 120 / 140; width: 100%; max-width: 320px; margin-inline: auto; }
 }
