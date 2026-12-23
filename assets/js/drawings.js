@@ -149,6 +149,11 @@
     part('older').forEach(g => walk(g, 172, 262, 700, 1100));
     part('younger').forEach(g => walk(g, 307, 304, 780, 1100));
     part('jesus').forEach(g => walk(g, 238, 240, 1350, 1200));   // straight down between the two, never across them
+    // the low sun comes up behind the hills and its light spreads (Luke 24:29, almost evening)
+    part('sun').forEach(g => {
+      g.style.transformOrigin = '118px 76px';
+      come(g, [{ transform: 'translateY(16px) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], 600, 1500);
+    });
     busy.add(svg);
     setTimeout(() => busy.delete(svg), wait + 2600);
   };
