@@ -412,8 +412,8 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 
 /* White sections one after the other have a divider line between them, as wide as the page content */
-:is(.start, .ask, .questions + .today) { padding-top: 0; }
-:is(.start, .ask, .questions + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
+:is(.start, .ask, .start + .today) { padding-top: 0; }
+:is(.start, .ask, .start + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
 :is(.start, .questions, .week, .ask) > .wrap > h2, :is(.start, .questions, .week, .ask) > .wrap > .band__lead { max-width: none; text-align: center; }
 :is(.start, .questions, .week, .ask) > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
 /* Both headings on one line on phones too (user, 2026-12-22): they shrink a little on narrow screens ('Questions People Bring to God' is about 11.7 times its size wide) */
@@ -563,6 +563,10 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-card__hint { padding-top: 20px; font: 400 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .q-card__back { background: var(--white); border-top: 0; }
 .q-card__back p { font-size: 15px; line-height: 1.55; }   /* user, 2026-12-22 (was 16px) */
+/* The colour cards on the home page have a verse on the back (user, 2026-12-23) */
+.q-card__back .verse p { font-size: 16px; line-height: 1.45; }
+@container (width < 236px) { .q-card__back .verse p { font-size: 15px; } }   /* phones and narrow columns: the card keeps its height */
+.q-card__back .verse footer { margin-top: 10px; }
 .q-card__back:focus-visible { outline-offset: 3px; }
 .q-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: auto; padding-top: 24px; font-size: 1rem; }
 .q-card__back { container-type: inline-size; }
