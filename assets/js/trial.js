@@ -118,7 +118,7 @@
     });
   };
 
-  // The way on from the last screen: the first study in this one's Further reading
+  // The way on from the last screen: the next study in the path of the grid (the last leads back to the first)
   const nextLink = d => {
     const end = track.querySelector('.rs__end');
     if (!end) return;
