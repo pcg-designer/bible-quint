@@ -189,6 +189,10 @@
 .shelf__row > li:nth-child(3n + 3) .cover::before { top: 2%; right: -44%; width: 96%; }
 .shelf__row > li:nth-child(3n + 3) .cover::after { top: 30%; left: 8%; width: 30%; }
 .cover__name { font: 500 11px / 1.3 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; overflow-wrap: break-word; }
+/* The study's own picture, a still copy, in the room between the name and the play button (it gives way to a long question) */
+.cover__art { position: relative; order: 1; flex: 1 1 0; min-height: 0; margin: 8px -4px 10px; }
+.cover__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cover:has(.cover__art) .cover__play { margin-top: 0; }
 .cover__q { order: 2; font: 500 clamp(17px, 4.6vw, 20px) / 1.12 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
 .cover__play {   /* sits just above the question, so the study's name has the whole width */
   order: 1; margin-top: auto; margin-bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
@@ -320,6 +324,10 @@ html.reel-open { overflow: hidden; }
 }
 .rs__art[data-kind="icon"] .draw { --line-w: .7; }       /* the icons are drawn 120 wide: about 1.5px lines here */
 .rs__art[data-kind="scene"] .draw { --line-w: 1.7; }     /* the topic scenes are drawn 480 wide */
+/* The study's own picture and the step pictures (2026-12-23): upright 3:4, drawn 480 wide, lines about 1px on screen.
+   On a tall screen the picture takes the room under the words, so it shows upright and large. */
+.rs__art[data-kind="pic"] { min-height: 34cqh; max-height: 58cqh; }
+.rs__art[data-kind="pic"] .draw { --line-w: 1.4; }
 .rs--verse .rs__art .draw { --spot: var(--yellow); --glow: rgb(255 255 255 / .12); }
 .rs__text { display: grid; gap: 14px; will-change: transform; zoom: var(--z, 1); }   /* --z: trial.js makes a full screen fit */
 .rs--word .rs__text { justify-items: center; text-align: center; width: 100%; max-width: min(440px, 76cqi); margin-inline: auto; }

@@ -29,6 +29,7 @@
   };
   const words = (...t) => t.join(' ').split(/\s+/).filter(Boolean).length;
 
+  const own = name => /^quick\//.test(name || '');   // the study's own upright picture, or a shared step picture
   const screen = (tone, label, kids, art) => {
     const s = el('section', `rs rs--${tone}${art ? ' rs--art' : ''}`);
     s.dataset.tone = tone;
@@ -93,7 +94,7 @@
     return [
       screen('cover', d.hub, [q, el('p', 'rs__hint', still.matches ? 'Scroll down at your own pace.'
         : 'It moves on by itself. Scroll at your own pace, or press and hold to pause.')],
-        { svg: d.scene, kind: 'scene', disc: '0.04 0 1.04', ring: '-0.26 0.14 0.62' }),
+        { svg: d.scene, kind: own(d.scene) ? 'pic' : 'scene', disc: '0.04 0 1.04', ring: '-0.26 0.14 0.62' }),
       screen('answer', 'The answer', [answer]),
       (() => {   // the round shape is sized from the whole block (word, meaning, verses), so the words stay inside it
         const ws = screen('word', 'The word', [word, el('p', `rs__mean${w.mean.length > 44 ? ' rs__mean--long' : ''}`, `\u201c${w.mean}\u201d`), note]);
@@ -104,9 +105,11 @@
         { svg: d.verseIcon, kind: 'icon', disc: '0 0 0.96', ring: '0.2 0.12 1.16' }),
       screen('example', 'From the Bible', [who, el('p', 'rs__mid', e.story), e.lesson && el('p', 'rs__small', e.lesson)]),
       screen('step', 'A step for today', [el('p', 'rs__big rs__big--xl', st.head), el('p', 'rs__small', st.text)],
-        d.icon === 'lamp-to-my-feet'   // Psalm 119:105: the round shape is the light round the flame, the lamp stands free
-          ? { svg: d.icon, kind: 'icon', shape: 'round', disc: '0.23 -0.28 0.6', ring: '0.23 -0.28 0.86' }
-          : { svg: d.icon, kind: 'icon', disc: '0 0.04 0.98', ring: '0.34 -0.3 0.4' }),
+        own(d.icon)   // the shared upright picture for this kind of step (2026-12-23)
+          ? { svg: d.icon, kind: 'pic', disc: '0 0.04 0.98', ring: '0.34 -0.3 0.4' }
+          : d.icon === 'lamp-to-my-feet'   // Psalm 119:105: the round shape is the light round the flame, the lamp stands free
+            ? { svg: d.icon, kind: 'icon', shape: 'round', disc: '0.23 -0.28 0.6', ring: '0.23 -0.28 0.86' }
+            : { svg: d.icon, kind: 'icon', disc: '0 0.04 0.98', ring: '0.34 -0.3 0.4' }),
       screen('close', 'A verse to keep', [keep, end]),
     ].map((s, i, all) => {
       s.dataset.d = d.secs[i];
@@ -341,8 +344,11 @@
       x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
       x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2;
       x.beginPath(); x.arc(cx - side * .26, cy + side * .14, side * .31, 0, Math.PI * 2); x.stroke();
-      const h = side * art.naturalHeight / art.naturalWidth;
-      x.drawImage(art, cx - side / 2 - side * .04, cy - h / 2, side, h);
+      // An upright picture is fitted by its height, so it stays inside the round shape
+      const tall = art.naturalHeight > art.naturalWidth;
+      const h = tall ? side * 1.04 : side * art.naturalHeight / art.naturalWidth;
+      const w = tall ? h * art.naturalWidth / art.naturalHeight : side;
+      x.drawImage(art, cx - w / 2 - side * .04, cy - h / 2, w, h);
     } else {
       x.fillStyle = '#ffffff'; x.beginPath(); x.arc(W - 30, H - 30, 350, 0, Math.PI * 2); x.fill();
       x.strokeStyle = 'rgba(23, 22, 24, .4)'; x.lineWidth = 2; x.beginPath(); x.arc(W - 30, H - 30, 460, 0, Math.PI * 2); x.stroke();
