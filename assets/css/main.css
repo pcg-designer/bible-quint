@@ -295,17 +295,17 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .hero__line { display: block; white-space: nowrap; }
 /* 20px between the headline, the line below it and the buttons (user: 20px at most) */
 .hero__lead { max-width: 640px; margin-top: 20px; font-size: 20px; line-height: 1.5; }
-/* The space for the picture: as wide as its column, a little upright (8 to 9), and never more than 85% of the opening's height
+/* The space for the picture: as wide as its column, almost square (24 to 23), and never more than 85% of the opening's height
    (user), so it never touches top and bottom. On a low screen the whole picture gets smaller; nothing is cut off. */
-.hero__pic { width: min(100%, 420px); aspect-ratio: 8 / 9; margin-inline: auto; overflow: hidden; }
+.hero__pic { width: min(100%, 420px); aspect-ratio: 24 / 23; margin-inline: auto; overflow: hidden; }
 /* On phones and tablets the picture sits a little lower, away from the buttons (user, 2026-12-22) */
 @media (width <= 900px) { .hero__side { margin-top: clamp(24px, 9vw, 48px); } }
 @media (width > 900px) {
   .hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
   /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most),
-     and the picture takes the rest, less 20px (user) */
+     and the picture takes all the rest, up to the edge the menu ends on (user, 2026-12-23) */
   .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
-  .hero__side { width: min(100% - 20px, (100svh - var(--hh)) * .85 * 8 / 9); }   /* on the side, not the picture, so the sand stays under the feet */
+  .hero__side { width: min(100%, (100svh - var(--hh)) * .85 * 24 / 23); margin-inline-start: auto; }
   .hero__pic { width: 100%; }
 }
 /* On paper, in the style of the Questions opening (user, 2026-12-23; it was the site yellow before). 'Answers.' has the
@@ -443,7 +443,7 @@ section[id] { scroll-margin-top: var(--hh); }
    it was drawn: the three people have a little more, so they come first. */
 .hero .draw { height: 100%; --pen: var(--ink); --grow: .6; }
 .hero .draw .s { opacity: .6; }
-.hero .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.8; }
+.hero .draw :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.8; }
 .hero .disc { fill: #ffe9a8; stroke: var(--ink); stroke-width: .6; }
 /* The drawing in the open middle of the upright card, above the words at its foot */
 /* The icon sits in the middle of the space between the question and the hint, both ways (user, 2026-12-22: bigger, centred) */

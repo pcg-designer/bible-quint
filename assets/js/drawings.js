@@ -115,39 +115,23 @@
     busy.add(svg);
   };
 
-  // The road to Emmaus (Luke 24:13-15), cut into parts so that each comes in its own way (user, 2026-12-23): the olive
-  // branches swing in, the hills draw across, the homes rise behind them, the bushes grow from the ground, far ones first,
-  // the road runs down toward us, the two disciples come walking, and then Jesus comes near and goes with them.
-  // About two and a half seconds in all. Real milliseconds, not scaled by SPEED.
+  // The road to Emmaus (Luke 24:13-32), in the same way as the Questions opening (user, 2026-12-23): the evening sun is lit
+  // first and goes down a little, and its light spreads and shows the town, the trees, the three on the road and the stones
+  // before them. About two and a half seconds in all. Real milliseconds, not scaled by SPEED.
   const emmaus = (svg, wait) => {
     svg.classList.add('is-on');
-    const part = n => [...svg.querySelectorAll(`:scope > [data-part="${n}"]`)];
+    const one = q => svg.querySelector(q);
     const come = (el, frames, at, duration, easing = OUT) => el.animate(frames, { delay: wait + at, duration, easing, fill: 'backwards' });
-    // Down the road from the village: small and far off, then near; a light step on the way
-    const walk = (g, x, from, at, duration) => {
-      g.style.transformOrigin = `${x}px 374px`;
-      const frames = [];
-      for (let i = 0; i <= 24; i++) {
-        const t = i / 24, far = (1 - t) ** 2.2, step = Math.abs(Math.sin(t * Math.PI * 4)) * 3 * (1 - t);
-        frames.push({ transform: `translate(${(from - x) * far}px, ${-150 * far - step}px) scale(${1 - .68 * far})`, opacity: Math.min(1, t * 5) });
-      }
-      come(g, frames, at, duration, 'linear');
-    };
-    part('hills').forEach(g => come(g, [{ clipPath: 'inset(-5% 100% -5% 0)' }, { clipPath: 'inset(-5% 0 -5% 0)' }], 0, 750, IN_OUT));
-    part('homes').forEach(g => come(g, [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 600));
-    part('green').forEach(g => {
-      const box = g.getBBox(), foot = box.y + box.height;
-      g.style.transformOrigin = `${box.x + box.width / 2}px ${foot}px`;
-      come(g, [{ transform: 'scale(.6, .1)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 450 + Math.max(0, foot - 100) * 2.2, 550);
-    });
-    part('road').forEach(g => ['.s', '.f'].forEach(c => g.querySelectorAll(c).forEach((el, i, all) => come(el, [{ opacity: 0 }, {}], 450 + 750 * i / all.length, 350))));
-    part('older').forEach(g => walk(g, 172, 262, 700, 1100));
-    part('younger').forEach(g => walk(g, 307, 304, 780, 1100));
-    part('jesus').forEach(g => walk(g, 238, 240, 1350, 1200));   // straight down between the two, never across them
-    // the sun goes down behind the hill (Luke 24:29, almost evening); the hill itself stays still in front of it
-    part('sun').forEach(g => come(g.firstElementChild, [{ transform: 'translateY(-26px)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], 300, 2100));
+    const lit = one('[data-part="lit"]'), sun = one('[data-part="sun"] > g'), glow = one('.evening'), reach = one('.reach');
+    lit.setAttribute('mask', 'url(#daylight)');
+    [glow, reach].forEach(el => { el.style.transformOrigin = '118px 94px'; });
+    come(sun, [{ opacity: 0 }, { opacity: 1 }], 0, 350);
+    come(sun, [{ transform: 'translateY(-14px)' }, { transform: 'none' }], 0, 2000, 'cubic-bezier(.3, .1, .3, 1)');
+    come(glow, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 150, 1300);
     busy.add(svg);
-    setTimeout(() => busy.delete(svg), wait + 2600);
+    // once everything is lit the mask is not needed, so scrolling past the picture stays light
+    come(reach, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 300, 2200, 'cubic-bezier(.3, .1, .4, 1)').finished
+      .then(() => { lit.removeAttribute('mask'); busy.delete(svg); }, () => busy.delete(svg));
   };
 
   // Nicodemus comes to Jesus by night (John 3:1-21): the lamp is lit first, its light spreads and shows the two men and the
