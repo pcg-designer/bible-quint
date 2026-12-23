@@ -129,12 +129,6 @@
     svg.classList.add('is-on');
     const part = n => [...svg.querySelectorAll(`:scope > [data-part="${n}"]`)];
     const come = (el, frames, at, duration, easing = OUT) => el.animate(frames, { delay: wait + at, duration, easing, fill: 'backwards' });
-    const draw = (g, at, span, duration) => {
-      const lines = [...g.querySelectorAll('[pathLength]')];
-      lines.forEach((el, i) => come(el, [
-        { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 }, { strokeOpacity: 1, offset: .15 },
-        { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 }], at + span * i / lines.length, duration, IN_OUT));
-    };
     // Down the road from the village: small and far off, then near; a light step on the way
     const walk = (g, x, from, at, duration) => {
       g.style.transformOrigin = `${x}px 374px`;
@@ -150,14 +144,14 @@
       g.style.transformOrigin = left ? '0px 15px' : '480px 0px';
       come(g, [{ transform: `rotate(${left ? -38 : 38}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 0, 1100);
     });
-    part('hills').forEach(g => draw(g, 0, 120, 600));
+    part('hills').forEach(g => come(g, [{ clipPath: 'inset(-5% 100% -5% 0)' }, { clipPath: 'inset(-5% 0 -5% 0)' }], 0, 750, IN_OUT));
     part('homes').forEach(g => come(g, [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 600));
     part('green').forEach(g => {
       const box = g.getBBox(), foot = box.y + box.height;
       g.style.transformOrigin = `${box.x + box.width / 2}px ${foot}px`;
       come(g, [{ transform: 'scale(.6, .1)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 450 + Math.max(0, foot - 100) * 2.2, 550);
     });
-    part('road').forEach(g => draw(g, 450, 750, 350));
+    part('road').forEach(g => ['.s', '.f'].forEach(c => g.querySelectorAll(c).forEach((el, i, all) => come(el, [{ opacity: 0 }, {}], 450 + 750 * i / all.length, 350))));
     part('older').forEach(g => walk(g, 172, 262, 700, 1100));
     part('younger').forEach(g => walk(g, 307, 304, 780, 1100));
     part('jesus').forEach(g => walk(g, 238, 240, 1350, 1200));   // straight down between the two, never across them
