@@ -271,7 +271,11 @@
   if (!grids.length) return;
   const cardsOf = el => [...el.querySelectorAll('.q-card')];
 
-  // A card turns over to its answer and back
+  const phone = matchMedia('(width <= 600px)');
+
+  // A card turns over to its verse and back. On phones the verse opens over the card beside it, so that one rests meanwhile.
+  const beside = card => { const all = cardsOf(card.parentElement); return all[all.indexOf(card) ^ 1]; };
+  const toFront = new WeakMap();
   const bind = card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');
@@ -281,9 +285,11 @@
       turn.setAttribute('aria-expanded', String(turned));
       front.inert = turned;
       back.inert = !turned;
+      if (beside(card)) beside(card).inert = turned && phone.matches;
       if (focus) (turned ? back : turn).focus({ preventScroll: true });
     };
     set(false, false);
+    toFront.set(card, () => set(false, false));
     turn.addEventListener('click', () => set(true, true));
     card.querySelector('.q-card__return').addEventListener('click', () => set(false, true));
     back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
@@ -333,10 +339,11 @@
     }
   }
 
-  // On phones the other questions stand one under the other, ten at a time; a button brings the next ten. Wider screens show them all.
+  phone.addEventListener('change', () => cardsOf(document).forEach(c => toFront.get(c)()));   // two across or four: start with the questions
+
+  // On phones the other questions come ten at a time; a button brings the next ten. Wider screens show them all.
   const STEP = 10;
   const more = document.querySelector('.ask__more');
-  const phone = matchMedia('(width <= 600px)');
   let shown = STEP;
   const show = () => {
     if (!rest) return;

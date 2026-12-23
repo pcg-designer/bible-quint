@@ -160,6 +160,45 @@
       .then(() => { lit.removeAttribute('mask'); busy.delete(svg); }, () => busy.delete(svg));
   };
 
+  // The topics' scenes in the picker on the home page (user, 2026-12-23: the same animation as the opening): a warm light is lit
+  // where the scene has its heart (the middle of the drawing's own glow: Jesus in the boat, the pot on the wheel, the horn of
+  // oil), it spreads and shows the rest, and then fades, so only the ink stays. The scene is there in
+  // about half a second and all is still after 1.2 (user, 2026-12-23: 'make the animation fast'). Real milliseconds, not scaled by SPEED.
+  const NS = 'http://www.w3.org/2000/svg';
+  const make = (name, attrs, ...inside) => {
+    const el = document.createElementNS(NS, name);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    el.append(...inside);
+    return el;
+  };
+  const byLight = (svg, wait) => {
+    let scene = svg.querySelector('.scene');
+    if (!scene) {
+      const id = svg.dataset.draw, heart = svg.querySelector('.g');
+      const at = { cx: heart.getAttribute('cx'), cy: heart.getAttribute('cy') };
+      const stop = (offset, color, opacity) => make('stop', { offset, 'stop-color': color, 'stop-opacity': opacity });
+      scene = make('g', { class: 'scene' }, ...svg.querySelectorAll(':scope > [data-layer]'));
+      svg.append(
+        make('radialGradient', { id: `warm-${id}` }, stop(0, '#ffc13d', .6), stop(.45, '#ffc13d', .2), stop(1, '#ffc13d', 0)),
+        make('radialGradient', { id: `rim-${id}` }, stop(.6, '#fff', 1), stop(1, '#fff', 0)),
+        make('mask', { id: `light-${id}`, maskUnits: 'userSpaceOnUse', x: -20, y: -20, width: 520, height: 280 },
+          make('circle', { class: 'reach', ...at, r: 800, fill: `url(#rim-${id})` })),
+        make('circle', { class: 'warm', ...at, r: 62, fill: `url(#warm-${id})`, opacity: 0 }),
+        scene);
+      svg.querySelectorAll('.reach, .warm').forEach(el => { el.style.transformOrigin = `${at.cx}px ${at.cy}px`; });
+    }
+    svg.classList.add('is-on');
+    const come = (el, frames, delay, duration, easing = OUT) => el.animate(frames, { delay: wait + delay, duration, easing, fill: 'backwards' });
+    const warm = svg.querySelector('.warm');
+    come(warm, [{ transform: 'scale(.3)' }, { transform: 'none' }], 0, 600);
+    come(warm, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .5 }, { opacity: 0 }], 0, 1200, 'linear');
+    scene.setAttribute('mask', `url(#light-${svg.dataset.draw})`);
+    busy.add(svg);
+    // when a reader goes on to another topic meanwhile, the drawing is cancelled and starts again the next time
+    come(svg.querySelector('.reach'), [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 50, 950, 'cubic-bezier(.3, .1, .4, 1)').finished
+      .then(() => scene.removeAttribute('mask'), () => {});
+  };
+
   // Nicodemus comes to Jesus by night (John 3:1-21): the lamp is lit first, its light spreads and shows the two men and the
   // roof, then the city, the moon and the stars come out, and the flame moves a little and rests. About two and a half
   // seconds in all. Real milliseconds, not scaled by SPEED.
@@ -192,6 +231,7 @@
   const start = (svg, wait) => {
     if (svg.dataset.draw === 'nicodemus-by-night') return byNight(svg, wait);
     if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
+    if (svg.closest('.picker__art')) return byLight(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
     if (groups.length) return layered(svg, groups, wait);
     const move = moveOf(svg);
