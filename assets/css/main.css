@@ -616,7 +616,14 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask__head p { margin-top: 8px; font-size: 18px; }
 .q-grid--pics { margin-top: clamp(20px, 2.4vw, 32px); }
 .q-grid--pics .q-card { aspect-ratio: 5 / 8; }
-.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; margin-top: 16px; object-fit: contain; pointer-events: none; }
+/* The front (user, 2026-12-23): the category as a pill in the top left corner, the picture in the middle, the question under it,
+   and a line of its own. The words keep the same room on every card, so pictures and questions stand level along a row. */
+.q-grid--pics .q-card__front { padding: 20px; }
+.q-card__cat { align-self: flex-start; padding: 6px 14px; border: var(--border); border-radius: 99px; background: var(--white); font: 400 13px / 18px var(--f-sans); }
+.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; margin-block: 16px; object-fit: contain; pointer-events: none; }
+.q-card__words { min-height: 126px; }
+.q-grid--pics h3 { font-size: 1.375rem; line-height: 1.12; }
+.q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: balance; }
 @media (width <= 1000px) {
   .ask-nav .wrap { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
   .ask-nav ul { justify-content: flex-start; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
