@@ -592,6 +592,37 @@ section[id] { scroll-margin-top: var(--hh); }
   .js .q-card.is-turned .q-card__back { opacity: 1; }
 }
 
+/* The Questions page (user, 2026-12-23): one card for each topic with the topic's own picture, in groups by category.
+   The cards are the home page's, a little taller (5 to 8) as these pictures are detailed and need the room. */
+.ask-top { background: var(--paper-bg); padding-bottom: clamp(16px, 2vw, 24px); text-align: center; }
+.ask-top h1 { text-wrap: balance; }
+.ask-top .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+/* The category names stay under the header while the cards go by; on phones they are one row to swipe */
+.ask-nav { position: sticky; top: var(--hh); z-index: 10; background: var(--paper-bg); border-bottom: var(--border); }
+.ask-nav ul { display: flex; justify-content: center; gap: 8px; margin: 0; padding: 12px 0; list-style: none; }
+.ask-nav a {
+  display: block; padding: 11px 14px; border: var(--border); background: var(--white); color: var(--ink);
+  font: 400 14px / 20px var(--f-sans); text-decoration: none; white-space: nowrap; transition: background-color .2s ease;
+}
+.ask-nav a[aria-current] { background: var(--c, var(--yellow)); }
+@media (hover: hover) { .ask-nav a:hover { background: var(--c, var(--yellow)); } }
+.ask { padding-top: clamp(32px, 4vw, 56px); }
+.ask[id], .ask__group { scroll-margin-top: calc(var(--hh) + 68px); }
+.ask__group + .ask__group { margin-top: var(--section); padding-top: var(--section); border-top: var(--border); }
+.ask__group[hidden] { display: none; }
+.ask__group:not([hidden]):nth-child(1 of :not([hidden])) { margin-top: 0; padding-top: 0; border-top: 0; }
+.ask__head { text-align: center; }
+.ask__head h2 { max-width: none; }
+.ask__head p { margin-top: 8px; font-size: 18px; }
+.q-grid--pics { margin-top: clamp(20px, 2.4vw, 32px); }
+.q-grid--pics .q-card { aspect-ratio: 5 / 8; }
+.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; margin-top: 16px; object-fit: contain; pointer-events: none; }
+@media (width <= 1000px) {
+  .ask-nav .wrap { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
+  .ask-nav ul { justify-content: flex-start; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ask-nav ul::-webkit-scrollbar { display: none; }
+}
+
 
 /* How we read the Bible here (user, 2026-12-22, tried on /trial/ first; replaced the photo section): on night blue, as the old home opening.
    The heading and intro centred on top; below, the lamp drawing (Psalm 119:105) as tall as the box beside it, and the box only as wide as its longest line. */
@@ -628,8 +659,8 @@ section[id] { scroll-margin-top: var(--hh); }
   .today__item { grid-template-columns: 1fr; }
   .today__arrow { align-self: auto; justify-self: center; width: 84px; height: 64px; margin: 26px 0; rotate: 90deg; }
 }
-@media (width <= 700px) {
-}
+/* The tall picture cards: three across on tablets lying down, so a card stays shorter than the screen */
+@media (900px < width <= 1100px) { .q-grid--pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Phones: the cards in one row to swipe, the next card peeking in from the side, each one stopping in place */
 @media (width <= 600px) {
   .q-grid {

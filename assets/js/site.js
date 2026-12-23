@@ -258,6 +258,40 @@
     });
   }
 
+  // Questions page (user, 2026-12-23): a category name shows only its own cards, 'All' brings every group back. The choice is
+  // in the address (/questions/#faith), so it can be shared and the browser's back button works. Without this script the
+  // names are plain links down the page.
+  const askNav = document.querySelector('.ask-nav');
+  if (askNav) {
+    const links = [...askNav.querySelectorAll('a')];
+    const groups = [...document.querySelectorAll('.ask__group')];
+    const list = document.querySelector('.ask');
+    const show = () => {
+      const id = groups.some(g => `#${g.id}` === location.hash) ? location.hash : '#all';
+      groups.forEach(g => { g.hidden = id !== '#all' && `#${g.id}` !== id; });
+      links.forEach(a => {
+        const on = a.getAttribute('href') === id;
+        a.toggleAttribute('aria-current', on);
+        if (on) {
+          a.setAttribute('aria-current', 'true');
+          const row = a.closest('ul');   // on phones: bring the chosen name into the row
+          row.scrollLeft += a.getBoundingClientRect().left - (row.clientWidth - a.offsetWidth) / 2;
+        }
+      });
+    };
+    askNav.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      show();
+      // Already down among the cards: back to the top of the new ones, at once
+      if (askNav.getBoundingClientRect().top <= parseFloat(getComputedStyle(askNav).top) + 1) list.scrollIntoView({ behavior: 'instant' });
+    });
+    window.addEventListener('popstate', show);
+    show();
+  }
+
   document.querySelectorAll('.q-card').forEach(card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');
