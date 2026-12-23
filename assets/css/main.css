@@ -616,7 +616,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-grid--pics .q-card__face { background: var(--paper-bg); }
 .q-grid--pics .q-card__face { padding: 20px; }
 .q-card__cat { display: inline-flex; align-items: center; align-self: flex-start; min-height: 30px; padding: 4px 16px; border: var(--border); background: var(--c); font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; }
-.q-card__pic { flex: 1 1 0; min-height: 0; width: calc(100% + 24px); max-width: none; margin: 20px -12px; object-fit: contain; pointer-events: none; }
+.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; max-width: none; margin: 20px 0 40px; object-fit: contain; pointer-events: none; }
 .q-card__words { min-height: var(--words); }
 .q-grid--pics h3 { max-width: none; font-size: 1.25rem; line-height: 1.12; text-wrap: wrap; }
 .q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: wrap; }
