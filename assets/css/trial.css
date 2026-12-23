@@ -1,13 +1,15 @@
-/* Trial page only (/trial/). Trial now: a new home opening, "Everyday life questions. God's Word has answers.", with the road to Emmaus. */
-
-/* Each sentence breaks into two short lines on wide screens, so the words stay large */
-.trial-hero h1 { max-width: 9.4em; font-size: clamp(2.75rem, min(1.3rem + 4vw, 9.4svh), 84px); line-height: 1.08; }
-.trial-hero .hero__line + .hero__line { margin-top: .16em; }
+/* Trial page only (/trial/). Trial now: a new home opening, "Everyday life questions. God's Word has answers."
+   The words keep the home page's own column and size; the picture fits the space beside them, never the other way round (user, 2026-12-23). */
+.trial-hero h1 { line-height: 1.1; }
 .trial-hero .hero__line { text-wrap: balance; }
+.trial-hero .hero__line + .hero__line { margin-top: .1em; }
 .trial-hero .hero-word { color: var(--hero-red); }
-.trial-hero .hero__lead { max-width: 34em; }
-.hero.trial-hero .draw { --line-w: 1.05; }
-@media (width > 900px) { .trial-hero .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } .hero.trial-hero .draw { max-width: 720px; } }
-/* The white ground fades out before its own bottom edge, so no straight line shows */
-.hero.trial-hero .hero__side::before { bottom: -16%; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .5) 45%, rgb(255 255 255 / 0) 100%); }
-@media (width > 900px) and (height < 760px) { .hero.trial-hero { padding-block: 20px 44px; } .trial-hero .hero__lead { margin-top: 18px; } .trial-hero .hero__actions { margin-top: 22px; } }
+.trial-hero .hero__lead { max-width: 640px; }
+.hero.trial-hero .hero__side::before { content: none; }
+
+/* The space for the picture: upright, 4 to 5, as wide as its column and never taller than the screen */
+.pic-space { display: grid; place-content: center; aspect-ratio: 4 / 5; width: min(100%, 420px); margin-inline: auto; border: 1px dashed var(--ink); font-size: var(--fs-note); }
+@media (width > 900px) {
+  .hero.trial-hero { padding-block: 24px 56px; }
+  .pic-space { width: min(100%, (100svh - var(--hh) - 80px) * .8); margin-inline: auto 0; }
+}
