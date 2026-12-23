@@ -308,23 +308,14 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
   .hero__side { width: min(100% - 20px, (100svh - var(--hh)) * .85 * 8 / 9); }   /* on the side, not the picture, so the sand stays under the feet */
   .hero__pic { width: 100%; }
 }
-/* On the site yellow (user, 2026-12-22). The answer word and the main button are the user's red #CC0000 (chosen after the
-   brand red, a lighter red, pure red and #FA1414): 4.1 to 1 for the large word on yellow and 5.9 to 1 for the white button
-   words. Headline at weight 600. 'Today's word' keeps its ink outline and fills with ink on hover, as on every hero. */
-.hero--yellow { --hero-red: #cc0000; overflow-x: clip; }   /* the sand reaches past the drawing; it must never widen the page */
-.hero--yellow h1 { font-weight: 600; }
-.hero--yellow .hero__answer { color: var(--hero-red); }
-.hero--yellow .hero__actions .btn--main { background: var(--hero-red); color: var(--white); border-color: var(--hero-red); }
-/* Soft sand under the travellers' feet. It reaches past the drawing's edges and fades out, so no straight edge shows. */
-.hero--yellow .hero__side { position: relative; isolation: isolate; }
-.hero--yellow .hero__side::before {
-  content: ""; position: absolute; z-index: -1; inset: auto -8% -5%; height: 62%; pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(214 146 52 / .42) 0%, rgb(214 146 52 / .24) 50%, rgb(214 146 52 / 0) 100%);
-}
-/* It spreads in slowly as the picture arrives (user, 2026-12-22). Only when drawings.js runs: without it, or for readers who
-   ask for less motion, it is simply there. */
-.draws-ready .hero--yellow .hero__side::before { opacity: 0; transform: scaleX(.85); transition: opacity 1.8s cubic-bezier(.22, 1, .36, 1) 1.2s, transform 2.2s cubic-bezier(.22, 1, .36, 1) 1.2s; }
-.draws-ready .hero--yellow .hero__side:has(.draw.is-on)::before { opacity: 1; transform: none; }
+/* On paper, in the style of the Questions opening (user, 2026-12-23; it was the site yellow before). 'Answers.' is a deep
+   golden yellow, as the evening sun in the picture: 3 to 1 on paper, the least a large word needs (the site yellow is only
+   1.4 to 1 there). The main button is the user's red #CC0000. 'Today's word' keeps its ink outline and fills with ink on hover. */
+.hero--paper h1 { font-weight: 600; }
+.hero--paper .hero__answer { color: #c98000; }
+.hero--paper .hero__pic { overflow: visible; }
+.hero--paper .hero__actions .btn--main { background: #cc0000; color: var(--white); border-color: #cc0000; }
+.hero--paper .hero__actions .btn:hover, .hero--paper .hero__actions .btn:focus-visible { background: var(--ink); border-color: var(--ink); }
 
 .verse p { font: 400 clamp(1.375rem, 1.05rem + 1.3vw, 2.125rem) / 1.36 var(--f-sans); text-wrap: pretty; }
 .verse footer { margin-top: 16px; font: 500 var(--fs-note) / 1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
@@ -444,16 +435,18 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw :is(.s, .h, .f) { fill: var(--pen); fill-rule: evenodd; stroke: var(--pen); stroke-width: var(--grow, 0); }
 .draw .s { opacity: .45; stroke-width: 0; }
 .draw .h { opacity: .25; stroke-width: 0; }
-/* The road to Emmaus in the home opening: each thing in its own colour (user, 2026-12-23: white did not go with the yellow).
-   The three people in ink and a little stronger, so they come first; the homes brown, trees and bushes green, hills, road and
-   stones a sand brown. --grow adds a little weight all round, as the picture is shown smaller than it was drawn. */
-.hero .draw { height: 100%; --grow: 2.4; }
-.hero .draw .s { opacity: .55; }
-.hero .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.6; }
-.hero .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) .s { opacity: .8; stroke-width: .5; }   /* the light ink: far grass, the far road */
-.hero .draw > :is([data-part="hills"], [data-part="road"]) { --pen: #9a5b16; }
-.hero .draw > [data-part="homes"] { --pen: #6b2f0c; }
-.hero .draw > :is([data-part="green"], [data-part="branch"]) { --pen: #2c6a2e; }
+/* The road to Emmaus in the home opening (user, 2026-12-23): ink on paper, the three people first, the country quiet, and all
+   of it warm where the low evening sun reaches (Luke 24:29). The sun and the two shades, #dusk and #dusk-people, are in the
+   drawing itself (fulllines.py). --grow adds a little weight all round, as the picture is shown smaller than it was drawn. */
+.hero .draw { height: 100%; --grow: 1.6; }
+.hero .draw .s { opacity: .8; stroke-width: .5; }   /* the light ink: far grass, the far road */
+.hero .draw > :is([data-part="hills"], [data-part="homes"], [data-part="road"], [data-part="green"]) :is(.s, .f) { fill: url(#dusk); stroke: url(#dusk); }
+.hero .draw > :is([data-part="road"], [data-part="green"]) { opacity: .85; }
+.hero .draw > [data-part="branch"] { --pen: #4d5f68; }
+.hero .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.3; }
+.hero .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) :is(.s, .f) { fill: url(#dusk-people); stroke: url(#dusk-people); }
+.hero .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) .s { opacity: .55; stroke-width: 0; }
+.hero .disc { fill: #ffe9a8; stroke: #6b3a10; stroke-width: .6; }
 /* The drawing in the open middle of the upright card, above the words at its foot */
 /* The icon sits in the middle of the space between the question and the hint, both ways (user, 2026-12-22: bigger, centred) */
 .q-card__icon { display: block; flex: none; margin: auto; width: min(62%, 210px); height: auto; --line-w: .82;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */

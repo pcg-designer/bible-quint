@@ -1,14 +1,1 @@
-/* Trial page only (/trial/). Now: the home opening on paper, in the style of the Questions opening (user, 2026-12-23). */
-.hero--paper { --hero-red: #cc0000; background: var(--paper-bg); }
-.hero--paper h1 { font-weight: 600; }
-.hero--paper .hero__answer { color: var(--hero-red); }
-.hero--paper .hero__actions .btn--main { background: var(--hero-red); color: var(--white); border-color: var(--hero-red); }
-.hero--paper .hero__actions .btn:hover, .hero--paper .hero__actions .btn:focus-visible { background: var(--ink); border-color: var(--ink); }
-.hero--paper .hero__pic { overflow: visible; }
-/* ink for the people; the country quiet, and warm where the low sun reaches it */
-.hero--paper .draw > :is([data-part="hills"], [data-part="homes"], [data-part="road"], [data-part="green"]) :is(.s, .f) { fill: url(#dusk); stroke: url(#dusk); }
-.hero--paper .draw > [data-part="branch"] { --pen: #4d5f68; }
-.hero--paper .draw > :is([data-part="road"], [data-part="green"]) { opacity: .85; }
-.hero--paper .disc { fill: #ffe9a8; stroke: #6b3a10; stroke-width: .6; }
-.hero--paper .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.3; }   /* as fine as in the Nicodemus picture */
-.hero--paper .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) :is(.s, .f) { fill: url(#dusk-people); stroke: url(#dusk-people); }
+/* Trial page only (/trial/). Empty, ready for the next trial. */
