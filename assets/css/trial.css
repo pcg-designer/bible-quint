@@ -10,11 +10,12 @@
 .trial-hero .hero__actions { margin-top: 20px; }
 .hero.trial-hero .hero__side::before { content: none; }
 
-/* The space for the picture: upright, 4 to 5, as wide as its column and never taller than the screen */
-.pic-space { display: grid; place-content: center; aspect-ratio: 4 / 5; width: min(100%, 420px); margin-inline: auto; border: 1px dashed var(--ink); font-size: var(--fs-note); }
+/* The space for the picture: as wide as its column, a little upright (8 to 9), and never more than 85% of the opening's height
+   (user, 2026-12-23), so it never touches top and bottom. On a low screen only its empty sky is trimmed. */
+.pic-space { display: grid; place-content: center; aspect-ratio: 8 / 9; width: min(100%, 420px); margin-inline: auto; border: 1px dashed var(--ink); font-size: var(--fs-note); }
 @media (width > 900px) {
   .hero.trial-hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
   /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most), and the picture takes the rest */
   .trial-hero .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
-  .pic-space { width: min(100%, (100svh - var(--hh) - 30px) * .8); margin-inline: auto 0; }
+  .pic-space { width: 100%; max-height: calc((100svh - var(--hh)) * .85); }
 }
