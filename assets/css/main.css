@@ -415,13 +415,12 @@ section[id] { scroll-margin-top: var(--hh); }
 :is(.start, .ask, .start + .today) { padding-top: 0; }
 :is(.start, .ask, .start + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
 :is(.start, .week, .ask) > .wrap > h2, :is(.start, .week, .ask) > .wrap > .band__lead { max-width: none; text-align: center; }
-:is(.start, .week, .ask) > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+:is(.start, .week, .ask) > .wrap > .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }   /* wide enough for two lines on a computer (user, 2026-12-23) */
 /* Both headings on one line on phones too (user, 2026-12-22): they shrink a little on narrow screens */
 :is(.start, .week, .ask) > .wrap > h2 { font-size: max(22px, min(var(--fs-h2), (100vw - 2 * var(--gutter)) / 11.9)); }
-/* This week's questions (user, 2026-12-23): the button in the opening brings the section up right under the header; its two sentences keep a line each */
+/* This week's questions (user, 2026-12-23): the button in the opening brings the section up right under the header */
 .week[id] { scroll-margin-top: -16px; }
-.week .band__lead span { display: block; }
-.week > .wrap > .band__lead { font-size: clamp(14px, (100vw - 2 * var(--gutter)) / 23.2, 18px); }
+.ask[id] { scroll-margin-top: -17px; }   /* the home page's "Explore all questions" lands here, past the eight already seen (user, 2026-12-23); the divider line stays under the header */
 /* Line drawings (src/drawings/, written into the page by drawing() in build.py): one even line, one flat shape in the
    topic's colour, one touch of red. src/js/drawings.js draws them once, when they come into view. */
 .draw { display: block; width: 100%; height: auto; overflow: visible; --line-w: 4; --pen: var(--ink); --paper: var(--white); --spot: var(--c, var(--yellow)); }
