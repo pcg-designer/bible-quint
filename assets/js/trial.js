@@ -1,1 +1,1 @@
-// Trial page only (/trial/). The new home opening needs no script of its own (drawings.js draws the picture).
+// Trial page only (/trial/). Empty, ready for the next trial.

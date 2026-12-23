@@ -170,27 +170,6 @@
     }).catch(() => {});
   }
 
-  // Opening headline: the two words change together. Readers who ask for less motion keep the first pair.
-  const swaps = [...document.querySelectorAll('.swap')].map(el => [...el.children]);
-  if (swaps.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let i = 0, timer = null;
-    const step = () => {
-      const next = (i + 1) % swaps[0].length;
-      swaps.forEach(words => {
-        words.forEach(w => w.classList.remove('is-out'));
-        words[i].classList.replace('is-on', 'is-out');
-        words[next].classList.add('is-on');
-      });
-      i = next;
-    };
-    const run = () => {
-      clearInterval(timer);
-      timer = document.hidden ? null : setInterval(step, 3200);
-    };
-    document.addEventListener('visibilitychange', run);
-    run();
-  }
-
   // What is on your heart today? (user, 2026-12-22): the topics as a picker.
   // Wide screens: one topic is always open; choosing another swaps the panel beside the list, and its drawing draws itself.
   // Phones: each topic opens and closes under its own name. Up and down arrows move between topics.

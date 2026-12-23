@@ -15,7 +15,6 @@
   --lime-green: #c4e456;
   --red: #b3001b;
   --green: #004e35;
-  --orchid: #cc3ae9;   /* the answer word in the home headline: the Faith pink made deeper; for large words only */
   --night: #092332;
   --hub-emotions: #bbf452;
   --hub-character: #f0f66e;
@@ -286,60 +285,53 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .band h2 { max-width: 18ch; }
 .band__lead { margin-top: 12px; font-size: var(--fs-lead); max-width: 46ch; }
 
+/* The home opening (user, 2026-12-23, tried on /trial/ first). The words keep their own width and size, and the picture is made
+   to fit the space beside them, never the other way round. */
 .hero { display: grid; align-content: center; min-height: calc(100vh - var(--hh)); min-height: calc(100svh - var(--hh)); background: var(--tone, var(--yellow)); padding-block: clamp(32px, 5vw, 64px) calc(clamp(32px, 5vw, 64px) + var(--hh) / 2); }
-.hero h1 { font-size: clamp(2.75rem, 1.1rem + 4.6vw, 88px); line-height: 1.16; }
-@media (width <= 400px) { .hero h1 { font-size: 11vw; } }
-/* Two columns on wide screens: words on the left, the right side is kept for later */
 .hero__grid { display: grid; gap: clamp(24px, 3vw, 48px); align-items: center; }
-@media (width > 900px) { .hero__grid { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); } }
-.hero__side img { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto 0; }
-@media (width <= 900px) { .hero__side:empty { display: none; } .hero__side img { max-width: min(78%, 420px); margin-inline: auto; } }
-/* On phones and tablets the drawing sits a little lower, away from the buttons, into the free room at the bottom (user, 2026-12-22) */
+/* The headline is always three lines, 'Answers.' alone on the last, as large as its column allows and 80px at most */
+.hero__main { container-type: inline-size; }
+.hero h1 { font-size: min(11.65cqi, 80px); line-height: 1.04; }
+.hero__line { display: block; white-space: nowrap; }
+/* 20px between the headline, the line below it and the buttons (user: 20px at most) */
+.hero__lead { max-width: 640px; margin-top: 20px; font-size: 20px; line-height: 1.5; }
+/* The space for the picture: as wide as its column, a little upright (8 to 9), and never more than 85% of the opening's height
+   (user), so it never touches top and bottom. On a low screen the whole picture gets smaller; nothing is cut off. */
+.hero__pic { width: min(100%, 420px); aspect-ratio: 8 / 9; margin-inline: auto; overflow: hidden; }
+/* On phones and tablets the picture sits a little lower, away from the buttons (user, 2026-12-22) */
 @media (width <= 900px) { .hero__side { margin-top: clamp(24px, 9vw, 48px); } }
-.hero__line { display: block; }
-.swap { display: inline-grid; vertical-align: top; }
-.swap > span { grid-area: 1 / 1; justify-self: start; opacity: 0; transform: translateY(.3em); transition: opacity .25s ease-out, transform .25s ease-out; }
-.swap > .is-on { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
-.swap > .is-out { transform: translateY(-.3em); }
-/* The answer word has its own colour, never a block behind it and no line around it (user, 2026-12-21): on the paper opening
-   a deeper shade of the Faith pink, easy to read there at headline size; yellow on a dark opening.
-   Tried and turned down by the user: red (alarming), forest green (looks like the ink), lime and pale pink with an ink line. */
-.swap--god > span { color: var(--orchid); }
-.on-dark .swap--god > span { color: var(--yellow); }
-.swap--god > .is-on { transition-delay: .18s; }
-/* The home opening on the site yellow (user, 2026-12-22). The answer word and the main button are
-   the user's red #CC0000 (chosen after the brand red, a lighter red, pure red and #FA1414): 4.1 to 1 for the large word on
-   yellow and 5.9 to 1 for the white button words. Headline at weight 600. 'Today's word' keeps its ink outline and fills
-   with ink on hover, as on every hero. */
-.hero--yellow { --hero-red: #cc0000; }
+@media (width > 900px) {
+  .hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
+  /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most),
+     and the picture takes the rest, less 20px (user) */
+  .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
+  .hero__side { width: min(100% - 20px, (100svh - var(--hh)) * .85 * 8 / 9); }   /* on the side, not the picture, so the sand stays under the feet */
+  .hero__pic { width: 100%; }
+}
+/* On the site yellow (user, 2026-12-22). The answer word and the main button are the user's red #CC0000 (chosen after the
+   brand red, a lighter red, pure red and #FA1414): 4.1 to 1 for the large word on yellow and 5.9 to 1 for the white button
+   words. Headline at weight 600. 'Today's word' keeps its ink outline and fills with ink on hover, as on every hero. */
+.hero--yellow { --hero-red: #cc0000; overflow-x: clip; }   /* the sand reaches past the drawing; it must never widen the page */
 .hero--yellow h1 { font-weight: 600; }
-.hero--yellow .swap--god > span { color: var(--hero-red); }
+.hero--yellow .hero__answer { color: var(--hero-red); }
 .hero--yellow .hero__actions .btn--main { background: var(--hero-red); color: var(--white); border-color: var(--hero-red); }
-/* The glow behind the sun is white, soft morning light (user, 2026-12-22: the red glow was too strong) */
-.hero.hero--yellow .draw { --spot: var(--white); --glow: var(--white); }
-/* Soft white ground under the shepherd, like sand spread along the bottom (user, 2026-12-22). It reaches past the drawing's
-   edges and fades out, so no straight edge shows. */
-.hero--yellow { overflow-x: clip; }   /* the sand reaches past the drawing; it must never widen the page */
+/* Soft sand under the travellers' feet. It reaches past the drawing's edges and fades out, so no straight edge shows. */
 .hero--yellow .hero__side { position: relative; isolation: isolate; }
 .hero--yellow .hero__side::before {
-  content: ""; position: absolute; z-index: -1; left: -6%; right: -10%; bottom: -19.5%; height: 62%; pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .5) 45%, rgb(255 255 255 / 0) 100%);
+  content: ""; position: absolute; z-index: -1; inset: auto -8% -5%; height: 62%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(214 146 52 / .42) 0%, rgb(214 146 52 / .24) 50%, rgb(214 146 52 / 0) 100%);
 }
-/* It spreads in slowly after the drawing is done, as the sun's light does (user, 2026-12-22). Only when drawings.js runs:
-   without it, or for readers who ask for less motion, it is simply there. */
+/* It spreads in slowly as the picture arrives (user, 2026-12-22). Only when drawings.js runs: without it, or for readers who
+   ask for less motion, it is simply there. */
 .draws-ready .hero--yellow .hero__side::before { opacity: 0; transform: scaleX(.85); transition: opacity 1.8s cubic-bezier(.22, 1, .36, 1) 1.2s, transform 2.2s cubic-bezier(.22, 1, .36, 1) 1.2s; }
 .draws-ready .hero--yellow .hero__side:has(.draw.is-on)::before { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .swap > span, .swap > .is-out { transform: none; } }
-.hero__lead { margin-top: clamp(20px, 2.4vw, 32px); font-size: 20px; line-height: 1.5; }
-.hero__break { display: none; }
-@media (width > 1100px) { .hero__break { display: inline; } }
 
 .verse p { font: 400 clamp(1.375rem, 1.05rem + 1.3vw, 2.125rem) / 1.36 var(--f-sans); text-wrap: pretty; }
 .verse footer { margin-top: 16px; font: 500 var(--fs-note) / 1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .verse cite { font-style: normal; }
 .verse--large p { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem); line-height: 1.24; max-width: 25ch; }
 
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 2.8vw, 36px); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 /* The two opening buttons are 16px on every screen; the padding shrinks with the screen instead (user, 2026-12-22).
    Every other button keeps the smaller size. */
 .hero__actions .btn { font-size: 1rem; padding-inline: clamp(14px, .5rem + .8vw, 24px); }
@@ -452,11 +444,16 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw :is(.s, .h, .f) { fill: var(--pen); fill-rule: evenodd; stroke: var(--pen); stroke-width: var(--grow, 0); }
 .draw .s { opacity: .45; stroke-width: 0; }
 .draw .h { opacity: .25; stroke-width: 0; }
-.hero .draw { --paper: var(--tone, var(--paper-bg)); --spot: var(--yellow); --glow: var(--yellow); --grow: 2; max-width: 620px; margin-inline: auto 0; }
-/* On wide screens the drawing is a little wider than its column and reaches into the space beside the headline (user, 2026-12-21: bigger) */
-@media (width > 1100px) { .hero .draw { width: 108%; margin-left: -8%; } }
-.on-dark .hero .draw { --pen: var(--white); }
-@media (width <= 900px) { .hero .draw { max-width: min(90%, 430px); margin-inline: auto; } }
+/* The road to Emmaus in the home opening: each thing in its own colour (user, 2026-12-23: white did not go with the yellow).
+   The three people in ink and a little stronger, so they come first; the homes brown, trees and bushes green, hills, road and
+   stones a sand brown. --grow adds a little weight all round, as the picture is shown smaller than it was drawn. */
+.hero .draw { height: 100%; --grow: 2.4; }
+.hero .draw .s { opacity: .55; }
+.hero .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.6; }
+.hero .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) .s { opacity: .8; stroke-width: .5; }   /* the light ink: far grass, the far road */
+.hero .draw > :is([data-part="hills"], [data-part="road"]) { --pen: #9a5b16; }
+.hero .draw > [data-part="homes"] { --pen: #6b2f0c; }
+.hero .draw > :is([data-part="green"], [data-part="branch"]) { --pen: #2c6a2e; }
 /* The drawing in the open middle of the upright card, above the words at its foot */
 /* The icon sits in the middle of the space between the question and the hint, both ways (user, 2026-12-22: bigger, centred) */
 .q-card__icon { display: block; flex: none; margin: auto; width: min(62%, 210px); height: auto; --line-w: .82;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */
