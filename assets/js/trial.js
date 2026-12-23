@@ -118,22 +118,18 @@
     });
   };
 
-  // The way on from the last screen: the next study on the reader's own list from today's check-in, if they came
-  // from there; otherwise the first study in this one's Further reading
-  let queue = null;
+  // The way on from the last screen: the first study in this one's Further reading
   const nextLink = d => {
     const end = track.querySelector('.rs__end');
     if (!end) return;
     end.querySelector('.rs__next')?.remove();
-    const k = queue ? queue.findIndex(x => x.slug === current) : -1;
-    const mine = k > -1 ? queue[k + 1] : null;
-    const n = mine || d.next;
+    const n = d.next;
     if (!n) return;
     const nx = el('a', 'rs__next');
     nx.href = base + n.url.replace(/^\//, '');
     nx.dataset.reel = n.slug;
     nx.style.setProperty('--nc', n.color);
-    nx.append(el('span', 'rs__nextLabel', mine ? 'Next for you today' : 'Next quick look'), el('span', 'rs__nextName', n.name));
+    nx.append(el('span', 'rs__nextLabel', 'Next scroll study'), el('span', 'rs__nextName', n.name));
     end.append(nx);
   };
 
@@ -165,7 +161,7 @@
     parts = slides.map(s => ({ s, art: s.querySelector('.rs__art'), text: s.querySelector('.rs__text'), moved: false }));
     frame.style.setProperty('--c', d.color);
     reel.style.setProperty('--c', d.color);
-    reel.setAttribute('aria-label', `Quick look: ${d.title}`);
+    reel.setAttribute('aria-label', `Bible Scroll Study: ${d.title}`);
     seen = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) show(slides.indexOf(e.target)); });
     }, { root: track, threshold: .6 });
@@ -541,12 +537,6 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const inside = reel.contains(a);   // 'Next quick look': the new reel takes the place of this one in the history
-    const list = a.closest('.ci__result');   // the check-in's suggestions: their order becomes the reader's own list
-    if (list) {
-      queue = [...list.querySelectorAll('a[data-reel].ci__go--main')].map(x => ({
-        slug: x.dataset.reel, url: x.getAttribute('href').slice(base.length - 1), name: x.dataset.name, color: x.dataset.color,
-      }));
-    } else if (!inside) queue = null;
     if (!inside && reel.hidden) {
       // The box grows out of the link that was tapped, and goes back into it on closing
       const r = a.getBoundingClientRect(), k = innerWidth < 768 ? .95 : .85;
@@ -589,281 +579,5 @@
       if (e.shiftKey && (document.activeElement === first || document.activeElement === track)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-  });
-})();
-
-// ---------- The daily check-in (user, 2026-12-22) ----------
-// Three sets of everyday moments for the visitor's own date (assets/data/checkin/MM.json; the list is made by
-// research/checkin/calendar.py). Each set is one study. The reader answers each moment "That's me" or "Not today",
-// by swiping the card or with the buttons or arrow keys; at the end the studies they recognised are suggested,
-// to scroll (the quick look) or to read in full. The day buttons are for the trial only.
-(() => {
-  const box = document.querySelector('.ci');
-  if (!box) return;
-  const base = document.getElementById('quick-look')?.dataset.base || '/';
-  const deck = box.querySelector('.ci__deck'), result = box.querySelector('.ci__result');
-  const btns = box.querySelector('.ci__btns'), live = box.querySelector('.ci__live');
-  const sets = [...box.querySelectorAll('.ci__sets > span')];
-  const dateEl = box.querySelector('.ci__date');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const months = new Map();
-  let info = null, cards = [], at = 0, said = [], mine = [], ans = [], day = new Date(), busy = false, hint = () => {};
-  const back = box.querySelector('.ci__back');
-
-  const el = (tag, cls, text) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  };
-  const getJSON = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-
-  // The topic's Bible scene on each card, as on the reel's first screen. Put in when the card is next up, drawn when it
-  // comes to the top, taken out once answered (each copy gets its own id for the glow, so no two clash).
-  const scenes = new Map();
-  const scene = name => {
-    if (!scenes.has(name)) scenes.set(name, fetch(`${base}assets/drawings/q/${name}.svg`).then(r => (r.ok ? r.text() : '')).catch(() => ''));
-    return scenes.get(name);
-  };
-  const dress = async (li, top) => {
-    const art = li.querySelector('.ci__art');
-    if (!art.firstElementChild && !art.dataset.wait) {
-      art.dataset.wait = '1';
-      const t = (await scene(info[cards[li.dataset.i].slug].scene)).replace(/(id="|url\(#)glow-/g, `$1glow-c${li.dataset.i}-`);
-      art.innerHTML = t;
-    }
-    const svg = art.querySelector('svg');
-    if (top && svg && !svg.dataset.drawn && window.bqDraw) { svg.dataset.drawn = '1'; window.bqDraw(svg); }
-  };
-  const key = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-  const load = async () => {
-    info = info || await getJSON(`${base}assets/data/checkin/studies.json`);
-    const mm = key(day).slice(0, 2);
-    if (!months.has(mm)) months.set(mm, await getJSON(`${base}assets/data/checkin/${mm}.json`));
-    const today = months.get(mm)?.[key(day)];
-    dateEl.textContent = day.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-    if (!info || !today) { deck.replaceChildren(el('li', 'ci__card ci__card--none', 'The moments for today could not be loaded.')); return; }
-    start(today);
-  };
-
-  // One card for each moment, three for each set
-  const start = today => {
-    said = today.map(() => 0);
-    mine = today.map(() => []);   // the moments the reader said 'That's me' to, set by set
-    ans = [];
-    cards = [];
-    today.forEach(([slug, idx], k) => idx.forEach(j => cards.push({ slug, set: k, text: info[slug].moments[j] })));
-    deck.replaceChildren(...cards.map((c, i) => {
-      const li = el('li', 'ci__card');
-      li.style.setProperty('--c', info[c.slug].color);
-      const art = el('div', 'ci__art');
-      art.setAttribute('aria-hidden', 'true');
-      li.append(el('p', 'ci__ask', 'Is this you today?'), art, el('p', 'ci__moment', c.text),
-        el('span', 'ci__tag ci__tag--yes', 'That\u2019s me'), el('span', 'ci__tag ci__tag--no', 'Not today'));
-      li.querySelectorAll('.ci__tag').forEach(t => t.setAttribute('aria-hidden', 'true'));
-      li.dataset.i = i;
-      return li;
-    }));
-    at = 0;
-    result.hidden = true;
-    deck.hidden = false;
-    btns.hidden = false;
-    box.dataset.today = JSON.stringify(today);
-    stack();
-    hint();
-  };
-
-  // The top card and the two under it; the rest wait out of sight
-  const stack = () => {
-    [...deck.children].forEach((li, i) => {
-      const k = i - at;
-      li.style.setProperty('--k', Math.max(0, Math.min(k, 3)));
-      li.classList.toggle('is-top', k === 0);
-      li.hidden = k < -1 || k > 2;   // the card just answered stays until it has flown off
-      li.setAttribute('aria-hidden', String(k !== 0));
-      if (k === 0 || k === 1) dress(li, k === 0).then(() => { if (li.classList.contains('is-top')) dress(li, true); });
-      else if (k < -1) { const a = li.querySelector('.ci__art'); a.replaceChildren(); delete a.dataset.wait; }
-    });
-    back.disabled = at === 0 || at >= cards.length;
-    sets.forEach((s, k) => {
-      const inSet = cards.map((c, i) => [c, i]).filter(([c]) => c.set === k);
-      const done = inSet.filter(([, i]) => i < at).length;
-      s.style.setProperty('--f', done / inSet.length);
-    });
-    if (at < cards.length) live.textContent = cards[at].text;
-  };
-
-  const answer = (yes, li = deck.children[at]) => {
-    if (busy || !li || at >= cards.length) return;
-    busy = true;
-    if (yes) { said[cards[at].set]++; mine[cards[at].set].push(cards[at].text); }
-    ans[at] = yes;
-    li.classList.add(yes ? 'is-yes' : 'is-no');
-    li.style.transition = '';
-    li.style.transform = '';
-    at++;
-    stack();
-    const next = () => { busy = false; li.hidden = true; if (at >= cards.length) finish(); };
-    if (still.matches) next(); else setTimeout(next, 320);
-  };
-
-  // Go back one: the last card comes back from the side it left by, and its answer is taken back
-  const undo = () => {
-    if (busy || at === 0 || at >= cards.length) return;
-    at--;
-    const li = deck.children[at], c = cards[at];
-    if (ans[at]) { said[c.set]--; mine[c.set].pop(); }
-    li.hidden = false;
-    li.classList.add(ans[at] ? 'is-yes' : 'is-no');
-    li.getBoundingClientRect();   // start from where it flew off to
-    li.classList.remove('is-yes', 'is-no');
-    stack();
-    live.textContent = `Back one. ${c.text}`;
-  };
-
-  const finish = () => {
-    const today = JSON.parse(box.dataset.today);
-    const picked = today.map(([slug], k) => ({ slug, n: said[k], you: mine[k] })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
-    const list = picked.length ? picked : today.map(([slug]) => ({ slug, n: 0, you: [] }));
-    result.replaceChildren(
-      el('h3', 'ci__resultTitle', picked.length ? 'For you today' : 'A quiet day'),
-      el('p', 'ci__resultLead', picked.length
-        ? 'From what sounds like you today, these studies may help. Scroll through one in a minute, or read it in full.'
-        : 'None of these sounded like you today. Here they are anyway, for a day when they might.'),
-      (() => {
-        const ul = el('ul', 'ci__list');
-        list.forEach(({ slug, you }) => {
-          const s = info[slug], li = el('li', 'ci__pick');
-          li.style.setProperty('--c', s.color);
-          const href = base + s.url.replace(/^\//, '');
-          const scroll = el('a', 'ci__go ci__go--main', 'Scroll it');
-          scroll.href = href;
-          scroll.dataset.reel = slug;
-          scroll.dataset.name = s.name;
-          scroll.dataset.color = s.color;
-          scroll.setAttribute('aria-label', `Scroll it: a quick look at ${s.name}`);
-          const read = el('a', 'ci__go', 'Read it');
-          read.href = href;
-          read.setAttribute('aria-label', `Read it: the full study of ${s.name}`);
-          const go = el('div', 'ci__goes');
-          go.append(scroll, read);
-          // why this study: the moments the reader recognised
-          let why = null;
-          if (you.length) {
-            why = el('div', 'ci__why');
-            const ul2 = el('ul');
-            you.forEach(t => ul2.append(el('li', '', t)));
-            why.append(el('p', 'ci__whyLabel', 'You said \u201cthat\u2019s me\u201d to'), ul2);
-          }
-          li.append(el('p', 'ci__hub', s.hub), el('h4', 'ci__name', s.name), why || '', el('p', 'ci__line', s.line), go);
-          ul.append(li);
-        });
-        return ul;
-      })(),
-      (() => { const b = el('button', 'ci__again', 'Start again'); b.type = 'button'; return b; })());
-    deck.hidden = true;
-    btns.hidden = true;
-    result.hidden = false;
-    result.focus({ preventScroll: true });
-  };
-
-  btns.addEventListener('click', e => {
-    const b = e.target.closest('[data-ans]');
-    if (b) answer(b.dataset.ans === '1');
-  });
-  back.addEventListener('click', undo);
-  deck.addEventListener('keydown', e => {
-    if (e.key === 'Backspace') { e.preventDefault(); undo(); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); answer(true); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); answer(false); }
-  });
-  result.addEventListener('click', e => {
-    if (e.target.closest('.ci__again')) { start(JSON.parse(box.dataset.today)); deck.focus(); }
-  });
-  box.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => {
-    day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + +b.dataset.day);
-    load();
-  }));
-
-  // Swipe: the card follows the finger exactly; let go past a third of its width (or with a quick flick) to answer,
-  // otherwise it springs back
-  let drag = null;
-  deck.addEventListener('pointerdown', e => {
-    const li = e.target.closest('.ci__card.is-top');
-    if (!li || busy) return;
-    drag = { li, x: e.clientX, t: performance.now(), dx: 0, v: 0, w: li.offsetWidth };
-    li.setPointerCapture(e.pointerId);
-    li.style.transition = 'none';
-  });
-  deck.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const now = performance.now(), dx = e.clientX - drag.x;
-    drag.v = (dx - drag.dx) / Math.max(1, now - drag.t);
-    drag.dx = dx;
-    drag.t = now;
-    drag.li.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
-    drag.li.style.setProperty('--yes', Math.max(0, Math.min(1, dx / (drag.w * .3))));
-    drag.li.style.setProperty('--no', Math.max(0, Math.min(1, -dx / (drag.w * .3))));
-  });
-  const release = () => {
-    if (!drag) return;
-    const { li, dx, v, w } = drag;
-    drag = null;
-    li.style.removeProperty('--yes');
-    li.style.removeProperty('--no');
-    if (Math.abs(dx) > w * .3 || (Math.abs(v) > .5 && Math.abs(dx) > 24)) {
-      li.style.transition = '';
-      answer(dx > 0, li);
-    } else {
-      li.style.transition = 'transform .25s cubic-bezier(.23, 1, .32, 1)';
-      li.style.transform = '';
-    }
-  };
-  deck.addEventListener('pointerup', release);
-  deck.addEventListener('pointercancel', release);
-
-  // Load when the check-in comes near
-  const near = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '300px' });
-  near.observe(box);
-
-  // Once, when the deck is first well in view: the top card leans right ("That's me") then left ("Not today"), to show
-  // it can be swiped. Stops the moment the reader touches it; none for readers who ask for less motion.
-  const stopHint = () => deck.querySelector('.is-hint')?.classList.remove('is-hint');
-  let hinted = false, inView = false;
-  hint = () => {   // called when the deck comes into view and when its cards are ready, whichever is last
-    const li = deck.querySelector('.ci__card.is-top');
-    if (hinted || !inView || !li || at !== 0) return;
-    hinted = true;
-    seenDeck.disconnect();
-    if (still.matches) return;
-    setTimeout(() => {
-      if (at !== 0 || drag || !li.classList.contains('is-top')) return;
-      li.classList.add('is-hint');
-      li.addEventListener('animationend', e => { if (e.animationName === 'ci-hint') li.classList.remove('is-hint'); });
-    }, 900);
-  };
-  const seenDeck = new IntersectionObserver(es => { inView = es.some(x => x.isIntersecting); hint(); }, { threshold: .7 });
-  seenDeck.observe(deck);
-  deck.addEventListener('pointerdown', stopHint, true);
-  btns.addEventListener('click', stopHint, true);
-})();
-
-// ---------- The shelves of covers: arrow buttons for a mouse (phones swipe) ----------
-(() => {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.shelf').forEach(shelf => {
-    const row = shelf.querySelector('.shelf__row');
-    const [back, more] = shelf.querySelectorAll('.shelf__arrow');
-    const ends = () => {
-      back.disabled = row.scrollLeft <= 2;
-      more.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
-    };
-    shelf.querySelectorAll('.shelf__arrow').forEach(b => b.addEventListener('click', () => {
-      row.scrollBy({ left: +b.dataset.dir * row.clientWidth * .85, behavior: still.matches ? 'auto' : 'smooth' });
-    }));
-    row.addEventListener('scroll', () => requestAnimationFrame(ends), { passive: true });
-    window.addEventListener('resize', ends);
-    ends();
   });
 })();
