@@ -127,7 +127,15 @@
       // The day's verse may be longer or shorter than the one the page came with, which moves what is below it.
       // A visitor who came for a place further down (View past days) is put back on it.
       const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (place && !box.closest('section').contains(place) && performance.now() < 4000) place.scrollIntoView({ behavior: 'instant' });
+      if (place && !box.closest('section').contains(place) && performance.now() < 4000) {
+        // More than once, as the browser may still be gliding there and the fonts may still come; never against the reader's own hand.
+        let ours = true;
+        for (const act of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(act, () => { ours = false; }, { once: true, passive: true });
+        const put = () => { if (ours) place.scrollIntoView({ behavior: 'instant' }); };
+        put();
+        document.fonts.ready.then(() => requestAnimationFrame(put));
+        for (const wait of [150, 500, 1000]) setTimeout(put, wait);
+      }
     }).catch(() => {});
   }
 

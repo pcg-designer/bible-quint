@@ -593,7 +593,7 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 
 /* The Questions page (user, 2026-12-23): one card for each topic with the topic's own picture, in groups by category.
-   The cards are the home page's, a little taller (5 to 8) as these pictures are detailed and need the room. */
+   The cards are the home page's, a little taller (4 to 7) as these pictures are detailed and need the room. */
 .ask-top { background: var(--paper-bg); padding-bottom: clamp(16px, 2vw, 24px); text-align: center; }
 .ask-top h1 { text-wrap: balance; }
 .ask-top .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
@@ -615,12 +615,14 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask__head h2 { max-width: none; }
 .ask__head p { margin-top: 8px; font-size: 18px; }
 .q-grid--pics { margin-top: clamp(20px, 2.4vw, 32px); }
-.q-grid--pics .q-card { aspect-ratio: 5 / 8; }
-/* The front (user, 2026-12-23): the category as a pill in the top left corner, the picture in the middle, the question under it,
-   and a line of its own. The words keep the same room on every card, so pictures and questions stand level along a row. */
+.q-grid--pics .q-card { aspect-ratio: 4 / 7; }
+/* The front (user, 2026-12-23): on light paper, the category's colour only on its tag, top left, the same tag as in the home page's
+   picker; the picture in the middle, its sides brushed out so it belongs to the card; the question under it, and a line of its own.
+   The words keep the same room on every card, so pictures and questions stand level along a row. */
+.q-grid--pics .q-card__face { background: var(--paper-bg); }
 .q-grid--pics .q-card__front { padding: 20px; }
-.q-card__cat { align-self: flex-start; padding: 6px 14px; border: var(--border); border-radius: 99px; background: var(--white); font: 400 13px / 18px var(--f-sans); }
-.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; margin-block: 16px; object-fit: contain; pointer-events: none; }
+.q-card__cat { display: inline-flex; align-items: center; align-self: flex-start; min-height: 30px; padding: 4px 16px; border: var(--border); background: var(--c); font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; }
+.q-card__pic { flex: 1 1 0; min-height: 0; width: calc(100% + 24px); max-width: none; margin: 10px -12px 12px; object-fit: contain; pointer-events: none; }
 .q-card__words { min-height: 126px; }
 .q-grid--pics h3 { font-size: 1.375rem; line-height: 1.12; }
 .q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: balance; }
