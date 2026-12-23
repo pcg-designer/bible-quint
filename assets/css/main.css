@@ -295,17 +295,17 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .hero__line { display: block; white-space: nowrap; }
 /* 20px between the headline, the line below it and the buttons (user: 20px at most) */
 .hero__lead { max-width: 640px; margin-top: 20px; font-size: 20px; line-height: 1.5; }
-/* The space for the picture: as wide as its column, almost square (24 to 23), and never more than 85% of the opening's height
+/* The space for the picture: as wide as its column, a little wide (80 to 73), and never more than 85% of the opening's height
    (user), so it never touches top and bottom. On a low screen the whole picture gets smaller; nothing is cut off. */
-.hero__pic { width: min(100%, 420px); aspect-ratio: 24 / 23; margin-inline: auto; overflow: hidden; }
+.hero__pic { width: min(100%, 420px); aspect-ratio: 80 / 73; margin-inline: auto; overflow: hidden; }
 /* On phones and tablets the picture sits a little lower, away from the buttons (user, 2026-12-22) */
 @media (width <= 900px) { .hero__side { margin-top: clamp(24px, 9vw, 48px); } }
 @media (width > 900px) {
-  .hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
+  .hero { padding-block: 0; }   /* no space of its own: words and picture sit in the exact middle of the opening (user, 2026-12-23) */
   /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most),
      and the picture takes all the rest, up to the edge the menu ends on (user, 2026-12-23) */
   .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
-  .hero__side { width: min(100%, (100svh - var(--hh)) * .85 * 24 / 23); margin-inline-start: auto; }
+  .hero__side { width: min(100%, (100svh - var(--hh)) * .85 * 80 / 73); margin-inline-start: auto; }
   .hero__pic { width: 100%; }
 }
 /* On paper, in the style of the Questions opening (user, 2026-12-23; it was the site yellow before). 'Answers.' has the
@@ -316,7 +316,7 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .hero--paper .hero__answer { width: fit-content; background: linear-gradient(#ffc13d 12%, #c46a00 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 }
-.hero--paper .hero__pic { overflow: visible; }
+.hero--paper .hero__pic, .hero--paper .hero__pic .draw { overflow: visible; }   /* the sun's glow */
 .hero--paper .hero__actions .btn--main { background: #cc0000; color: var(--white); border-color: #cc0000; }
 .hero--paper .hero__actions .btn:hover, .hero--paper .hero__actions .btn:focus-visible { background: var(--ink); border-color: var(--ink); }
 
