@@ -436,6 +436,9 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw .rf { fill: var(--red); }
 .draw .t { fill: none; stroke: var(--pen); stroke-opacity: .5; stroke-width: calc(var(--line-w) * .7); }
 .draw .k { fill: var(--pen); stroke: none; }   /* dense patches such as beards, each path at the shade it has in the source (traced.py tones) */
+/* The fine strokes of shade in the pen drawings on the colour cards (research/drawing-trial/cardicons.py); rq in red */
+.draw :is(.q, .rq) { fill: none; stroke: var(--pen); stroke-opacity: .8; stroke-width: calc(var(--line-w) * .5); }
+.draw .rq { stroke: var(--red); stroke-opacity: 1; stroke-width: calc(var(--line-w) * .75); }
 .draw { --glow: var(--white); }
 /* The big Bible scenes: filled shapes cut from the original drawing (research/drawing-trial/fulllines.py), so every line is whole.
    .s is all the ink, light (folds, hair, far things), .h the middle and .f the dark ink over it; --grow adds a little weight. */
@@ -451,7 +454,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .hero .disc { fill: #ffe9a8; stroke: var(--ink); stroke-width: .6; }
 /* The drawing in the open middle of the upright card, above the words at its foot */
 /* The icon sits in the middle of the space between the question and the hint, both ways (user, 2026-12-22: bigger, centred) */
-.q-card__icon { display: block; flex: none; margin: auto; width: min(62%, 210px); height: auto; --line-w: .82;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */
+.q-card__icon { display: block; flex: none; margin: auto; width: min(80%, 230px); height: auto; --line-w: .62;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */
   --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
 .draw [data-m="page"] { visibility: hidden; }
 /* Hidden until drawings.js draws them; if that script never arrives, they show after four seconds */
@@ -566,6 +569,7 @@ section[id] { scroll-margin-top: var(--hh); }
 /* The colour cards on the home page have a verse on the back (user, 2026-12-23) */
 .q-card__back .verse p { font-size: 16px; line-height: 1.45; }
 @container (width < 236px) { .q-card__back .verse p { font-size: 15px; } }   /* phones and narrow columns: the card keeps its height */
+.q-card__back .verse--long p { font-size: 15px; }   /* over 200 letters: the card keeps its height */
 .q-card__back .verse footer { margin-top: 10px; }
 .q-card__back:focus-visible { outline-offset: 3px; }
 .q-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: auto; padding-top: 24px; font-size: 1rem; }
@@ -668,7 +672,7 @@ section[id] { scroll-margin-top: var(--hh); }
 
 @media (width <= 1100px) {
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .q-card__icon { --line-w: .6; }   /* the icons are larger here (about 185 to 210px), so a thinner line still draws about 1px */
+  .q-card__icon { --line-w: .55; }   /* the icons are larger here, so a thinner line still draws about 1px */
 }
 @media (width <= 900px) {
   /* One card under the other, the arrow pointing down */
@@ -686,7 +690,7 @@ section[id] { scroll-margin-top: var(--hh); }
   }
   .q-grid::-webkit-scrollbar { display: none; }
   .q-card { scroll-snap-align: start; }
-  .q-card__icon { --line-w: .95; }   /* smaller icons (about 110 to 145px) */
+  .q-card__icon { --line-w: .64; }
   /* The other questions on the Questions page: one card under the other, ten at a time (site.js); this week's stay a row to swipe */
   .ask .q-grid { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
 }

@@ -82,6 +82,15 @@
     'stone-with-a-new-shoot': { at: 1000, live: (p, t) => [sway(p.shoot[0], '63px 65px', [5, -3, 1.5], t, 2200)] },
     // Hebrews 12:11, the peaceful fruit: the branch bows a little under its fruit
     'branch-with-fruit': { at: 1000, live: (p, t) => [sway(p.branch[0], '10px 100px', [2.5, -1.5, .8], t, 2200)] },
+    // The colour cards on the home page (user, 2026-12-23): each icon shows its question
+    'door-to-knock-at': { at: 900, live: (p, t) => [sway(p.ring[0], '72.5px 68px', [-28, 16, -12, 5], t, 1700)] },
+    'sparrow-alone-on-a-housetop': { at: 900, live: (p, t) => [sway(p.bird[0], '64px 82px', [4, -2.5, 1], t, 2000)] },
+    'scales-in-balance': { at: 1000, live: (p, t) => [sway(p.beam[0], '60px 35px', [-6, 4, -2, .8], t, 2400)] },
+    'basin-and-towel': { at: 1000, live: (p, t) => [slide(p.ripple[0], [4, -3, 1.5], t, 2000), sway(p.towel[0], '88px 55px', [1.6, -1, .5], t, 2000)] },
+    'plant-being-watered': { at: 1000, live: (p, t) => [sway(p.jug[0], '24px 38px', [7, -3, 1.5], t, 2000), sway(p.plant[0], '79px 80px', [3, -2, 1], t + 300, 2000)] },
+    'path-to-the-top': { at: 1100, live: (p, t) => [sway(p.flag[0], '64.6px 12px', [-9, 6, -3], t, 1800)] },
+    'coin-into-a-jar': { at: 900, live: (p, t) => [play(p.coin[0], [0, -9, 0, -3, 0].map(y => ({ transform: `translateY(${y}px)`, easing: SWAY })), t, 1700, 'linear')] },
+    'helmet-of-salvation': { at: 1000, live: (p, t) => [sway(p.helmet[0], '62px 112px', [-4, 2.5, -1], t, 2000)] },
     'lamp-to-my-feet': { at: 1000, live: (p, t) => [sway(p.flame[0], '88px 60px', [4, -3, 1.5], t, 1800)] },
   };
 
@@ -194,8 +203,8 @@
         play(el, [{ fillOpacity: 0, transform: 'scale(.72)' }, { fillOpacity: 1, transform: 'none' }], i ? at : wait, 1100, OUT);
         return;
       }
-      if (!['l', 'r', 't'].includes(kind)) play(el, [{ fillOpacity: 0 }, { fillOpacity: 1 }], at, 450, 'ease-out');
-      if (['l', 'r', 'w', 'rw', 't'].includes(kind)) line(el, at, move.slow || (big ? 600 : 850));
+      if (!['l', 'r', 't', 'q', 'rq'].includes(kind)) play(el, [{ fillOpacity: 0 }, { fillOpacity: 1 }], at, 450, 'ease-out');
+      if (['l', 'r', 'w', 'rw', 't', 'q', 'rq'].includes(kind)) line(el, at, move.slow || (big ? 600 : 850));
     });
     if (move.arrive) move.arrive(p);
     if (move.live) until(svg, move.live(p, wait + move.at));
