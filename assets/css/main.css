@@ -601,9 +601,12 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask-hero__grid { display: grid; gap: 20px; align-items: center; }
 .ask-hero h1 { max-width: none; font-size: clamp(2.75rem, 1.2rem + 6.6vw, 5rem); line-height: 1.04; font-weight: 600; }
 .ask-hero h1 span { display: block; white-space: nowrap; }
-.ask-hero__words p { max-width: 30em; margin-top: 20px; font-size: 20px; line-height: 1.5; }
+.ask-hero__lead { max-width: 30em; margin-top: 20px; font-size: 20px; line-height: 1.5; }
+/* One button down to the cards, in the same red as on the home opening (user, 2026-12-23) */
+.ask-hero .btn--main { background: #cc0000; color: var(--white); border-color: #cc0000; }
+.ask[id] { scroll-margin-top: -16px; }   /* the cards stop just under the header */
 .ask-hero__pic { width: min(100%, 560px); margin-inline: auto; }
-@media (width <= 600px) { .ask-hero__words p { font-size: 18px; } }
+@media (width <= 600px) { .ask-hero__lead { font-size: 18px; } }
 @media (width > 900px) {
   .ask-hero { min-height: calc((100svh - var(--hh)) * .8); padding-block: 0 24px; }
   .ask-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; }
