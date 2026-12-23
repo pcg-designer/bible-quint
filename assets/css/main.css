@@ -464,7 +464,7 @@ section[id] { scroll-margin-top: var(--hh); }
    its drawing and its studies beside the list on wide screens, under its own name on phones. site.js opens the topics and
    fetches each drawing when it is needed. */
 /* The picker: a list of topics and the open topic's panel */
-.picker { --art-paper: #f3eee4; display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
+.picker { --art-paper: var(--white); display: grid; max-width: 1040px; margin: clamp(32px, 4vw, 56px) auto 0; border: var(--border); background: var(--white); }
 .picker__item { display: contents; }
 
 .picker__btn {
@@ -496,7 +496,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__art {
   position: relative; aspect-ratio: 2 / 1; overflow: hidden;   /* one fixed shape: the wide pictures are made for it */
   container-type: inline-size;
-  /* solid paper for every topic (--art-paper #f3eee4 on .picker); deeper than the opening's #FAF8F5, which read as white here */
+  /* white behind every topic's drawing (--art-paper on .picker; user, 2026-12-23; was #f3eee4) */
   background: var(--art-paper); border-bottom: var(--border);
 }
 /* The wide drawing (made for this box, picture-guide.md) fills it edge to edge. Fine lines (user, 2026-12-22: "too strong ...
@@ -554,7 +554,8 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-card__face { position: relative; display: flex; flex-direction: column; padding: 30px 24px; border: var(--border); }   /* 30px above and below, front and back (user, 2026-12-23) */
 .q-card__face { min-width: 0; }
 .q-card__front { padding-inline: 20px; background: var(--c); }
-.q-card__front h3 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.625rem); margin-inline: auto; line-height: 1.1; text-align: center; text-wrap: balance; }
+.q-card__front h3 { font-size: 1.375rem;   /* 22px on every screen (user, 2026-12-23, to see how it looks; was 22 to 26px) */
+  margin-inline: auto; line-height: 1.1; text-align: center; text-wrap: balance; }
 .q-card__turn { all: unset; cursor: pointer; }
 .q-card .whole { white-space: nowrap; }
 .q-card__turn::after { content: ""; position: absolute; inset: 0; }
@@ -613,6 +614,8 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask-hero .fire { fill: var(--flame); }
 .ask-hero .moon { fill: #ffe9a8; stroke: var(--ink); stroke-width: .7; }
 .ask-hero [data-part="roof"] { opacity: .75; }
+/* This week's heading stands whole at the foot of the first screen, not cut by its edge (user, 2026-12-23) */
+@media (width > 900px) { .ask-hero + .week { padding-top: clamp(40px, 7.7svh, 56px); } }
 .ask__more { margin-top: 24px; text-align: center; }
 .q-card[hidden] { display: none; }
 
