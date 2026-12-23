@@ -1,1 +1,1 @@
-// Trial page only (/trial/). Trial now: none (Bible Scroll Study parked 2026-12-23, research/parked/bible-scroll-study/).
+// Trial page only (/trial/). The new home opening needs no script of its own (drawings.js draws the picture).

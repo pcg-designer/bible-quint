@@ -1,5 +1,13 @@
-/* Trial page only (/trial/). Trial now: none (Bible Scroll Study parked 2026-12-23, research/parked/bible-scroll-study/). */
+/* Trial page only (/trial/). Trial now: a new home opening, "Everyday life questions. God's Word has answers.", with the road to Emmaus. */
 
-.trial-note .wrap { display: block; }
-.trial-note { padding-block: 10px; background: var(--ink); color: var(--white); font-size: var(--fs-note); }
-.trial-empty { padding-block: clamp(40px, 6vw, 80px); }
+/* Each sentence breaks into two short lines on wide screens, so the words stay large */
+.trial-hero h1 { max-width: 9.4em; font-size: clamp(2.75rem, min(1.3rem + 4vw, 9.4svh), 84px); line-height: 1.08; }
+.trial-hero .hero__line + .hero__line { margin-top: .16em; }
+.trial-hero .hero__line { text-wrap: balance; }
+.trial-hero .hero-word { color: var(--hero-red); }
+.trial-hero .hero__lead { max-width: 34em; }
+.hero.trial-hero .draw { --line-w: 1.05; }
+@media (width > 900px) { .trial-hero .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } .hero.trial-hero .draw { max-width: 720px; } }
+/* The white ground fades out before its own bottom edge, so no straight line shows */
+.hero.trial-hero .hero__side::before { bottom: -16%; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .5) 45%, rgb(255 255 255 / 0) 100%); }
+@media (width > 900px) and (height < 760px) { .hero.trial-hero { padding-block: 20px 44px; } .trial-hero .hero__lead { margin-top: 18px; } .trial-hero .hero__actions { margin-top: 22px; } }
