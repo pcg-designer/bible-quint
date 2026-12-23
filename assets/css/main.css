@@ -469,7 +469,7 @@ section[id] { scroll-margin-top: var(--hh); }
 
 .picker__btn {
   display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: center; column-gap: 16px;
-  width: 100%; min-height: 64px; padding: 8px clamp(16px, 1.6vw, 22px);
+  position: relative; width: 100%; min-height: 76px; padding: 8px clamp(16px, 1.6vw, 22px);
   border: 0; border-top: var(--border); background: var(--white); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer;
   transition: background-color .2s ease-out;
@@ -484,8 +484,9 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 .picker__words { display: grid; gap: 2px; min-width: 0; }
 .picker__name { font: 500 var(--fs-h5) / 1.2 var(--f-display); letter-spacing: -.01em; }
-/* Every topic box is as tall as the open one (user, 2026-12-22): room for the name and its line, the name centred when closed */
-.picker__line { display: none; font-size: var(--fs-label); line-height: 1.4; }
+/* The name stands in the middle of its box and never moves (user, 2026-12-23): when the topic opens, its line comes in under it.
+   Every box is tall enough for both. */
+.picker__line { display: none; position: absolute; inset: calc(50% + .6 * var(--fs-h5) + 1px) clamp(16px, 1.6vw, 22px) auto; font-size: var(--fs-label); line-height: 1.35; }
 .picker__btn[aria-expanded="true"] .picker__line { display: block; }
 .picker__mark { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: rotate .3s var(--ease); }
 .picker__btn[aria-expanded="true"] .picker__mark { rotate: 45deg; }
@@ -541,9 +542,9 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Phones and tablets: each topic opens under its own name */
 @media (width < 900px) {
   .picker__panel { grid-row: auto !important; border-top: var(--border); }
-  /* The topic line stays on one line: its letters shrink a little to fit the box (never below 10px; only the longest line wraps on a 320px phone) */
-  .picker__btn { container-type: inline-size; column-gap: 12px; --lf: clamp(10px, (100cqi - 26px) / 23.4, var(--fs-label)); }
-  .picker__btn .picker__line { font-size: var(--lf); }
+  /* The topic's line is 14px (user, 2026-12-23), on one line: only one too long for the phone gets a little smaller (--n letters) */
+  .picker__btn { container-type: inline-size; column-gap: 12px; }
+  .picker__btn .picker__line { font-size: clamp(10px, 100cqi / (var(--n) * .535), 14px); white-space: nowrap; }
 }
 
 /* The question cards, on the home page and the Questions page (user, 2026-12-23: all 70 in this one design): upright 4:5, the
