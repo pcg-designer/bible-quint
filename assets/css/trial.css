@@ -1,5 +1,5 @@
 /* Trial page only (/trial/). Now: the opening of the Questions page, Nicodemus comes to Jesus by night (John 3:1-21; user, 2026-12-23).
-   Night blue with white lines, warm only where the lamp shines. About 60% of the screen, so the first cards show under it. */
+   Night blue with white lines, warm only where the lamp shines. About 80% of the screen (user: higher; 62% at first), so the top of the first cards still shows under it. */
 .ask-hero { display: grid; align-content: center; background: var(--night); color: var(--white); overflow-x: clip; padding-block: 28px 36px; }
 .ask-hero__grid { display: grid; gap: 20px; align-items: center; }
 .ask-hero :is(h1, h2) { max-width: none; font-size: clamp(2.75rem, 1.2rem + 6.6vw, 5rem); line-height: 1.04; font-weight: 600; }
@@ -8,22 +8,22 @@
 .ask-hero__pic { width: min(100%, 560px); margin-inline: auto; }
 @media (width <= 600px) { .ask-hero__words p { font-size: 18px; } }
 @media (width > 900px) {
-  .ask-hero { min-height: calc((100svh - var(--hh)) * .62); padding-block: 0 20px; }
-  .ask-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
+  .ask-hero { min-height: calc((100svh - var(--hh)) * .8); padding-block: 0 24px; }
+  .ask-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; }
   /* as wide as its half, but never taller than the opening: on a low screen the whole picture gets smaller */
-  .ask-hero__pic { width: min(100%, max(420px, (100svh - var(--hh)) * .62 * 4 / 3)); margin-inline: auto 0; }
+  .ask-hero__pic { width: min(100%, max(460px, (100svh - var(--hh)) * .74 * 4 / 3)); margin-inline: auto 0; }
 }
-.ask-hero .draw { --pen: #fff; --lit: #ffb84d; --flame: #ffd75e; --warm: #fff0c2; --grow: 1.2; }
+.ask-hero .draw { --pen: #fff; --lit: #ffa53a; --flame: #ffd75e; --warm: #fff0c2; --grow: 1.2; }
 .ask-hero .draw .s { opacity: .6; }
 .ask-hero .draw .h { opacity: .5; }
-.ask-hero--night [data-part="lit"] > g :is(.s, .h, .f), .ask-hero--night [data-part="lamp"] :is(.s, .h, .f) { fill: url(#lit-night); stroke: url(#lit-night); }
-.ask-hero--light [data-part="lit"] > g :is(.s, .h, .f), .ask-hero--light [data-part="lamp"] :is(.s, .h, .f) { fill: url(#lit-light); stroke: url(#lit-light); }
+.ask-hero--night [data-part="lit"] :is(.s, .h, .f), .ask-hero--night [data-part="lamp"] :is(.s, .h, .f) { fill: url(#lit-night); stroke: url(#lit-night); }
+.ask-hero--light [data-part="lit"] :is(.s, .h, .f), .ask-hero--light [data-part="lamp"] :is(.s, .h, .f) { fill: url(#lit-light); stroke: url(#lit-light); }
 .ask-hero [data-part="flame"] :is(.s, .h, .f) { fill: var(--flame); stroke: var(--flame); }
 .ask-hero .fire { fill: var(--flame); }
 .ask-hero .moon { fill: #f4f1e4; }
 /* the far things stay quiet, so the two men come first */
 .ask-hero [data-part="city"], .ask-hero [data-part="branch"] { --pen: #a9c3d0; }
-.ask-hero [data-part="lit"] > [data-part="roof"] { opacity: .75; }
+.ask-hero [data-part="roof"] { opacity: .75; }
 .trial-note { padding-block: 24px; font-weight: 400; }
 /* The same in light: ink on paper, for comparing */
 .ask-hero--light { background: var(--paper-bg); color: var(--ink); }
