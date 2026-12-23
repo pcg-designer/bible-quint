@@ -597,7 +597,7 @@ section[id] { scroll-margin-top: var(--hh); }
    happens. The cards are the home page's, a little taller, as these pictures are detailed and need the room. */
 /* The opening: Nicodemus comes to Jesus by night (John 3:1-21), in ink on paper, warm only round the lamp (user, 2026-12-23; night blue
    was tried beside it). About 80% of the screen and 20px more (user), so the top of the first cards still shows under it. */
-.ask-hero { display: grid; align-content: center; background: var(--paper-bg); overflow-x: clip; padding-block: 28px 36px; }
+.ask-hero { display: grid; align-content: center; background: var(--paper-bg); overflow-x: clip; padding-block: 28px 20px; }
 .ask-hero__grid { display: grid; gap: 20px; align-items: center; }
 .ask-hero h1 { max-width: none; font-size: clamp(2.75rem, 1.2rem + 6.6vw, 5rem); line-height: 1.04; font-weight: 600; }
 .ask-hero h1 span { display: block; white-space: nowrap; }
@@ -608,10 +608,10 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask-hero__pic { width: min(100%, 560px); margin-inline: auto; }
 @media (width <= 600px) { .ask-hero__lead { font-size: 18px; } }
 @media (width > 900px) {
-  .ask-hero { min-height: calc((100svh - var(--hh)) * .8 + 20px); padding-block: 0 24px; }
+  .ask-hero { min-height: calc((100svh - var(--hh)) * .8 + 20px); align-content: stretch; padding-block: 0 20px; }
   .ask-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; }
   /* as wide as its column, but never taller than the opening: on a low screen the whole picture gets smaller */
-  .ask-hero__pic { width: min(100%, max(460px, (100svh - var(--hh)) * .74 * 4 / 3)); margin-inline: auto 0; }
+  .ask-hero__pic { align-self: end; width: min(100%, max(460px, (100svh - var(--hh)) * .74 * 10 / 7)); margin-inline: auto 0; }   /* stands 20px above the edge (user) */
 }
 /* The drawing (research/drawing-trial/nicodemus.py): --lit is the light, --flame and --warm colour the lines near the lamp */
 .ask-hero .draw { --pen: var(--ink); --lit: #ffc13d; --flame: #d97a00; --warm: #6b3a10; --grow: 1.2; }
