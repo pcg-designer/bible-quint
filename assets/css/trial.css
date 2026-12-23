@@ -1,8 +1,8 @@
-/* Trial page only (/trial/). Trial now: a new home opening, "Every day brings questions. God's Word brings answers."
+/* Trial page only (/trial/). Trial now: a new home opening, "Life brings questions. The Word of God answers."
    The words keep the home page's own column and size; the picture fits the space beside them, never the other way round (user, 2026-12-23). */
 /* The headline is always two lines, one sentence on each, as large as its column allows (user, 2026-12-23) */
 .trial-hero .hero__main { container-type: inline-size; }
-.trial-hero h1 { font-size: min(8.8cqi, 84px); line-height: 1.16; }
+.trial-hero h1 { font-size: min(9.3cqi, 88px); line-height: 1.16; }
 .trial-hero .hero__line { white-space: nowrap; }
 .trial-hero .hero-word { color: var(--hero-red); }
 .trial-hero .hero__lead { max-width: 640px; }
