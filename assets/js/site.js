@@ -298,6 +298,31 @@
     });
     window.addEventListener('popstate', show);
     show();
+
+    // Every card as tall as the longest answer needs at this width (user, 2026-12-23), never under 470px. Groups that are put away
+    // are shown for the length of the measuring only, so the height is the same whichever category is open.
+    const backs = [...list.querySelectorAll('.q-card__back')];
+    let width = 0;
+    const measure = () => {
+      const away = groups.filter(g => g.hidden);
+      away.forEach(g => { g.hidden = false; });
+      const tallest = Math.max(...backs.map(b => {
+        const box = getComputedStyle(b);
+        const high = part => parseFloat(getComputedStyle(b.querySelector(part)).height);   // true size, even while a card turns
+        return high('p') + high('.q-card__foot')
+          + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth);
+      }));
+      away.forEach(g => { g.hidden = true; });
+      list.style.setProperty('--card-h', `${Math.max(470, Math.ceil(tallest))}px`);
+    };
+    document.fonts.ready.then(() => {
+      new ResizeObserver(([e]) => {
+        if (e.contentRect.width === width) return;   // only a new width wraps the words anew
+        width = e.contentRect.width;
+        measure();
+      }).observe(list);
+      document.fonts.addEventListener('loadingdone', measure);   // a font that came late wraps the words anew too
+    });
   }
 
   document.querySelectorAll('.q-card').forEach(card => {
