@@ -121,7 +121,52 @@
     busy.add(svg);
   };
 
+  // The road to Emmaus (Luke 24:13-15), cut into parts so that each comes in its own way (user, 2026-12-23): the olive
+  // branches swing in, the hills draw across, the homes rise behind them, the bushes grow from the ground, far ones first,
+  // the road runs down toward us, the two disciples come walking, and then Jesus comes near and goes with them.
+  // About two and a half seconds in all. Real milliseconds, not scaled by SPEED.
+  const emmaus = (svg, wait) => {
+    svg.classList.add('is-on');
+    const part = n => [...svg.querySelectorAll(`:scope > [data-part="${n}"]`)];
+    const come = (el, frames, at, duration, easing = OUT) => el.animate(frames, { delay: wait + at, duration, easing, fill: 'backwards' });
+    const draw = (g, at, span, duration) => {
+      const lines = [...g.querySelectorAll('[pathLength]')];
+      lines.forEach((el, i) => come(el, [
+        { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 }, { strokeOpacity: 1, offset: .15 },
+        { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 }], at + span * i / lines.length, duration, IN_OUT));
+    };
+    // Down the road from the village: small and far off, then near; a light step on the way
+    const walk = (g, x, from, at, duration) => {
+      g.style.transformOrigin = `${x}px 374px`;
+      const frames = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, far = (1 - t) ** 2.2, step = Math.abs(Math.sin(t * Math.PI * 4)) * 3 * (1 - t);
+        frames.push({ transform: `translate(${(from - x) * far}px, ${-150 * far - step}px) scale(${1 - .68 * far})`, opacity: Math.min(1, t * 5) });
+      }
+      come(g, frames, at, duration, 'linear');
+    };
+    part('branch').forEach(g => {
+      const left = g.getBBox().x < 240;
+      g.style.transformOrigin = left ? '0px 15px' : '480px 0px';
+      come(g, [{ transform: `rotate(${left ? -38 : 38}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 0, 1100);
+    });
+    part('hills').forEach(g => draw(g, 0, 120, 600));
+    part('homes').forEach(g => come(g, [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 600));
+    part('green').forEach(g => {
+      const box = g.getBBox(), foot = box.y + box.height;
+      g.style.transformOrigin = `${box.x + box.width / 2}px ${foot}px`;
+      come(g, [{ transform: 'scale(.6, .1)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 450 + Math.max(0, foot - 100) * 2.2, 550);
+    });
+    part('road').forEach(g => draw(g, 450, 750, 350));
+    part('older').forEach(g => walk(g, 172, 262, 700, 1100));
+    part('younger').forEach(g => walk(g, 307, 304, 780, 1100));
+    part('jesus').forEach(g => walk(g, 238, 240, 1350, 1200));   // straight down between the two, never across them
+    busy.add(svg);
+    setTimeout(() => busy.delete(svg), wait + 2600);
+  };
+
   const start = (svg, wait) => {
+    if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
     if (groups.length) return layered(svg, groups, wait);
     const move = MOVES[svg.dataset.draw] || {};
