@@ -133,11 +133,6 @@
       }
       come(g, frames, at, duration, 'linear');
     };
-    part('branch').forEach(g => {
-      const left = g.getBBox().x < 240;
-      g.style.transformOrigin = left ? '0px 15px' : '480px 0px';
-      come(g, [{ transform: `rotate(${left ? -38 : 38}deg)`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 0, 1100);
-    });
     part('hills').forEach(g => come(g, [{ clipPath: 'inset(-5% 100% -5% 0)' }, { clipPath: 'inset(-5% 0 -5% 0)' }], 0, 750, IN_OUT));
     part('homes').forEach(g => come(g, [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 300, 600));
     part('green').forEach(g => {
@@ -149,11 +144,8 @@
     part('older').forEach(g => walk(g, 172, 262, 700, 1100));
     part('younger').forEach(g => walk(g, 307, 304, 780, 1100));
     part('jesus').forEach(g => walk(g, 238, 240, 1350, 1200));   // straight down between the two, never across them
-    // the low sun comes up behind the hills and its light spreads (Luke 24:29, almost evening)
-    part('sun').forEach(g => {
-      g.style.transformOrigin = '118px 76px';
-      come(g, [{ transform: 'translateY(16px) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], 600, 1500);
-    });
+    // the sun goes down behind the hill (Luke 24:29, almost evening); the hill itself stays still in front of it
+    part('sun').forEach(g => come(g.firstElementChild, [{ transform: 'translateY(-26px)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], 300, 2100));
     busy.add(svg);
     setTimeout(() => busy.delete(svg), wait + 2600);
   };
@@ -180,10 +172,6 @@
       come(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 400, 1500, 'cubic-bezier(.3, .1, .4, 1)');
     });
     all('[data-part="city"]').forEach(g => come(g, fade, 900, 900));
-    all('[data-part="branch"]').forEach(g => {
-      g.style.transformOrigin = '0px 95px';
-      come(g, [{ transform: 'rotate(-7deg)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], 900, 1100);
-    });
     all('[data-part="moon"]').forEach(g => come(g, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 1000, 1000));
     all('[data-part="stars"] > path').forEach((s, i) => come(s, fade, 1100 + (i * 7 % 26) * 40, 400));   // here and there, not in a row
     all('[data-part="flame"]').forEach(g => come(g, [0, 5, -4, 2, 0].map(a => ({ transform: `rotate(${a}deg)`, easing: SWAY })), 1500, 1200, 'linear'));
