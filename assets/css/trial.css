@@ -2,7 +2,7 @@
    The words keep the home page's own column and size; the picture fits the space beside them, never the other way round (user, 2026-12-23). */
 /* The headline is always three lines, 'Answers.' alone on the last, as large as its column allows (user, 2026-12-23) */
 .trial-hero .hero__main { container-type: inline-size; }
-.trial-hero h1 { font-size: min(11.5cqi, 80px); line-height: 1.04; }
+.trial-hero h1 { font-size: min(11.65cqi, 80px); line-height: 1.04; }
 .trial-hero .hero__line { white-space: nowrap; }
 .trial-hero .hero-word { color: var(--hero-red); }
 /* 20px between the headline, the line below it and the buttons (user, 2026-12-23: 20px at most) */
@@ -13,7 +13,8 @@
 /* The space for the picture: upright, 4 to 5, as wide as its column and never taller than the screen */
 .pic-space { display: grid; place-content: center; aspect-ratio: 4 / 5; width: min(100%, 420px); margin-inline: auto; border: 1px dashed var(--ink); font-size: var(--fs-note); }
 @media (width > 900px) {
-  .hero.trial-hero { padding-block: 40px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
-  .trial-hero .hero__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-  .pic-space { width: min(100%, (100svh - var(--hh) - 80px) * .8); margin-inline: auto 0; }
+  .hero.trial-hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
+  /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most), and the picture takes the rest */
+  .trial-hero .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
+  .pic-space { width: min(100%, (100svh - var(--hh) - 30px) * .8); margin-inline: auto 0; }
 }
