@@ -299,8 +299,12 @@
         return high('p') + high('.q-card__foot')
           + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth);
       }));
-      // The words get the room the longest question and line need, so every question starts at the same height
-      const words = Math.max(...cards.map(c => parseFloat(getComputedStyle(c.querySelector('h3')).height) + 8 + parseFloat(getComputedStyle(c.querySelector('.q-card__line')).height)));
+      // The words get the room the longest question (and its line, when the cards have one) needs, so every question starts at the same height
+      const high = el => parseFloat(getComputedStyle(el).height);
+      const words = Math.max(...cards.map(c => {
+        const line = c.querySelector('.q-card__line');
+        return high(c.querySelector('h3')) + (line ? 8 + high(line) : 0);
+      }));
       show();
       list.style.setProperty('--words', `${Math.ceil(words)}px`);
       list.style.setProperty('--card-h', `${Math.max(470, Math.ceil(tallest))}px`);
