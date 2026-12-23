@@ -99,6 +99,23 @@
     svg.querySelectorAll('[data-m]').forEach(el => (out[el.dataset.m] ||= []).push(el));
     return out;
   };
+  // The drawings on the question cards say in the file itself how a part moves (research/drawing-trial/pen.py):
+  // sway x y degrees (round that point), lift units, slide units, or fall (the sand in the hourglass)
+  const moving = svg => {
+    const els = [...svg.querySelectorAll('[data-move]')];
+    return els.length && {
+      at: 1000,
+      live: (p, t) => els.flatMap((el, i) => {
+        const [kind, ...n] = el.dataset.move.split(' '), at = t + i * 120;
+        const [x, y, a] = n.map(Number);
+        if (kind === 'sway') return sway(el, `${x}px ${y}px`, [a, -a * .6, a * .3], at, 2200);
+        if (kind === 'slide') return slide(el, [x, -x * .4, x * .2], at, 2000);
+        if (kind === 'lift') return play(el, [0, x, 0, x * .4, 0].map(v => ({ transform: `translateY(${v}px)`, easing: SWAY })), at, 1900, 'linear');
+        return [...el.querySelectorAll('[pathLength]')].map(l => line(l, at, 1900));
+      }),
+    };
+  };
+  const moveOf = svg => MOVES[svg.dataset.draw] || moving(svg) || {};
   const busy = new WeakSet();
   const until = (svg, moves) => {
     busy.add(svg);
@@ -177,7 +194,7 @@
     if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
     if (groups.length) return layered(svg, groups, wait);
-    const move = MOVES[svg.dataset.draw] || {};
+    const move = moveOf(svg);
     const p = parts(svg);
     const own = (move.own || []).join('|');
     const lines = [...svg.querySelectorAll('[pathLength]')].filter(el => {
@@ -231,13 +248,17 @@
   };
 
   // With a mouse, the closing movement plays again
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    drawings.forEach(svg => {
-      const area = svg.closest('.picker__art, .q-card__front, .hero__side, .today__card') || svg;
-      area.addEventListener('pointerenter', () => {
-        const move = MOVES[svg.dataset.draw];
-        if (move?.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
-      });
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const again = svg => {
+    if (!mouse) return;
+    const area = svg.closest('.picker__art, .q-card__front, .hero__side, .today__card') || svg;
+    area.addEventListener('pointerenter', () => {
+      const move = moveOf(svg);
+      if (move.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
     });
-  }
+  };
+  drawings.forEach(again);
+
+  // For a drawing that was fetched after the page (a question card's): draw it once it is in sight, like the others
+  window.bqWatch = svg => { seen.observe(svg); again(svg); };
 })();

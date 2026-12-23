@@ -414,16 +414,14 @@ section[id] { scroll-margin-top: var(--hh); }
 /* White sections one after the other have a divider line between them, as wide as the page content */
 :is(.start, .ask, .start + .today) { padding-top: 0; }
 :is(.start, .ask, .start + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
-:is(.start, .questions, .week, .ask) > .wrap > h2, :is(.start, .questions, .week, .ask) > .wrap > .band__lead { max-width: none; text-align: center; }
-:is(.start, .questions, .week, .ask) > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
-/* Both headings on one line on phones too (user, 2026-12-22): they shrink a little on narrow screens ('Questions People Bring to God' is about 11.7 times its size wide) */
-:is(.start, .questions, .week, .ask) > .wrap > h2 { font-size: max(22px, min(var(--fs-h2), (100vw - 2 * var(--gutter)) / 11.9)); }
-/* The questions intro is one short line: on phones it shrinks to fit (about 22.9 times its size wide), never under 14px */
-.questions > .wrap > .band__lead { font-size: clamp(14px, (100vw - 2 * var(--gutter)) / 23.2, 18px); }
+:is(.start, .week, .ask) > .wrap > h2, :is(.start, .week, .ask) > .wrap > .band__lead { max-width: none; text-align: center; }
+:is(.start, .week, .ask) > .wrap > .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+/* Both headings on one line on phones too (user, 2026-12-22): they shrink a little on narrow screens */
+:is(.start, .week, .ask) > .wrap > h2 { font-size: max(22px, min(var(--fs-h2), (100vw - 2 * var(--gutter)) / 11.9)); }
 /* This week's questions (user, 2026-12-23): the button in the opening brings the section up right under the header; its two sentences keep a line each */
 .week[id] { scroll-margin-top: -16px; }
 .week .band__lead span { display: block; }
-.week > .wrap > .band__lead { font-size: clamp(14px, (100vw - 2 * var(--gutter)) / 20.4, 18px); }
+.week > .wrap > .band__lead { font-size: clamp(14px, (100vw - 2 * var(--gutter)) / 23.2, 18px); }
 /* Line drawings (src/drawings/, written into the page by drawing() in build.py): one even line, one flat shape in the
    topic's colour, one touch of red. src/js/drawings.js draws them once, when they come into view. */
 .draw { display: block; width: 100%; height: auto; overflow: visible; --line-w: 4; --pen: var(--ink); --paper: var(--white); --spot: var(--c, var(--yellow)); }
@@ -454,8 +452,9 @@ section[id] { scroll-margin-top: var(--hh); }
 .hero .disc { fill: #ffe9a8; stroke: var(--ink); stroke-width: .6; }
 /* The drawing in the open middle of the upright card, above the words at its foot */
 /* The question in the middle, 30px from the top; the drawing stands at the foot of the card, 30px from the edge (user, 2026-12-23) */
-.q-card__icon { display: block; flex: none; margin: auto auto 0; width: min(90%, 262px); height: auto; --line-w: .56;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the icons are drawn 120 wide */
-  --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); pointer-events: none; }
+.q-card__icon { flex: 1 1 0; min-height: 0; margin: 20px auto 0; width: min(90%, 262px); pointer-events: none; }   /* all the room under the question, at least 20px away from it; site.js fetches the drawing, which stands at the bottom */
+.q-card__icon .draw { height: 100%; overflow: visible; --line-w: .56;   /* lines about 1px on screen, as slim as the card border (user, 2026-12-22); the drawings are 120 wide */
+  --paper: var(--c); --glow: color-mix(in srgb, var(--c) 35%, var(--white)); }
 .draw [data-m="page"] { visibility: hidden; }
 /* Hidden until drawings.js draws them; if that script never arrives, they show after four seconds */
 .draws .draw:not(.is-on) { visibility: hidden; }
@@ -548,34 +547,28 @@ section[id] { scroll-margin-top: var(--hh); }
   .picker__btn .picker__line { font-size: var(--lf); }
 }
 
-/* On white under the topics, a divider between them as between today's word and the topics (user, 2026-12-22; was a grey band) */
-.questions { padding-top: 0; }
-.questions > .wrap { padding-top: var(--section); border-top: var(--border); }
-/* Eight questions on upright 4:5 cards (user, 2026-12-22): four in a row on wide screens, two on tablets, a row to swipe on phones */
+/* The question cards, on the home page and the Questions page (user, 2026-12-23: all 70 in this one design): upright 4:5, the
+   category's colour and a pen drawing on the front, a verse on the white back; four in a row on wide screens, two on tablets, on
+   phones a row to swipe. In a set all rows are as tall as the tallest card needs. */
 .q-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
 .q-card { display: grid; align-self: stretch; width: 100%; min-width: 0; aspect-ratio: 4 / 5; perspective: 1400px; }   /* the column sets the width; the row, the height */   /* upright 4:5; grows only if an answer needs more room */
-.q-card__face { position: relative; display: flex; flex-direction: column; padding: 24px; border: var(--border); }
+.q-card__face { position: relative; display: flex; flex-direction: column; padding: 30px 24px; border: var(--border); }   /* 30px above and below, front and back (user, 2026-12-23) */
 .q-card__face { min-width: 0; }
-.q-card__front { background: var(--c); }
-.q-card__front h3 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.625rem); line-height: 1.1; text-wrap: balance; }
-.questions .q-card__face { padding-block: 30px; }   /* 30px above and below, front and back (user, 2026-12-23) */
-.questions .q-card__front { padding-inline: 20px; }
-.questions .q-card__front h3 { text-align: center; margin-inline: auto; }
+.q-card__front { padding-inline: 20px; background: var(--c); }
+.q-card__front h3 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.625rem); margin-inline: auto; line-height: 1.1; text-align: center; text-wrap: balance; }
 .q-card__turn { all: unset; cursor: pointer; }
 .q-card .whole { white-space: nowrap; }
 .q-card__turn::after { content: ""; position: absolute; inset: 0; }
 .q-card__turn:focus-visible { outline: 0; }
 .q-card__front:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .q-card__back { background: var(--white); border-top: 0; }
-.q-card__back p { font-size: 15px; line-height: 1.55; }   /* user, 2026-12-22 (was 16px) */
-/* The colour cards on the home page have a verse on the back (user, 2026-12-23) */
-.q-card__back .verse p { font-size: 15px; font-weight: 300; line-height: 1.45; }
+.q-card__back .verse p { font-size: 15px; font-weight: 300; line-height: 1.45; }   /* user, 2026-12-23 */
 .q-card__back .verse footer { margin-top: 10px; }
 .q-card__back:focus-visible { outline-offset: 3px; }
 .q-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: auto; padding-top: 24px; font-size: 1rem; }
 .q-card__back { container-type: inline-size; }
-/* One line (user, 2026-12-22): 14px where there is room, smaller on narrow cards (the longest, 'Read the anxiety and worry study', is about 16.6 letters' widths); never under 11px, so only a 320px phone wraps it */
-.q-card__foot a { font-size: clamp(11px, 100cqi / 16.9, .875rem); font-weight: 400; }
+/* One line (user, 2026-12-22): 14px where there is room, smaller for a long name on a narrow card (--n letters, each about half as wide as it is tall); never under 11px */
+.q-card__foot a { font-size: clamp(11px, 100cqi / (var(--n) * .52), .875rem); font-weight: 400; }
 .q-card__return {
   display: none; position: relative; min-height: 34px; padding: 4px 16px; border: var(--border); background: var(--c);   /* the topic colour, flatter (user, 2026-12-22) */
   font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase;
@@ -596,8 +589,6 @@ section[id] { scroll-margin-top: var(--hh); }
   .js .q-card.is-turned .q-card__back { opacity: 1; }
 }
 
-/* The Questions page (user, 2026-12-23): one card for each topic with the topic's own picture, all in one set, in the order life
-   happens. The cards are the home page's, a little taller, as these pictures are detailed and need the room. */
 /* The opening: Nicodemus comes to Jesus by night (John 3:1-21), in ink on paper, warm only round the lamp (user, 2026-12-23; night blue
    was tried beside it). About 80% of the screen and 10px more (user), so the top of the first cards still shows under it. */
 .ask-hero { display: grid; align-content: center; background: var(--paper-bg); overflow-x: clip; padding-block: 28px 20px; }
@@ -624,25 +615,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask-hero .moon { fill: #ffe9a8; stroke: var(--ink); stroke-width: .7; }
 .ask-hero [data-part="roof"] { opacity: .75; }
 .ask__more { margin-top: 24px; text-align: center; }
-.q-grid--pics .q-card[hidden] { display: none; }
-/* Every card on the page is as tall as the longest answer needs (user, 2026-12-23): 470px on a computer. site.js measures it and sets
-   --card-h; the numbers here are what it finds, so nothing jumps when it does. Never under 470px, so the picture keeps its size. */
-.q-grid--pics { --card-h: 470px; --words: 45px; }   /* --words: two lines of question; three on the narrow cards */
-@media (1180px < width < 1500px) { .q-grid--pics { --words: 68px; } }
-@media (1180px < width < 1260px), (900px < width < 960px), (600px < width <= 640px), (width <= 340px) { .q-grid--pics { --card-h: 485px; --words: 68px; } }
-.q-grid--pics .q-card { aspect-ratio: auto; min-height: var(--card-h); }
-/* The front (user, 2026-12-23): on light paper, the category's colour only on its tag, top left, the same tag as in the home page's
-   picker; the picture in the middle, its sides brushed out so it belongs to the card; the question under it, and a line of its own.
-   20px above and below the picture. The words keep the same room on every card, so every question starts at the same height, and
-   they fill the card's whole width before they turn to a new line (user, 2026-12-23). */
-.q-grid--pics .q-card__face { background: var(--paper-bg); }
-.q-grid--pics .q-card__face { padding: 20px; }
-.q-card__cat { display: inline-flex; align-items: center; align-self: flex-start; min-height: 30px; padding: 4px 16px; border: var(--border); background: var(--c); font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; }
-.q-card__pic { flex: 1 1 0; min-height: 0; width: 100%; max-width: none; margin: 20px 0 40px; object-fit: contain; pointer-events: none; }
-.q-card__words { min-height: var(--words); }
-.q-grid--pics h3 { max-width: none; font-size: 1.25rem; line-height: 1.12; text-wrap: wrap; }
-.q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: wrap; }
-
+.q-card[hidden] { display: none; }
 
 /* How we read the Bible here (user, 2026-12-22, tried on /trial/ first; replaced the photo section): on night blue, as the old home opening.
    The heading and intro centred on top; below, the lamp drawing (Psalm 119:105) as tall as the box beside it, and the box only as wide as its longest line. */
@@ -672,15 +645,13 @@ section[id] { scroll-margin-top: var(--hh); }
 
 @media (width <= 1100px) {
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .q-card__icon { --line-w: .48; }   /* the icons are larger here, so a thinner line still draws about 1px */
+  .q-card__icon .draw { --line-w: .48; }   /* the icons are larger here, so a thinner line still draws about 1px */
 }
 @media (width <= 900px) {
   /* One card under the other, the arrow pointing down */
   .today__item { grid-template-columns: 1fr; }
   .today__arrow { align-self: auto; justify-self: center; width: 84px; height: 64px; margin: 26px 0; rotate: 90deg; }
 }
-/* The tall picture cards: three across on tablets lying down, so a card stays shorter than the screen */
-@media (900px < width <= 1180px) { .q-grid--pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Phones: the cards in one row to swipe, the next card peeking in from the side, each one stopping in place */
 @media (width <= 600px) {
   .q-grid {
@@ -690,7 +661,7 @@ section[id] { scroll-margin-top: var(--hh); }
   }
   .q-grid::-webkit-scrollbar { display: none; }
   .q-card { scroll-snap-align: start; }
-  .q-card__icon { --line-w: .58; }
+  .q-card__icon .draw { --line-w: .58; }
   /* The other questions on the Questions page: one card under the other, ten at a time (site.js); this week's stay a row to swipe */
   .ask .q-grid { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
 }

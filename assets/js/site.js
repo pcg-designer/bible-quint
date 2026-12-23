@@ -267,7 +267,7 @@
   }
 
   // The question cards (user, 2026-12-23), on the home page and the Questions page
-  const grids = [...document.querySelectorAll('.q-grid--pics')];
+  const grids = [...document.querySelectorAll('.q-grid')];
   if (!grids.length) return;
   const cardsOf = el => [...el.querySelectorAll('.q-card')];
 
@@ -288,7 +288,23 @@
     card.querySelector('.q-card__return').addEventListener('click', () => set(false, true));
     back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
   };
-  cardsOf(document).forEach(bind);
+
+  // Each card's drawing is its own file, fetched when the card comes near; drawings.js then draws it once it is in sight
+  const draw = art => fetch(art.dataset.art)
+    .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+    .then(svg => { art.innerHTML = svg; window.bqWatch?.(art.firstElementChild); })
+    .catch(() => {});   // without its drawing the card still has its question and its verse
+  const close = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    close.unobserve(e.target);
+    draw(e.target);
+  }), { rootMargin: '600px' });
+  const ready = card => {
+    bind(card);
+    const art = card.querySelector('[data-art]');
+    if (close) close.observe(art); else draw(art);
+  };
+  cardsOf(document).forEach(ready);
 
   // This week's questions: the page is built with the eight of the week it was made in. In any other week (a new one begins on Sunday,
   // by the visitor's own date) the Questions page moves its cards about, and the home page fetches the eight it does not have.
@@ -311,8 +327,7 @@
           if (week.querySelector('.is-turned, :focus')) return;   // never take away a card someone is reading
           week.innerHTML = html;
           week.dataset.week = mine;
-          cardsOf(week).forEach(bind);
-          document.fonts.ready.then(measure);
+          cardsOf(week).forEach(ready);
         })
         .catch(() => {});   // without the file the eight on the page stay
     }
@@ -339,45 +354,6 @@
     phone.addEventListener('change', show);
     show();
   }
-
-  // Every card as tall as the longest answer needs at this width, never under 470px. Cards still put away on a phone are laid
-  // out for the length of the measuring only.
-  const high = el => parseFloat(getComputedStyle(el).height);   // true size, even while a card turns
-  function measure() {
-    if (rest) cardsOf(rest).forEach(c => { c.hidden = false; });
-    const sizes = grids.map(g => {
-      const cards = cardsOf(g);
-      return {
-        g,
-        wide: cards[0].offsetWidth,
-        tall: Math.max(470, ...cards.map(c => {
-          const back = c.querySelector('.q-card__back'), box = getComputedStyle(back);
-          return Math.ceil(high(back.querySelector('p')) + high(back.querySelector('.q-card__foot'))
-            + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth));
-        })),
-        // The words get the room the longest question (and its line, when the cards have one) needs, so every question starts at the same height
-        words: Math.max(...cards.map(c => {
-          const line = c.querySelector('.q-card__line');
-          return Math.ceil(high(c.querySelector('h3')) + (line ? 8 + high(line) : 0));
-        })),
-      };
-    });
-    show();
-    sizes.forEach(({ g, wide }) => {
-      const alike = sizes.filter(s => Math.abs(s.wide - wide) < 2);   // the two sets on the Questions page match, except on phones, where this week's are a row to swipe
-      g.style.setProperty('--words', `${Math.max(...alike.map(s => s.words))}px`);
-      g.style.setProperty('--card-h', `${Math.max(...alike.map(s => s.tall))}px`);
-    });
-  }
-  let width = 0;
-  document.fonts.ready.then(() => {
-    new ResizeObserver(([e]) => {
-      if (e.contentRect.width === width) return;   // only a new width wraps the words anew
-      width = e.contentRect.width;
-      measure();
-    }).observe(week);
-    document.fonts.addEventListener('loadingdone', measure);   // a font that came late wraps the words anew too
-  });
 })();
 
 // Study pages: the side list shows which part the reader is in
