@@ -8,14 +8,19 @@
 /* 20px between the headline, the line below it and the buttons (user, 2026-12-23: 20px at most) */
 .trial-hero .hero__lead { max-width: 640px; margin-top: 20px; }
 .trial-hero .hero__actions { margin-top: 20px; }
-.hero.trial-hero .hero__side::before { content: none; }
+/* Soft white ground under their feet, fading out on every side */
+.hero.trial-hero .hero__side::before { inset: auto -8% -7%; height: 46%; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 255 255 / .8) 0%, rgb(255 255 255 / .45) 50%, rgb(255 255 255 / 0) 100%); }
 
 /* The space for the picture: as wide as its column, a little upright (8 to 9), and never more than 85% of the opening's height
    (user, 2026-12-23), so it never touches top and bottom. On a low screen only its empty sky is trimmed. */
-.pic-space { display: grid; place-content: center; aspect-ratio: 8 / 9; width: min(100%, 420px); margin-inline: auto; border: 1px dashed var(--ink); font-size: var(--fs-note); }
+.hero-pic { width: min(100%, 420px); aspect-ratio: 8 / 9; margin-inline: auto; overflow: hidden; }
+.hero.trial-hero .hero-pic .draw { width: 100%; height: 100%; max-width: none; margin: 0; --line-w: .8; }
+/* The land and the village stay light, so the three people come first */
+.hero-pic .draw > :is([data-layer="0"], [data-layer="2"]) { --line-w: .65; opacity: .62; }
 @media (width > 900px) {
   .hero.trial-hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */
-  /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most), and the picture takes the rest */
+  /* The words' column is as wide as the headline at 80px, then a gap that looks just under 50px (user: 40 to 50 at most),
+     and the picture takes the rest, less 20px (user) */
   .trial-hero .hero__grid { grid-template-columns: min(686px, 58%) minmax(0, 1fr); gap: 44px; }
-  .pic-space { width: 100%; max-height: calc((100svh - var(--hh)) * .85); }
+  .hero-pic { width: calc(100% - 20px); max-height: calc((100svh - var(--hh)) * .85); margin-inline: 0 auto; }
 }
