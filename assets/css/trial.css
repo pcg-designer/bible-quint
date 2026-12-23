@@ -10,13 +10,13 @@
 .pick__lead { max-width: 58ch; margin: 14px auto 0; text-align: center; font-size: 1.0625rem; line-height: 1.6; }
 /* One grid of covers, in the order of the path (trial.py PATH), not by topic (user, 2026-12-23) */
 .pick__grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
   margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none;
 }
-@media (min-width: 768px) { .pick__grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; } }
+@media (min-width: 768px) { .pick__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }   /* four across (user, 2026-12-23) */
 .cover {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
-  width: 100%; aspect-ratio: 9 / 14; padding: 16px 16px 18px;
+  width: 100%; aspect-ratio: 9 / 14; padding: clamp(16px, 7cqi, 22px) clamp(16px, 7cqi, 22px) clamp(18px, 7.6cqi, 24px);
   border: var(--border); background: var(--c); color: var(--ink); text-decoration: none; isolation: isolate;
 }
 .cover::before {   /* the reel's white round shape, half out of the top corner */
@@ -29,14 +29,15 @@
 .pick__grid > li:nth-child(3n + 2) .cover::after { top: 8%; left: auto; right: -12%; width: 40%; }
 .pick__grid > li:nth-child(3n + 3) .cover::before { top: 2%; right: -44%; width: 96%; }
 .pick__grid > li:nth-child(3n + 3) .cover::after { top: 30%; left: 8%; width: 30%; }
-.cover__name { font: 500 11px / 1.3 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; overflow-wrap: break-word; }
+.cover__name { font: 500 clamp(11px, 4.2cqi, 13px) / 1.3 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; overflow-wrap: break-word; }
+.pick__grid > li { container-type: inline-size; }   /* cqi on a cover and its words: the width of its place in the grid */
 /* The study's own picture, a still copy, in the room between the name and the play button (it gives way to a long question) */
 .cover__art { position: relative; order: 1; flex: 1 1 0; min-height: 0; margin: 8px -4px 10px; }
 .cover__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .cover:has(.cover__art) .cover__play { margin-top: 0; }
-.cover__q { order: 2; font: 500 clamp(17px, 4.6vw, 20px) / 1.12 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.cover__q { order: 2; font: 500 clamp(17px, 7.4cqi, 24px) / 1.12 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
 .cover__play {   /* sits just above the question, so the study's name has the whole width */
-  order: 1; margin-top: auto; margin-bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  order: 1; margin-top: auto; margin-bottom: 12px; display: grid; place-items: center; width: clamp(36px, 14cqi, 44px); aspect-ratio: 1; border-radius: 50%;
   background: var(--ink); color: var(--white); transition: transform .25s var(--ease);
 }
 .cover__play svg { width: 14px; height: 14px; margin-left: 2px; fill: currentColor; }
