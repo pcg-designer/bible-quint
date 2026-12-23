@@ -153,7 +153,41 @@
     setTimeout(() => busy.delete(svg), wait + 2600);
   };
 
+  // Nicodemus comes to Jesus by night (John 3:1-21): the lamp is lit first, its light spreads and shows the two men and the
+  // roof, then the city, the moon and the stars come out, and the flame moves a little and rests. About two and a half
+  // seconds in all. Real milliseconds, not scaled by SPEED.
+  const byNight = (svg, wait) => {
+    svg.classList.add('is-on');
+    const all = q => [...svg.querySelectorAll(q)];
+    const come = (el, frames, at, duration, easing = OUT) => el.animate(frames, { delay: wait + at, duration, easing, fill: 'backwards' });
+    const fade = [{ opacity: 0 }, { opacity: 1 }];
+    all('[data-part="lamp"]').forEach(g => come(g, fade, 0, 300));
+    all('[data-part="flame"]').forEach(g => {
+      g.style.transformOrigin = '322px 345px';
+      come(g, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.25)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], 200, 420);
+    });
+    all('.glow').forEach(g => {
+      g.style.transformOrigin = '322px 335px';
+      come(g, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'none', opacity: 1 }], 350, 1300);
+    });
+    all('.reach').forEach(c => {
+      c.style.transformOrigin = '322px 341px';
+      come(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 400, 1500, 'cubic-bezier(.3, .1, .4, 1)');
+    });
+    all('[data-part="city"]').forEach(g => come(g, fade, 900, 900));
+    all('[data-part="branch"]').forEach(g => {
+      g.style.transformOrigin = '0px 95px';
+      come(g, [{ transform: 'rotate(-7deg)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], 900, 1100);
+    });
+    all('[data-part="moon"]').forEach(g => come(g, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 1000, 1000));
+    all('[data-part="stars"] > path').forEach((s, i) => come(s, fade, 1100 + (i * 7 % 26) * 40, 400));   // here and there, not in a row
+    all('[data-part="flame"]').forEach(g => come(g, [0, 5, -4, 2, 0].map(a => ({ transform: `rotate(${a}deg)`, easing: SWAY })), 1500, 1200, 'linear'));
+    busy.add(svg);
+    setTimeout(() => busy.delete(svg), wait + 2800);
+  };
+
   const start = (svg, wait) => {
+    if (svg.dataset.draw === 'nicodemus-by-night') return byNight(svg, wait);
     if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
     if (groups.length) return layered(svg, groups, wait);
