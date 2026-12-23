@@ -561,6 +561,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-card__front { background: var(--c); }
 .q-card__front h3 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.625rem); line-height: 1.1; text-wrap: balance; }
 .q-card__turn { all: unset; cursor: pointer; }
+.q-card .whole { white-space: nowrap; }
 .q-card__turn::after { content: ""; position: absolute; inset: 0; }
 .q-card__turn:focus-visible { outline: 0; }
 .q-card__front:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -592,51 +593,31 @@ section[id] { scroll-margin-top: var(--hh); }
   .js .q-card.is-turned .q-card__back { opacity: 1; }
 }
 
-/* The Questions page (user, 2026-12-23): one card for each topic with the topic's own picture, in groups by category.
-   The cards are the home page's, a little taller as these pictures are detailed and need the room. */
+/* The Questions page (user, 2026-12-23): one card for each topic with the topic's own picture, all in one set, in the order life
+   happens. The cards are the home page's, a little taller, as these pictures are detailed and need the room. */
 .ask-top { background: var(--paper-bg); padding-bottom: clamp(16px, 2vw, 24px); text-align: center; }
 .ask-top h1 { text-wrap: balance; }
-.ask-top .band__lead { max-width: 640px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
-/* The category names stay under the header while the cards go by; on phones they are one row to swipe */
-.ask-nav { position: sticky; top: var(--hh); z-index: 10; background: var(--paper-bg); border-bottom: var(--border); }
-.ask-nav ul { display: flex; justify-content: center; gap: 8px; margin: 0; padding: 12px 0; list-style: none; }
-.ask-nav a {
-  display: block; padding: 11px 14px; border: var(--border); background: var(--white); color: var(--ink);
-  font: 400 14px / 20px var(--f-sans); text-decoration: none; white-space: nowrap; transition: background-color .2s ease;
-}
-.ask-nav a[aria-current] { background: var(--c, var(--yellow)); }
-@media (hover: hover) { .ask-nav a:hover { background: var(--c, var(--yellow)); } }
+.ask-top .band__lead { max-width: none; font-size: 18px; text-wrap: balance; }
 .ask { padding-top: clamp(32px, 4vw, 56px); }
-.ask[id], .ask__group { scroll-margin-top: calc(var(--hh) + 68px); }
-.ask__group + .ask__group { margin-top: var(--section); padding-top: var(--section); border-top: var(--border); }
-.ask__group[hidden] { display: none; }
-.ask__group:not([hidden]):nth-child(1 of :not([hidden])) { margin-top: 0; padding-top: 0; border-top: 0; }
-.ask__head { text-align: center; }
-.ask__head h2 { max-width: none; }
-.ask__head p { margin-top: 8px; font-size: 18px; }
-.q-grid--pics { margin-top: clamp(20px, 2.4vw, 32px); }
+.ask__more { margin-top: 24px; text-align: center; }
+.q-grid--pics { margin-top: 0; }
+.q-grid--pics .q-card[hidden] { display: none; }
 /* Every card on the page is as tall as the longest answer needs (user, 2026-12-23): 470px on a computer. site.js measures it and sets
    --card-h; the numbers here are what it finds, so nothing jumps when it does. Never under 470px, so the picture keeps its size. */
-.ask { --card-h: 470px; }
-@media (1100px < width < 1250px), (900px < width < 960px), (width <= 620px) { .ask { --card-h: 492px; } }
-@media (width <= 375px) { .ask { --card-h: 536px; } }
-@media (width <= 340px) { .ask { --card-h: 581px; } }
+.ask { --card-h: 470px; --words: 98px; }   /* --words: two lines of question and two under it; three and two on the narrow cards */
+@media (1180px < width < 1260px), (900px < width < 960px), (600px < width <= 640px), (width <= 340px) { .ask { --card-h: 492px; --words: 120px; } }
 .q-grid--pics .q-card { aspect-ratio: auto; min-height: var(--card-h); }
 /* The front (user, 2026-12-23): on light paper, the category's colour only on its tag, top left, the same tag as in the home page's
    picker; the picture in the middle, its sides brushed out so it belongs to the card; the question under it, and a line of its own.
-   The words keep the same room on every card, so pictures and questions stand level along a row. */
+   20px above and below the picture. The words keep the same room on every card, so every question starts at the same height, and
+   they fill the card's whole width before they turn to a new line (user, 2026-12-23). */
 .q-grid--pics .q-card__face { background: var(--paper-bg); }
 .q-grid--pics .q-card__front { padding: 20px; }
 .q-card__cat { display: inline-flex; align-items: center; align-self: flex-start; min-height: 30px; padding: 4px 16px; border: var(--border); background: var(--c); font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; }
-.q-card__pic { flex: 1 1 0; min-height: 0; width: calc(100% + 24px); max-width: none; margin: 8px -12px; object-fit: contain; pointer-events: none; }
-.q-card__words { min-height: 126px; }
-.q-grid--pics h3 { font-size: 1.375rem; line-height: 1.12; }
-.q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: balance; }
-@media (width <= 1000px) {
-  .ask-nav .wrap { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
-  .ask-nav ul { justify-content: flex-start; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .ask-nav ul::-webkit-scrollbar { display: none; }
-}
+.q-card__pic { flex: 1 1 0; min-height: 0; width: calc(100% + 24px); max-width: none; margin: 20px -12px; object-fit: contain; pointer-events: none; }
+.q-card__words { min-height: var(--words); }
+.q-grid--pics h3 { max-width: none; font-size: 1.25rem; line-height: 1.12; text-wrap: wrap; }
+.q-card__line { margin-top: 8px; font-size: 15px; line-height: 1.45; text-wrap: wrap; }
 
 
 /* How we read the Bible here (user, 2026-12-22, tried on /trial/ first; replaced the photo section): on night blue, as the old home opening.
@@ -675,7 +656,7 @@ section[id] { scroll-margin-top: var(--hh); }
   .today__arrow { align-self: auto; justify-self: center; width: 84px; height: 64px; margin: 26px 0; rotate: 90deg; }
 }
 /* The tall picture cards: three across on tablets lying down, so a card stays shorter than the screen */
-@media (900px < width <= 1100px) { .q-grid--pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (900px < width <= 1180px) { .q-grid--pics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Phones: the cards in one row to swipe, the next card peeking in from the side, each one stopping in place */
 @media (width <= 600px) {
   .q-grid {
@@ -686,6 +667,8 @@ section[id] { scroll-margin-top: var(--hh); }
   .q-grid::-webkit-scrollbar { display: none; }
   .q-card { scroll-snap-align: start; }
   .q-card__icon { --line-w: .95; }   /* smaller icons (about 110 to 145px) */
+  /* The Questions page: one card under the other, ten at a time (site.js) */
+  .q-grid--pics { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

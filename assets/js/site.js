@@ -266,53 +266,43 @@
     });
   }
 
-  // Questions page (user, 2026-12-23): a category name shows only its own cards, 'All' brings every group back. The choice is
-  // in the address (/questions/#faith), so it can be shared and the browser's back button works. Without this script the
-  // names are plain links down the page.
-  const askNav = document.querySelector('.ask-nav');
-  if (askNav) {
-    const links = [...askNav.querySelectorAll('a')];
-    const groups = [...document.querySelectorAll('.ask__group')];
-    const list = document.querySelector('.ask');
+  // Questions page (user, 2026-12-23)
+  const list = document.querySelector('.ask');
+  if (list) {
+    const cards = [...list.querySelectorAll('.q-card')];
+    // On phones the cards stand one under the other, ten at a time; a button brings the next ten. Wider screens show them all.
+    const STEP = 10;
+    const more = list.querySelector('.ask__more');
+    const phone = matchMedia('(width <= 600px)');
+    let shown = STEP;
     const show = () => {
-      const id = groups.some(g => `#${g.id}` === location.hash) ? location.hash : '#all';
-      groups.forEach(g => { g.hidden = id !== '#all' && `#${g.id}` !== id; });
-      links.forEach(a => {
-        const on = a.getAttribute('href') === id;
-        a.toggleAttribute('aria-current', on);
-        if (on) {
-          a.setAttribute('aria-current', 'true');
-          const row = a.closest('ul');   // on phones: bring the chosen name into the row
-          row.scrollLeft += a.getBoundingClientRect().left - (row.clientWidth - a.offsetWidth) / 2;
-        }
-      });
+      cards.forEach((c, i) => { c.hidden = phone.matches && i >= shown; });
+      more.hidden = !cards.at(-1).hidden;
     };
-    askNav.addEventListener('click', e => {
-      const a = e.target.closest('a');
-      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      history.pushState(null, '', a.getAttribute('href'));
+    more.firstElementChild.addEventListener('click', () => {
+      const next = cards[shown];
+      shown += STEP;
       show();
-      // Already down among the cards: back to the top of the new ones, at once
-      if (askNav.getBoundingClientRect().top <= parseFloat(getComputedStyle(askNav).top) + 1) list.scrollIntoView({ behavior: 'instant' });
+      next.querySelector('.q-card__turn').focus({ preventScroll: true });   // a keyboard or a screen reader goes on from the first new card
     });
-    window.addEventListener('popstate', show);
+    phone.addEventListener('change', show);
     show();
 
-    // Every card as tall as the longest answer needs at this width (user, 2026-12-23), never under 470px. Groups that are put away
-    // are shown for the length of the measuring only, so the height is the same whichever category is open.
-    const backs = [...list.querySelectorAll('.q-card__back')];
+    // Every card as tall as the longest answer needs at this width, never under 470px. Cards still put away on a phone are laid
+    // out for the length of the measuring only.
     let width = 0;
     const measure = () => {
-      const away = groups.filter(g => g.hidden);
-      away.forEach(g => { g.hidden = false; });
-      const tallest = Math.max(...backs.map(b => {
-        const box = getComputedStyle(b);
-        const high = part => parseFloat(getComputedStyle(b.querySelector(part)).height);   // true size, even while a card turns
+      cards.forEach(c => { c.hidden = false; });
+      const tallest = Math.max(...cards.map(c => {
+        const back = c.querySelector('.q-card__back'), box = getComputedStyle(back);
+        const high = part => parseFloat(getComputedStyle(back.querySelector(part)).height);   // true size, even while a card turns
         return high('p') + high('.q-card__foot')
           + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth);
       }));
-      away.forEach(g => { g.hidden = true; });
+      // The words get the room the longest question and line need, so every question starts at the same height
+      const words = Math.max(...cards.map(c => parseFloat(getComputedStyle(c.querySelector('h3')).height) + 8 + parseFloat(getComputedStyle(c.querySelector('.q-card__line')).height)));
+      show();
+      list.style.setProperty('--words', `${Math.ceil(words)}px`);
       list.style.setProperty('--card-h', `${Math.max(470, Math.ceil(tallest))}px`);
     };
     document.fonts.ready.then(() => {
