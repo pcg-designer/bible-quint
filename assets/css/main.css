@@ -542,9 +542,11 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Phones and tablets: each topic opens under its own name */
 @media (width < 900px) {
   .picker__panel { grid-row: auto !important; border-top: var(--border); }
-  /* The topic's line is 14px (user, 2026-12-23), on one line: only one too long for the phone gets a little smaller (--n letters) */
-  .picker__btn { container-type: inline-size; column-gap: 12px; }
-  .picker__btn .picker__line { font-size: clamp(10px, 100cqi / (var(--n) * .535), 14px); white-space: nowrap; }
+  /* The name keeps its place at the top; the open box grows for the line under it, with the same space above and below (user, 2026-12-23).
+     The line is 14px, at most 90% wide, and a long one takes two lines. */
+  .picker__btn { align-items: start; column-gap: 12px; min-height: 0; padding-block: 22px; }
+  .picker__line { position: static; max-width: 90%; font-size: 14px; text-wrap: balance; }
+  .picker__mark { margin-top: calc(.6 * var(--fs-h5) - 7px); }   /* level with the name */
 }
 
 /* The question cards, on the home page and the Questions page (user, 2026-12-23: all 70 in this one design): upright 4:5, the
