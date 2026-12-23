@@ -266,60 +266,13 @@
     });
   }
 
-  // Questions page (user, 2026-12-23)
-  const list = document.querySelector('.ask');
-  if (list) {
-    const cards = [...list.querySelectorAll('.q-card')];
-    // On phones the cards stand one under the other, ten at a time; a button brings the next ten. Wider screens show them all.
-    const STEP = 10;
-    const more = list.querySelector('.ask__more');
-    const phone = matchMedia('(width <= 600px)');
-    let shown = STEP;
-    const show = () => {
-      cards.forEach((c, i) => { c.hidden = phone.matches && i >= shown; });
-      more.hidden = !cards.at(-1).hidden;
-    };
-    more.firstElementChild.addEventListener('click', () => {
-      const next = cards[shown];
-      shown += STEP;
-      show();
-      next.querySelector('.q-card__turn').focus({ preventScroll: true });   // a keyboard or a screen reader goes on from the first new card
-    });
-    phone.addEventListener('change', show);
-    show();
+  // The question cards (user, 2026-12-23), on the home page and the Questions page
+  const grids = [...document.querySelectorAll('.q-grid--pics')];
+  if (!grids.length) return;
+  const cardsOf = el => [...el.querySelectorAll('.q-card')];
 
-    // Every card as tall as the longest answer needs at this width, never under 470px. Cards still put away on a phone are laid
-    // out for the length of the measuring only.
-    let width = 0;
-    const measure = () => {
-      cards.forEach(c => { c.hidden = false; });
-      const tallest = Math.max(...cards.map(c => {
-        const back = c.querySelector('.q-card__back'), box = getComputedStyle(back);
-        const high = part => parseFloat(getComputedStyle(back.querySelector(part)).height);   // true size, even while a card turns
-        return high('p') + high('.q-card__foot')
-          + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth);
-      }));
-      // The words get the room the longest question (and its line, when the cards have one) needs, so every question starts at the same height
-      const high = el => parseFloat(getComputedStyle(el).height);
-      const words = Math.max(...cards.map(c => {
-        const line = c.querySelector('.q-card__line');
-        return high(c.querySelector('h3')) + (line ? 8 + high(line) : 0);
-      }));
-      show();
-      list.style.setProperty('--words', `${Math.ceil(words)}px`);
-      list.style.setProperty('--card-h', `${Math.max(470, Math.ceil(tallest))}px`);
-    };
-    document.fonts.ready.then(() => {
-      new ResizeObserver(([e]) => {
-        if (e.contentRect.width === width) return;   // only a new width wraps the words anew
-        width = e.contentRect.width;
-        measure();
-      }).observe(list);
-      document.fonts.addEventListener('loadingdone', measure);   // a font that came late wraps the words anew too
-    });
-  }
-
-  document.querySelectorAll('.q-card').forEach(card => {
+  // A card turns over to its answer and back
+  const bind = card => {
     const front = card.querySelector('.q-card__front');
     const back = card.querySelector('.q-card__back');
     const turn = card.querySelector('.q-card__turn');
@@ -334,6 +287,96 @@
     turn.addEventListener('click', () => set(true, true));
     card.querySelector('.q-card__return').addEventListener('click', () => set(false, true));
     back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
+  };
+  cardsOf(document).forEach(bind);
+
+  // This week's questions: the page is built with the eight of the week it was made in. In any other week (a new one begins on Sunday,
+  // by the visitor's own date) the Questions page moves its cards about, and the home page fetches the eight it does not have.
+  const week = document.querySelector('.q-grid--week');
+  const rest = document.querySelector('.ask .q-grid');
+  const now = new Date();
+  const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(week.dataset.start)) / 864e5);
+  const count = Number(week.dataset.count);
+  const mine = ((Math.floor(days / 7) % count) + count) % count;
+  if (String(mine) !== week.dataset.week) {
+    if (rest) {
+      const place = c => Number(c.querySelector('.q-card__back').id.split('-')[1]);   // the order of questions.json
+      const all = grids.flatMap(cardsOf).sort((x, y) => place(x) - place(y));
+      all.forEach(c => (c.dataset.weeks.split(' ').includes(String(mine)) ? week : rest).append(c));
+      week.dataset.week = mine;
+    } else {
+      fetch(`${week.dataset.src}${mine}.html`)
+        .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+        .then(html => {
+          if (week.querySelector('.is-turned, :focus')) return;   // never take away a card someone is reading
+          week.innerHTML = html;
+          week.dataset.week = mine;
+          cardsOf(week).forEach(bind);
+          document.fonts.ready.then(measure);
+        })
+        .catch(() => {});   // without the file the eight on the page stay
+    }
+  }
+
+  // On phones the other questions stand one under the other, ten at a time; a button brings the next ten. Wider screens show them all.
+  const STEP = 10;
+  const more = document.querySelector('.ask__more');
+  const phone = matchMedia('(width <= 600px)');
+  let shown = STEP;
+  const show = () => {
+    if (!rest) return;
+    const cards = cardsOf(rest);
+    cards.forEach((c, i) => { c.hidden = phone.matches && i >= shown; });
+    more.hidden = !cards.at(-1).hidden;
+  };
+  if (rest) {
+    more.firstElementChild.addEventListener('click', () => {
+      const next = cardsOf(rest)[shown];
+      shown += STEP;
+      show();
+      next.querySelector('.q-card__turn').focus({ preventScroll: true });   // a keyboard or a screen reader goes on from the first new card
+    });
+    phone.addEventListener('change', show);
+    show();
+  }
+
+  // Every card as tall as the longest answer needs at this width, never under 470px. Cards still put away on a phone are laid
+  // out for the length of the measuring only.
+  const high = el => parseFloat(getComputedStyle(el).height);   // true size, even while a card turns
+  function measure() {
+    if (rest) cardsOf(rest).forEach(c => { c.hidden = false; });
+    const sizes = grids.map(g => {
+      const cards = cardsOf(g);
+      return {
+        g,
+        wide: cards[0].offsetWidth,
+        tall: Math.max(470, ...cards.map(c => {
+          const back = c.querySelector('.q-card__back'), box = getComputedStyle(back);
+          return Math.ceil(high(back.querySelector('p')) + high(back.querySelector('.q-card__foot'))
+            + parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + parseFloat(box.borderTopWidth) + parseFloat(box.borderBottomWidth));
+        })),
+        // The words get the room the longest question (and its line, when the cards have one) needs, so every question starts at the same height
+        words: Math.max(...cards.map(c => {
+          const line = c.querySelector('.q-card__line');
+          return Math.ceil(high(c.querySelector('h3')) + (line ? 8 + high(line) : 0));
+        })),
+      };
+    });
+    show();
+    sizes.forEach(({ g, wide }) => {
+      const alike = sizes.filter(s => Math.abs(s.wide - wide) < 2);   // the two sets on the Questions page match, except on phones, where this week's are a row to swipe
+      g.style.setProperty('--words', `${Math.max(...alike.map(s => s.words))}px`);
+      g.style.setProperty('--card-h', `${Math.max(...alike.map(s => s.tall))}px`);
+    });
+  }
+  let width = 0;
+  document.fonts.ready.then(() => {
+    new ResizeObserver(([e]) => {
+      if (e.contentRect.width === width) return;   // only a new width wraps the words anew
+      width = e.contentRect.width;
+      measure();
+    }).observe(week);
+    document.fonts.addEventListener('loadingdone', measure);   // a font that came late wraps the words anew too
   });
 })();
 
