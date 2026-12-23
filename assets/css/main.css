@@ -281,10 +281,6 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
   .foot-list--hubs { grid-template-columns: 1fr; }
 }
 
-/* Shell page (preview only) */
-.shell { padding-block: var(--section); }
-.shell p { max-width: 60ch; margin-top: 16px; }
-
 /* ---------- Home ---------- */
 .band { padding-block: var(--section); }
 .band h2 { max-width: 18ch; }
