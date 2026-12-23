@@ -322,8 +322,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .hero--yellow { overflow-x: clip; }   /* the sand reaches past the drawing; it must never widen the page */
 .hero--yellow .hero__side { position: relative; isolation: isolate; }
 .hero--yellow .hero__side::before {
-  content: ""; position: absolute; z-index: -1; left: -6%; right: -10%; bottom: -12%; height: 62%; pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 62%, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .5) 45%, rgb(255 255 255 / 0) 100%);
+  content: ""; position: absolute; z-index: -1; left: -6%; right: -10%; bottom: -19.5%; height: 62%; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / .5) 45%, rgb(255 255 255 / 0) 100%);
 }
 /* It spreads in slowly after the drawing is done, as the sun's light does (user, 2026-12-22). Only when drawings.js runs:
    without it, or for readers who ask for less motion, it is simply there. */
@@ -447,7 +447,12 @@ section[id] { scroll-margin-top: var(--hh); }
 .draw .t { fill: none; stroke: var(--pen); stroke-opacity: .5; stroke-width: calc(var(--line-w) * .7); }
 .draw .k { fill: var(--pen); stroke: none; }   /* dense patches such as beards, each path at the shade it has in the source (traced.py tones) */
 .draw { --glow: var(--white); }
-.hero .draw { --paper: var(--tone, var(--paper-bg)); --spot: var(--yellow); --glow: var(--yellow); --line-w: 1.6; max-width: 620px; margin-inline: auto 0; }
+/* The big Bible scenes: filled shapes cut from the original drawing (research/drawing-trial/fulllines.py), so every line is whole.
+   .s is all the ink, light (folds, hair, far things), .h the middle and .f the dark ink over it; --grow adds a little weight. */
+.draw :is(.s, .h, .f) { fill: var(--pen); fill-rule: evenodd; stroke: var(--pen); stroke-width: var(--grow, 0); }
+.draw .s { opacity: .45; stroke-width: 0; }
+.draw .h { opacity: .25; stroke-width: 0; }
+.hero .draw { --paper: var(--tone, var(--paper-bg)); --spot: var(--yellow); --glow: var(--yellow); --grow: 2; max-width: 620px; margin-inline: auto 0; }
 /* On wide screens the drawing is a little wider than its column and reaches into the space beside the headline (user, 2026-12-21: bigger) */
 @media (width > 1100px) { .hero .draw { width: 108%; margin-left: -8%; } }
 .on-dark .hero .draw { --pen: var(--white); }
@@ -504,8 +509,8 @@ section[id] { scroll-margin-top: var(--hh); }
 /* The wide drawing (made for this box, picture-guide.md) fills it edge to edge. Fine lines (user, 2026-12-22: "too strong ...
    1px or less, maybe 0.5"): the drawing is 480 units wide, so the line in units is set by the box width to come out about
    0.6px on screen, never thinner than 0.5px on phones. No coloured glow on the paper. */
-.picker__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --line-w: .44; --paper: var(--art-paper); }
-@container (width < 560px) { .picker__art .draw { --line-w: .7; } }
+.picker__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --grow: 0; --paper: var(--art-paper); }
+@container (width < 560px) { .picker__art .draw { --grow: 1.5; } }
 .picker__art .draw .g { display: none; }
 .picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
 /* The studies as tags: they wrap to as many lines as they need */

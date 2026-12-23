@@ -12,9 +12,7 @@
    trees and bushes green, hills, road and stones a sand brown, and soft sand under their feet */
 /* The lines are filled shapes cut from the original (research/drawing-trial/fulllines.py), so none is broken; --grow adds a
    little weight all round, as the picture is shown smaller than it was drawn */
-.hero-pic .draw :is(.s, .f) { fill: var(--pen); fill-rule: evenodd; stroke: var(--pen); stroke-width: var(--grow); stroke-linejoin: round; }
-.hero-pic .draw .s { opacity: .8; stroke-width: .5; }   /* the light ink: far grass, the far road */
-.hero-pic .draw > :is([data-part="jesus"], [data-part="older"], [data-part="younger"]) .s { opacity: .55; stroke-width: 0; }   /* folds and hair */
+.hero-pic .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) .s { opacity: .8; stroke-width: .5; }   /* the light ink: far grass, the far road */
 .hero-pic .draw > [data-part="hills"], .hero-pic .draw > [data-part="road"] { --pen: #9a5b16; }
 .hero-pic .draw > [data-part="homes"] { --pen: #6b2f0c; }
 .hero-pic .draw > [data-part="green"], .hero-pic .draw > [data-part="branch"] { --pen: #2c6a2e; }
@@ -24,6 +22,7 @@
    (user, 2026-12-23), so it never touches top and bottom. On a low screen only its empty sky is trimmed. */
 .hero-pic { width: min(100%, 420px); aspect-ratio: 8 / 9; margin-inline: auto; overflow: hidden; }
 .hero.trial-hero .hero-pic .draw { width: 100%; height: 100%; max-width: none; margin: 0; --grow: 2.4; }
+.hero-pic .draw .s { opacity: .55; }
 .hero-pic .draw > :not([data-part="jesus"], [data-part="older"], [data-part="younger"]) { --grow: 1.6; }   /* the country a little finer, so the three people come first */
 @media (width > 900px) {
   .hero.trial-hero { padding-block: 15px; }   /* the same above and below, so words and picture sit in the exact middle (user) */

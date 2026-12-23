@@ -56,8 +56,8 @@
   // own: parts that do not draw themselves with the rest; arrive: how those parts come in;
   // live: the closing movement, also played again when the mouse comes over the drawing
   const MOVES = {
-    // The home page Bible scenes (traced from our own pictures, research/drawing-trial/traced.py) have no moving parts:
-    // they draw themselves line by line, top to bottom.
+    // The home page Bible scenes (cut from our own pictures, research/drawing-trial/fulllines.py) have no moving parts:
+    // see layered() and emmaus() below.
     // The sun's rays come out from the middle once the book is drawn, and shine again under the mouse
     'open-bible-at-sunrise': { own: ['ray'], at: 1000, live: (p, t) => rays(p.ray, t) },
     'lilies-of-the-field': { at: 1400, live: (p, t) => [sway(p.lily[0], '60px 105px', [2.5, -2, 1], t, 2600)] },
@@ -96,28 +96,22 @@
     Promise.allSettled(moves.map(a => a.finished)).then(() => busy.delete(svg));
   };
 
-  // Big scenes traced in parts (data-layer, research/drawing-trial/traced.py): sky and sea, then the boat, then the
+  // Big scenes in parts (data-layer, research/drawing-trial/fulllines.py): sky and sea, then the boat, then the
   // people with their beards and hair. The parts overlap and flow into one another, and the whole picture is drawn
   // in about 1.1 seconds (user, 2026-12-22: "under 1 second or 1.1 ... smooth, relaxed, ease-in and ease-out").
   // Real milliseconds here, not scaled by SPEED.
-  const LAYER = { offset: 250, span: 400, line: 200, tone: 450 };
-  const smooth = x => x * x * (3 - 2 * x);   // slow start, quick middle, slow end
+  // The lines are whole shapes cut from the original drawing (user, 2026-12-23), so each part is uncovered in one sweep
+  // from the top left corner to the bottom right, as a hand would draw it.
+  const LAYER = { offset: 250, sweep: 700, alone: 1100 };
+  const SWEEP = [{ clipPath: 'polygon(-5% -5%, 20% -5%, -5% 20%)' }, { clipPath: 'polygon(-5% -5%, 215% -5%, -5% 215%)' }];
   const layered = (svg, groups, wait) => {
     svg.classList.add('is-on');
-    groups.forEach((g, n) => {
-      const begin = wait + n * LAYER.offset;
-      const lines = [...g.querySelectorAll('[pathLength]')];
-      lines.forEach((el, i) => el.animate([
-        { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 },
-        { strokeOpacity: 1, offset: .15 },
-        { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 },
-      ], { delay: begin + LAYER.span * smooth(lines.length > 1 ? i / (lines.length - 1) : 0), duration: LAYER.line, easing: IN_OUT, fill: 'backwards' }));
-      g.querySelectorAll('.k').forEach(el => el.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
-        { delay: begin + 150, duration: LAYER.tone, easing: IN_OUT, fill: 'backwards' }));
-    });
-    const end = wait + (groups.length - 1) * LAYER.offset + LAYER.span + LAYER.line;
+    const length = groups.length > 1 ? LAYER.sweep : LAYER.alone;
+    groups.forEach((g, n) => g.animate(SWEEP, { delay: wait + n * LAYER.offset, duration: length, easing: 'cubic-bezier(.35, .1, .35, 1)', fill: 'backwards' }));
+    const end = wait + (groups.length - 1) * LAYER.offset + length;
+    // the soft light comes last and slowly, once the lines are drawn (user, 2026-12-22)
     svg.querySelectorAll(':scope > .g').forEach(el => el.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
-      { delay: end - 400, duration: 600, easing: IN_OUT, fill: 'backwards' }));
+      { delay: end - 300, duration: 1500, easing: OUT, fill: 'backwards' }));
     busy.add(svg);
   };
 
