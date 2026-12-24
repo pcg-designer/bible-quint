@@ -7,26 +7,29 @@
 /* The label, and a line right across under it */
 .duo__top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; width: 100%; min-height: 45px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: var(--border); }
 .duo__top .today__label { margin: 0; }
-.duo__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 16.5vw, 216px); align-items: center; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
-.duo .verse p { font-size: 1.125rem; line-height: 1.45; }
+.duo__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(156px, 15vw, 206px); align-items: center; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
+.duo .verse p { font-size: 18px; font-weight: 300; line-height: 1.5; }   /* user, 2026-12-24 */
 .duo .verse footer { margin-top: 18px; }
-@media (width > 1200px) { .duo .verse p { font-size: 1.25rem; } }
 .duo__art { align-self: end; }
 .duo__art .draw { --line-w: .56; --paper: var(--lime-green); --glow: color-mix(in srgb, var(--lime-green) 35%, var(--white)); }
-.duo .today__line { margin-block: 12px 24px; }
+.duo .today__line { margin-block: 12px 24px; font-size: 17px; font-weight: 300; }
 .duo__card--day .btn { margin-top: auto; }
 
+/* The two arrows: two quarters of one circle round the place where the cards meet (user, 2026-12-24) */
+.duo__arc { overflow: visible; pointer-events: none; }
 @media (width > 900px) {
-  /* Corner to corner: each card a little wider than half, so the other two corners stay open */
-  .duo__cards { grid-template-columns: 44fr 12fr 44fr; grid-auto-rows: 1fr; row-gap: 28px; }   /* 1fr: both the same height */
-  .duo__card--verse { grid-area: 1 / 1 / 2 / 3; }
-  .duo__card--day { grid-area: 2 / 2 / 3 / 4; }
-  .duo__arrow { grid-area: 1 / 3 / 2 / 4; align-self: end; justify-self: start; width: min(46%, 230px); height: min(62%, 190px); margin: 0 0 -20px 16px; }
-  .duo__arrow .today__head { top: auto; right: auto; bottom: -3px; left: calc(88% - 7px); rotate: 90deg; }
+  /* Corner to corner, each card exactly half (user), both the same height */
+  .duo__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; row-gap: 28px; }
+  .duo__card--verse { grid-area: 1 / 1; }
+  .duo__card--day { grid-area: 2 / 2; }
+  .duo__arc { width: min(46%, 250px); aspect-ratio: 1; }
+  .duo__arc--down { grid-area: 1 / 2; place-self: end start; margin: 0 0 -18px 16px; }
+  .duo__arc--up { grid-area: 2 / 1; place-self: start end; margin: -14px 14px 0 0; }
 }
+@media (width > 900px) { .duo__loop { display: none; } }
 @media (width <= 900px) {
-  .duo__arrow { justify-self: center; width: 84px; height: 64px; margin: 18px 0; rotate: none; }
-  .duo__arrow .today__head { top: auto; right: auto; bottom: -3px; left: calc(88% - 7px); rotate: 90deg; }
+  .duo__arc { display: none; }
+  .duo__loop { justify-self: center; width: 96px; margin-block: 14px; }
 }
 @media (width <= 600px) {
   .duo__body { grid-template-columns: 1fr; }
