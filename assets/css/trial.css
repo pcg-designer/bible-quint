@@ -1,1 +1,40 @@
-/* Trial page only (/trial/). Empty, ready for the next trial. */
+/* Trial page only (/trial/): a word for today as two wide cards, corner to corner (user, 2026-12-24) */
+.duo__title { font-size: var(--fs-h2); }
+.duo__cards { display: grid; margin-top: clamp(28px, 3.4vw, 44px); }
+.duo__card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 2.4vw, 32px); border: var(--border); box-shadow: var(--hard-shadow); }
+.duo__card--verse { background: var(--lime-green); }
+.duo__card--day { background: var(--c); }
+/* The label, and a line right across under it */
+.duo__top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; width: 100%; min-height: 45px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: var(--border); }
+.duo__top .today__label { margin: 0; }
+.duo__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(180px, 16.5vw, 216px); align-items: center; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
+.duo .verse p { font-size: 1.125rem; line-height: 1.45; }
+.duo .verse footer { margin-top: 18px; }
+@media (width > 1200px) { .duo .verse p { font-size: 1.25rem; } }
+.duo__art { align-self: end; }
+.duo__art .draw { --line-w: .56; --paper: var(--lime-green); --glow: color-mix(in srgb, var(--lime-green) 35%, var(--white)); }
+.duo .today__line { margin-block: 12px 24px; }
+.duo__card--day .btn { margin-top: auto; }
+
+@media (width > 900px) {
+  /* Corner to corner: each card a little wider than half, so the other two corners stay open */
+  .duo__cards { grid-template-columns: 44fr 12fr 44fr; grid-auto-rows: 1fr; row-gap: 28px; }   /* 1fr: both the same height */
+  .duo__card--verse { grid-area: 1 / 1 / 2 / 3; }
+  .duo__card--day { grid-area: 2 / 2 / 3 / 4; }
+  .duo__arrow { grid-area: 1 / 3 / 2 / 4; align-self: end; justify-self: start; width: min(46%, 230px); height: min(62%, 190px); margin: 0 0 -20px 16px; }
+  .duo__arrow .today__head { top: auto; right: auto; bottom: -3px; left: calc(88% - 7px); rotate: 90deg; }
+}
+@media (width <= 900px) {
+  .duo__arrow { justify-self: center; width: 84px; height: 64px; margin: 18px 0; rotate: none; }
+  .duo__arrow .today__head { top: auto; right: auto; bottom: -3px; left: calc(88% - 7px); rotate: 90deg; }
+}
+@media (width <= 600px) {
+  .duo__body { grid-template-columns: 1fr; }
+  .duo__art { justify-self: center; width: min(78%, 236px); }
+}
+
+/* The buttons for the fourteen days are for the trial only */
+.duo__try { margin-top: 48px; padding-top: 20px; border-top: 1px dashed var(--ink); text-align: center; font-size: 14px; }
+.duo__try ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.duo__try button { min-height: 34px; padding: 4px 12px; border: var(--border); background: var(--white); color: var(--ink); font: 400 14px / 1.2 var(--f-sans); cursor: pointer; }
+.duo__try button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
