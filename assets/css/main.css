@@ -389,9 +389,8 @@ section[id] { scroll-margin-top: var(--hh); }
 .today--page .today__name { margin-block: -6px; }   /* the name of a special day does not make its row taller */
 .today--page .verse footer { margin-top: 10px; }
 .today--page .today__line { margin-block: 8px 16px; }
-.today--page .today__more { margin-top: var(--air); }
 @media (width > 900px) {
-  .today--page { display: grid; align-content: center; min-height: min(100svh - var(--hh), 820px); }
+  .today--page { display: grid; align-content: center; min-height: min(100svh - var(--hh), 820px); padding-block: clamp(8px, 12svh - 80px, 56px); }
   .today--page .today__item { grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: 16px; max-width: none; }
   .today--page .today__card--verse { grid-area: 1 / 1; }
   .today--page .today__card--day { grid-area: 1 / 3; }
