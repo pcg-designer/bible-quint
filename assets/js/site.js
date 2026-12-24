@@ -114,13 +114,14 @@
   };
 
   // A card's drawing is its own file, fetched when the card comes near; drawings.js then draws it once it is in sight
+  let lights = 0;   // the same drawing can stand twice on a page, each in a light of its own colour
   const draw = art => {
     const from = art.dataset.art;
     return fetch(from)
       .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
       .then(svg => {
         if (art.dataset.art !== from) return;
-        art.innerHTML = svg;
+        art.innerHTML = svg.replaceAll('glow-', `glow-${++lights}-`);
         window.bqWatch?.(art.firstElementChild);
       })
       .catch(() => {});   // without its drawing the card still has its words
@@ -131,13 +132,37 @@
     draw(e.target);
   }), { rootMargin: '600px' });
   const drawWhenNear = art => { if (close) close.observe(art); else draw(art); };
+  document.querySelectorAll('.topic-card__art').forEach(drawWhenNear);   // the topic cards of a category page
+
+  // Phones: 'Show more' brings the other three topic cards, and the reader goes on from the first of them
+  const closer = document.querySelector('.closer');
+  closer?.querySelector('.closer__show').addEventListener('click', () => {
+    closer.classList.add('is-all');
+    closer.querySelector('.topic-card:nth-child(4) a')?.focus({ preventScroll: true });
+  });
+
+  // When you don't know what to pray: the six drawings are fetched when the section comes near, and a chosen one draws itself
+  document.querySelectorAll('.pray__art').forEach(drawWhenNear);
+  document.querySelectorAll('.pray__feel input').forEach(i => i.addEventListener('change', () => {
+    const svg = document.querySelector(`.pray__one[data-pray="${i.value}"] .draw`);
+    if (svg && !calm.matches) window.bqDraw?.(svg);
+  }));
 
   const box = document.querySelector('.today__items[data-today]');
   if (box) {
-    const d = ago(0);
+    // A verse a friend has shared (/verse-of-the-day/?day=2026-12-24) opens on its own day, with a way to today's
+    const asked = box.closest('.today--page') && /^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('day') || '');
+    const then = asked && new Date(+asked[1], asked[2] - 1, +asked[3]);
+    const shared = then && then.getMonth() === asked[2] - 1 && +then !== +ago(0);   // a real date, and not today
+    const d = shared ? then : ago(0);
     entry(box.dataset.today, d).then(e => {
       if (!e) return;
+      if (shared) {
+        box.querySelector('.today__card--verse .today__label').textContent = `Verse for ${d.getDate()} ${part.month.format(d)}`;
+        box.querySelector('.today__more').insertAdjacentHTML('afterbegin', `<a class="btn" href="${location.pathname}">See today\u2019s verse</a>`);
+      }
       const q = fill(box.querySelector('.today__item'), e, d);
+      q('.today__body').classList.toggle('is-long', e.verse.length > 230);
       q('.today__topic').textContent = e.name;
       q('.today__line').textContent = e.full || e.line;
       const link = q('.today__card--day .btn');
@@ -149,6 +174,8 @@
         art.firstElementChild.style.visibility = 'hidden';   // the drawing of another day keeps the room until this one is here
         drawWhenNear(art);
       }
+      box.dataset.day = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+      document.dispatchEvent(new Event('bq:day'));   // for share.js
       // The day's verse may be longer or shorter than the one the page came with, which moves what is below it.
       // A visitor who came for a place further down (View past days) is put back on it.
       const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
@@ -368,6 +395,16 @@
           cardsOf(week).forEach(ready);
         })
         .catch(() => {});   // without the file the eight on the page stay
+      // the six topic cards that belong to the week's questions
+      const six = document.querySelector('.closer .topic-cards');
+      fetch(`${six.dataset.src}${mine}.html`)
+        .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+        .then(html => {
+          if (six.querySelector(':focus')) return;
+          six.innerHTML = html;
+          six.querySelectorAll('.topic-card__art').forEach(drawWhenNear);
+        })
+        .catch(() => {});
     }
   }
 

@@ -3,6 +3,7 @@
 @font-face { font-family: "League Spartan"; src: url(../fonts/LeagueSpartan-wght.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Prompt; src: url(../fonts/Prompt-Light.ttf) format("truetype"); font-weight: 300; font-display: swap; }
 @font-face { font-family: Prompt; src: url(../fonts/Prompt-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Prompt; src: url(../fonts/Prompt-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }   /* the prayers on the home page */
 @font-face { font-family: Prompt; src: url(../fonts/Prompt-Medium.ttf) format("truetype"); font-weight: 500; font-display: swap; }
 
 :root {
@@ -323,7 +324,6 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 .verse p { font: 400 clamp(1.375rem, 1.05rem + 1.3vw, 2.125rem) / 1.36 var(--f-sans); text-wrap: pretty; }
 .verse footer { margin-top: 16px; font: 500 var(--fs-note) / 1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .verse cite { font-style: normal; }
-.verse--large p { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem); line-height: 1.24; max-width: 25ch; }
 
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 /* The two opening buttons are 16px on every screen; the padding shrinks with the screen instead (user, 2026-12-22).
@@ -358,7 +358,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__name { padding: 6px 10px; background: var(--ink); color: var(--white); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .today__name[hidden] { display: none; }
 /* The words start at the top, the drawing stands in the middle beside them (user, 2026-12-24) */
-.today__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(156px, 15vw, 206px); align-items: start; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
+.today__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(170px, 19vw, 256px); align-items: start; gap: clamp(20px, 2vw, 28px); width: 100%; flex: 1; }
 .today__card .verse p { font-size: 18px; font-weight: 300; line-height: 1.5; }   /* user, 2026-12-24: 18px stays, as later verses are long */
 .today__card .verse footer { margin-top: 18px; }
 .today__art { align-self: center; }
@@ -366,10 +366,34 @@ section[id] { scroll-margin-top: var(--hh); }
 .today__topic { font: 500 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.02em; }
 .today__line { margin-block: 12px 24px; font-size: 17px; font-weight: 300; line-height: 1.5; }
 .today__card--day .btn { margin-top: auto; }
+/* Share the verse (user, 2026-12-24): a row of icons, always in view, under the verse; share.js brings them to life */
+.today__body { grid-template-rows: 1fr auto; }
+.today__body > .verse { grid-area: 1 / 1; }
+.today__body > .share { grid-area: 2 / 1; }
+.today__body > .today__art { grid-area: 1 / 2 / 3 / 3; }
+.share ul { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.share :is(a, button) { position: relative; display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: var(--border); border-radius: 0; background: var(--ink); color: var(--white); transition: color .2s var(--ease); }
+.share :is(a, button):focus-visible { z-index: 1; }
+.share:not(.is-ready) { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .share :is(a, button):hover { color: var(--lime-green); }   /* the colour of the card (user, 2026-12-24) */
+}
+/* The verse as a tall picture card, shown before it is shared or saved */
+.share-card { width: min(420px, 100vw - 24px); max-height: calc(100svh - 24px); margin: auto; padding: 20px; border: var(--border); background: var(--paper-bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.share-card::backdrop { background: rgb(23 22 24 / 72%); }
+.share-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.share-card__top h2 { font-size: 22px; letter-spacing: -.02em; }
+.share-card__close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0; background: none; }
+.share-card img { display: block; width: auto; max-width: 100%; height: min(62svh, 620px); aspect-ratio: 9 / 16; margin-inline: auto; border: var(--border); background: var(--lime-green); }
+.share-card__do { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.share-card__do .btn { justify-content: center; }
+.share-card__do .btn:not([hidden]) + .btn { background: transparent; color: var(--ink); }
+.share-card__do .btn:not([hidden]) + .btn:is(:hover, :focus-visible) { background: var(--ink); color: var(--white); }
+.share-card [hidden] { display: none; }
 /* The arrow: site.js draws it when the section comes into view */
 .today__arrow { overflow: visible; pointer-events: none; }
 .today__arrow.is-waiting { visibility: hidden; }
-.today__more { display: flex; justify-content: center; margin-top: clamp(28px, 3.2vw, 44px); }
+.today__more { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 3.2vw, 44px); }
 @media (width > 900px) {
   /* One card below the other but not stacked: the section is narrow, never the cards. The lower card starts under the last 40% of the
      upper one, so the white space is at the top right, where the arrow is, and at the bottom left. Both are the same height. */
@@ -394,18 +418,37 @@ section[id] { scroll-margin-top: var(--hh); }
   .today--page .today__item { grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: 16px; max-width: none; }
   .today--page .today__card--verse { grid-area: 1 / 1; }
   .today--page .today__card--day { grid-area: 1 / 3; }
-  .today--page .today__body { grid-template-columns: minmax(0, 1fr) 164px; }
+  .today--page .today__body { grid-template-columns: minmax(0, 1fr) clamp(180px, 13vw, 230px); column-gap: 14px; }
   /* the same arrow, turned to lead across */
   .today--page .today__arrow { grid-area: 1 / 2; place-self: center; width: 92px; margin: 0; rotate: -90deg; }
   .today--page .today__head { transform: scale(2); transform-origin: 91px 99.500px; }
 }
+/* Computers: the reference under the verse, the share icons at the foot of the card, the drawing beside them both (user, 2026-12-24) */
+@media (width > 900px) {
+  .share ul { grid-template-columns: repeat(7, 35px); }   /* never under the drawing beside them */
+  .share :is(a, button) { height: 35px; }
+  .today--page .today__body { row-gap: 10px; }
+  .today--page .today__art { margin-block: -6px; }
+  .today--page .today__body.is-long { grid-template-columns: minmax(0, 1fr) 140px; }   /* a very long verse takes room from the drawing, so the page still opens in one view */
+  .today--page .share ul { grid-template-columns: repeat(7, 35px); }
+  .today--page .share :is(a, button) { height: 36px; }
+}
+/* On low screens the icons reach a little into the space round them, so the page still opens in one view */
+@media (width > 1100px) and (height < 800px) {
+  .today--page .share { margin-block: -6px; }
+  .today--page .verse footer { margin-top: 5px; }
+  .today--page .share :is(a, button) { height: 32px; }
+}
 @media (900px < width <= 1100px) {
-  .today--page .today__body { grid-template-columns: minmax(0, 1fr) 124px; gap: 20px; }   /* narrow cards */
+  .today--page .today__body { grid-template-columns: minmax(0, 1fr) 124px; column-gap: 20px; }   /* narrow cards */
+  .today--page .today__body > .share { grid-area: 3 / 1 / 4 / 3; justify-self: start; }
+  .today--page .today__body { grid-template-rows: 1fr auto auto; }
 }
 @media (width <= 600px) {
   .today--page { --air: 20px; padding-block: 24px 36px; }
   .today--page .today__card { padding: 20px; }
   .today--page .today__body { gap: 14px; }
+  .today--page .today__body > .share { grid-column: 1 / -1; }
 }
 /* A link to the past days lands with the section right under the header (the page already keeps the header's height plus 16px clear) */
 .past { background: var(--white); }
@@ -448,10 +491,10 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 
 /* White sections one after the other have a divider line between them, as wide as the page content */
-:is(.start, .ask, .start + .today) { padding-top: 0; }
-:is(.start, .ask, .start + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
-:is(.start, .week, .ask) > .wrap > h2, :is(.start, .week, .ask) > .wrap > .band__lead { max-width: none; text-align: center; }
-:is(.start, .week, .ask) > .wrap > .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }   /* wide enough for two lines on a computer (user, 2026-12-23) */
+:is(.start, .ask, .closer, .start + .today) { padding-top: 0; }
+:is(.start, .ask, .closer, .start + .today) > .wrap { padding-top: var(--section); border-top: var(--border); }
+:is(.start, .week, .ask, .closer) > .wrap > h2, :is(.start, .week, .ask, .closer) > .wrap > .band__lead { max-width: none; text-align: center; }
+:is(.start, .week, .ask, .closer) > .wrap > .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }   /* wide enough for two lines on a computer (user, 2026-12-23) */
 /* Both headings on one line on phones too (user, 2026-12-22): they shrink a little on narrow screens */
 :is(.start, .week, .ask) > .wrap > h2 { font-size: max(22px, min(var(--fs-h2), (100vw - 2 * var(--gutter)) / 11.9)); }
 /* This week's questions (user, 2026-12-23): the button in the opening brings the section up right under the header */
@@ -658,31 +701,93 @@ section[id] { scroll-margin-top: var(--hh); }
 .ask__more { margin-top: 24px; text-align: center; }
 .q-card[hidden] { display: none; }
 
-/* How we read the Bible here (user, 2026-12-22, tried on /trial/ first; replaced the photo section): on night blue, as the old home opening.
-   The heading and intro centred on top; below, the lamp drawing (Psalm 119:105) as tall as the box beside it, and the box only as wide as its longest line. */
-.promise { padding-block: var(--section); background: var(--night); color: var(--white); }
-.promise :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
-.promise__head { max-width: 900px; margin-inline: auto; text-align: center; }
-.promise h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.02; color: var(--white); text-wrap: balance; }
-.promise__head > p { max-width: 860px; margin: 12px auto 0; font-size: 1.0625rem; line-height: 1.6; color: rgb(255 255 255 / .82); text-wrap: pretty; }
-.promise__inner { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(760px); gap: 16px; margin-top: clamp(24px, 3.5vw, 44px); }
-.promise__art { position: relative; min-height: 240px; }
-.promise__art .draw { position: absolute; inset: 0; width: 100%; height: 100%; --pen: var(--white); --paper: var(--night); --spot: var(--yellow); --glow: rgb(255 255 255 / .16); --line-w: .9; }
-.promise__card { padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
-.promise__label { font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
-.promise__list { margin-top: 4px; padding: 0; list-style: none; }
-.promise__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 14px; padding-block: 13px; border-bottom: 1px solid rgb(255 255 255 / .14); }
-.promise__list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.promise__tick { width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.promise__list h3 { font: 500 var(--fs-h5) / 1.25 var(--f-display); letter-spacing: -.01em; color: var(--white); }
-.promise__list p { margin-top: 4px; font-size: .875rem; line-height: 1.5; color: rgb(255 255 255 / .72); }
-@media (width <= 900px) {
-  .promise__inner { grid-template-columns: 1fr; }
-  .promise__art { min-height: 0; aspect-ratio: 120 / 140; width: 100%; max-width: 320px; margin-inline: auto; }
+/* How Bible Quint helps you walk with God (user, 2026-12-24, tried on /trial/ first): four stops along one road, on paper, small drawings.
+   Every line is plain ink; only what gives light has a colour. The four drawings touch, so the road runs on from stop to stop. */
+.road { padding-block: var(--section); background: var(--paper-bg); overflow: hidden; }
+.road__head { text-align: center; }
+.road h2 { font-size: var(--fs-h2); line-height: 1.05; text-wrap: balance; }
+.road__head > p { max-width: 1080px; margin: 14px auto 0; font-size: 18px; font-weight: 300; line-height: 1.7; text-wrap: balance; }
+.road__stops { display: grid; row-gap: 40px; margin-top: clamp(20px, 2.5vw, 36px); padding: 0; list-style: none; }
+.road__stop { display: flex; flex-direction: column; }
+.road__pic .draw { --pen: var(--ink); --paper: var(--paper-bg); --lit: #ffc13d; --ray: #c98000; --glow: rgb(255 193 61 / .55); --line-w: .4; overflow: hidden; }
+.road__pic .draw :is(.r, .rq) { stroke: var(--ray); }
+.road__pic .draw .rw { fill: var(--lit); stroke: var(--pen); }
+.road__pic [data-move] .rq { display: none; }   /* the flame is plain light */
+.road__words { display: flex; flex-direction: column; flex: 1; padding: 16px 15px 0; text-align: center; }
+.road h3 { font: 500 1.625rem / 1.1 var(--f-display); letter-spacing: -.02em; }
+.road__words > p { margin-top: 10px; font-size: 16px; font-weight: 300; line-height: 1.55; text-wrap: pretty; }
+.road__words > .road__ref { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; }   /* the references of a row stand level */
+@media (width <= 760px) {
+  .road__pic { width: 100%; max-width: 360px; margin-inline: auto; }
+  .road__words { padding-inline: 0; }
+  .road__words > p { width: 100%; max-width: 300px; margin-inline: auto; }
 }
+@media (width > 760px) { .road__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width > 1100px) { .road__stops { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (width >= 1500px) { .road__words { padding-inline: 20px; } }   /* between the texts side by side: 40px on large screens, 30px on smaller ones (user, 2026-12-24; were 80 and 50) */
 
-.closing { background: var(--hub-daily-living); padding-block: clamp(64px, 9vw, 128px); }
-.closing .btn { margin-top: clamp(28px, 3vw, 40px); }
+/* When you don't know what to pray (user, 2026-12-24, tried on /trial/ first): six tabs, each in a colour of its own, and one white box: the prayer
+   across the top, its drawing in the middle in a soft light of the chosen tab's colour, between when it was prayed and what God did. It carries on from the road above it, on the same paper, after a divider line under the About button (user, 2026-12-24). */
+.pray { padding-bottom: var(--section); background: var(--paper-bg); }
+.pray > .wrap { padding-top: var(--section); border-top: var(--border); }
+.pray__head { text-align: center; }
+.pray h2 { line-height: 1.05; }
+.pray__head > p { max-width: 1080px; margin: 14px auto 0; font-size: 18px; font-weight: 300; line-height: 1.7; text-wrap: balance; }
+.pray__feel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: clamp(28px, 3vw, 40px) 0 12px; padding: 0; border: 0; }
+.pray__feel label { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 10px; border: var(--border); background: var(--c); font-size: 16px; line-height: 1.25; text-align: center; text-wrap: balance; cursor: pointer; }
+.pray__feel input:checked + label { background: var(--ink); color: var(--white); }   /* the chosen tab is ink with white words (user, 2026-12-24) */
+.pray__feel input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* All prayers lie in the same place, so on wide screens the page never jumps when another is chosen */
+.pray__all { display: grid; border: var(--border); box-shadow: var(--hard-shadow); }
+.pray__one { grid-area: 1 / 1; display: grid; grid-template-areas: "top" "verse" "art" "when" "did" "more"; align-content: start; min-width: 0; padding: 20px 24px 28px; background: var(--white); text-align: center; visibility: hidden; }
+.pray__one > .today__top { grid-area: top; justify-content: center; }
+.pray__one .today__name { border: var(--border); background: var(--c); color: var(--ink); }   /* the reference in the colour of its tab (user, 2026-12-24) */
+/* A praying person before every name, in place of the square, small and close to the name (user, 2026-12-24) */
+.pray__one .today__label { gap: 8px; }
+.pray__one .today__label::before { content: none; }
+.pray__icon { flex: none; width: auto; height: 34px; margin-block: -6px; }
+.pray__one cite { font-style: normal; }
+.pray:has(#pray-1:checked) [data-pray="1"], .pray:has(#pray-2:checked) [data-pray="2"], .pray:has(#pray-3:checked) [data-pray="3"],
+.pray:has(#pray-4:checked) [data-pray="4"], .pray:has(#pray-5:checked) [data-pray="5"], .pray:has(#pray-6:checked) [data-pray="6"] { visibility: visible; }
+/* Phones: each box is only as tall as its own prayer, so there is no empty space above the drawing (user, 2026-12-24) */
+@media (width <= 760px) {
+  .pray .today__top { column-gap: 7px; }
+  .pray :is(.today__label, .today__name) { letter-spacing: .01em; }   /* the longest name and its reference fit on one line */
+  .pray .today__label { gap: 6px; }
+  .pray .today__name { padding-inline: 6px; }
+  .pray__icon { height: 27px; stroke-width: .7; }
+  .pray:has(#pray-1:checked) .pray__one:not([data-pray="1"]), .pray:has(#pray-2:checked) .pray__one:not([data-pray="2"]), .pray:has(#pray-3:checked) .pray__one:not([data-pray="3"]),
+  .pray:has(#pray-4:checked) .pray__one:not([data-pray="4"]), .pray:has(#pray-5:checked) .pray__one:not([data-pray="5"]), .pray:has(#pray-6:checked) .pray__one:not([data-pray="6"]) { display: none; }
+}
+/* The prayer in italics, 36px at most (user, 2026-12-24) */
+.pray__verse { --size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem); grid-area: verse; }
+.pray__verse p { font-size: var(--size); font-style: italic; font-weight: 400; line-height: 1.28; text-wrap: balance; }
+/* When it was prayed, and what God did */
+.pray__part { font-size: 16px; font-weight: 300; line-height: 1.55; text-wrap: pretty; }
+.pray__name { margin-bottom: 2px; font-weight: 400; }
+.pray__when { grid-area: when; }
+.pray__did { grid-area: did; margin-top: 16px; }
+.pray__more { grid-area: more; margin-top: 10px; }
+/* The same link as on the topic cards (user, 2026-12-24; it was a button) */
+.pray__go { display: inline-block; padding-block: 12px; font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) { .pray__go:hover { text-decoration-thickness: 2px; } }
+.pray__art { grid-area: art; width: 90%; min-width: 0; min-height: 0; aspect-ratio: 1; margin: 14px auto; }
+.pray__art .draw { width: 100%; height: 100%; --line-w: .5; --paper: var(--white); --glow: var(--c); }
+@media (width > 760px) {
+  .pray__feel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pray__one { grid-template: "top top top" "verse verse verse" "when art did" clamp(260px, 21vw, 330px) "more more more" / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(16px, 2.6vw, 36px); padding: clamp(24px, 2.4vw, 32px) clamp(28px, 3.6vw, 48px); }
+  .pray__verse { display: grid; place-items: center; min-height: calc(2 * 1.28 * var(--size)); margin-bottom: 14px; }   /* room for the longest prayer, so nothing moves from tab to tab */
+  .pray__part { align-self: center; margin: 0; }
+  .pray__when { text-align: right; }
+  .pray__did { text-align: left; }
+  .pray__art { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; }
+  .pray__art .draw { --line-w: .4; }
+}
+/* Computers: the six tabs in one row, 20px above the box and never joined to it (user, 2026-12-24) */
+@media (width > 1100px) {
+  .pray__feel { display: flex; margin-bottom: 20px; }
+  .pray__feel label { flex: 1 0 0; min-width: max-content; min-height: 58px; }   /* all the same width, and every title on one line, chosen or not (user) */
+}
 
 @media (width <= 1100px) {
   .q-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -697,7 +802,9 @@ section[id] { scroll-margin-top: var(--hh); }
 /* Phones: two across (user, 2026-12-23; was a row to swipe), with a smaller question and drawing. A verse would not fit half a phone, so a
    card that turns opens across both columns, over its neighbour, and the verse keeps its reading size. */
 @media (width <= 600px) {
-  .today__body { grid-template-columns: 1fr; }
+  .today__body { grid-template: none / minmax(0, 1fr); }
+  .today__body > :is(.verse, .share, .today__art) { grid-area: auto; }
+  .today__body > .share { order: 1; }   /* under the drawing, across the whole card */
   .today__art { justify-self: center; width: min(78%, 236px); }
   .q-grid { --gap: 12px; gap: var(--gap); }
   .q-card__face { padding: 16px; }
@@ -830,15 +937,51 @@ body[data-hub] .progress { background: var(--ink); }
 .hub-top__intro p { font-size: var(--fs-lead); line-height: 1.55; }
 .hub-top__intro p + p { margin-top: .8em; }
 .hub-body { padding-block: clamp(40px, 5vw, 72px) var(--section); }
-.hub-group + .hub-group, .hub-about, .other-hubs { margin-top: clamp(48px, 6vw, 80px); }
+.hub-about, .other-hubs { margin-top: clamp(48px, 6vw, 80px); }
 .hub-body h2 { font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem); line-height: 1.08; letter-spacing: -.025em; margin-bottom: clamp(18px, 2vw, 24px); }
-.study-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; padding: 0; list-style: none; }
-.study-card a { display: flex; flex-direction: column; height: 100%; border: var(--border); background: var(--white); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-.study-card__top { display: flex; justify-content: space-between; padding: 9px 18px; background: var(--hub); border-bottom: var(--border); font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
-.study-card__title { padding: 18px 18px 0; font: 500 var(--fs-h4) / 1.15 var(--f-display); letter-spacing: -.02em; }
-.study-card__line { padding: 10px 18px 0; }
-.study-card__go { margin-top: auto; padding: 18px; font: 500 var(--fs-button) / 1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; }
-@media (hover: hover) and (pointer: fine) { .study-card a:hover { transform: translate(-2px, -2px); box-shadow: var(--hard-shadow); } }
+/* The topic cards of a category page (user, 2026-12-24, tried on /trial/ first) */
+.topic-cards { display: grid; gap: var(--gutter); padding: 0; list-style: none; }
+.topic-card a { position: relative; display: flex; flex-direction: column; height: 100%; border: var(--border); background: var(--white); color: var(--ink); text-decoration: none; box-shadow: var(--hard-shadow); }   /* always there and still (user, 2026-12-24), as on the cards of A word for today */
+.topic-card__art { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); }
+/* A whole scene from the Bible fills the panel. Shown small, so its lines are made stronger here: the people first, the place lighter behind them */
+.topic-card__art .draw { display: block; width: 100%; height: 100%; --grow: 1.4; }
+.topic-card__art .draw [data-layer="1"] { --grow: 2.8; }
+.topic-card__art .draw .s { opacity: .6; }
+.topic-card__art .draw .g { display: none; }
+/* Two colours in a scene (user, 2026-12-24): the sky (indoors the wall) in the category's colour, and one touch of red on what matters most */
+.topic-card__art .draw .sky { fill: var(--hub); }
+.topic-card__art .draw .wash { opacity: .45; }
+.topic-card__art .draw .red { --pen: var(--red); }
+/* A topic whose scene is still to be made shows the drawing of its question card */
+.topic-card__art--pen { display: grid; place-items: center; }
+.topic-card__art--pen .draw { width: min(184px, 45%); height: auto; aspect-ratio: 1; translate: 0 12px; --line-w: .6; --grow: 1; --paper: var(--white); }
+.closer .topic-cards { margin-top: clamp(28px, 3.5vw, 48px); }   /* the home page: as far under the words as the question cards */
+/* The passage of the picture, lying on the picture, top left: 15px in on phones, 20px on larger screens (user, 2026-12-24); 15px too where a card is narrow, so it never covers a face */
+.topic-card__tag { position: absolute; top: 15px; left: 15px; z-index: 1; padding: 4px 10px; border: var(--border); background: var(--hub); font-size: 14px; font-weight: 300; line-height: 1.4; }
+.topic-card__name { padding: 20px 20px 0; font: 500 1.625rem / 1.1 var(--f-display); letter-spacing: -.02em; }
+.topic-card__line { padding: 10px 20px 0; font-size: 16px; font-weight: 300; line-height: 1.5; text-wrap: pretty; }
+.topic-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 20px; font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.topic-card__time { display: inline-flex; align-items: center; gap: 7px; }
+.topic-card__clock { width: 16px; height: 16px; fill: none; stroke: currentcolor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.topic-card__go { text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) {
+  .topic-card a:hover .topic-card__go { text-decoration-thickness: 2px; }
+}
+.topic-card { container-type: inline-size; }
+@container (width >= 360px) {
+  .topic-card__tag { top: 20px; left: 20px; }
+}
+@media (width <= 760px) {
+  .topic-card .topic-card__tag { top: 15px; left: 15px; }
+}
+@media (width > 760px) {
+  .topic-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width > 1100px) {
+  /* Three across; a card left alone on the last row is the same as the others and stands in the middle (user, 2026-12-24) */
+  .topic-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .topic-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
 .hub-about { max-width: 720px; }
 .hub-about ol { margin-top: 1em; padding-left: 1.4em; }
 .hub-about p + p, .hub-about ol + p { margin-top: 1em; }
@@ -847,7 +990,7 @@ body[data-hub] .progress { background: var(--ink); }
 .other-hub__name { font: 500 var(--fs-h4) / 1.1 var(--f-display); letter-spacing: -.02em; }
 @media (hover: hover) and (pointer: fine) { .other-hub a:hover { transform: translate(-2px, -2px); box-shadow: var(--hard-shadow); } }
 .hub-body > .study__credit { margin-top: clamp(40px, 5vw, 64px); }
-@media (prefers-reduced-motion: reduce) { .read-card a, .study-card a, .other-hub a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .read-card a, .other-hub a { transition: none; } }
 
 /* ---------- Site pages: About, Corrections, Credits, Privacy, 404 (2026-12-22) ---------- */
 .page-top { background: var(--tone, var(--paper-bg)); border-bottom: var(--border); padding-block: clamp(28px, 4.5vw, 64px) clamp(36px, 5vw, 72px); }
@@ -870,3 +1013,83 @@ body[data-hub] .progress { background: var(--ink); }
 .lost__verse { margin-top: clamp(40px, 6vw, 72px); padding: 20px 24px; background: var(--white); border: var(--border); border-left: 6px solid var(--yellow); max-width: 560px; }
 .lost__verse p { font: 400 var(--fs-scripture) / 1.5 var(--f-sans); }
 .lost__verse footer { margin-top: 8px; font: 500 var(--fs-label) / 1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- The home page after its rework, and the page with all topics (user, 2026-12-24, tried on /trial/ first) ---------- */
+/* Under the day's verse: a new one comes tomorrow */
+.today__again { max-width: 640px; margin: clamp(28px, 3.2vw, 44px) auto 0; font-size: 18px; line-height: 1.6; text-align: center; text-wrap: balance; }
+.today__again + .today__more { margin-top: 20px; }
+
+/* Phones: three topic cards, the other three with 'Show more' */
+.closer__show { display: none; background: var(--white); color: var(--ink); }
+.closer__show:hover, .closer__show:focus-visible { background: var(--ink); color: var(--white); }
+@media (width <= 760px) {
+  .js .closer:not(.is-all) .closer__show { display: inline-flex; }
+  .js .closer:not(.is-all) .topic-card:nth-child(n + 4) { display: none; }
+}
+
+/* Phones: each drawing of the road stands beside its words */
+@media (width <= 760px) {
+  .road__stops { row-gap: 30px; }
+  .road__stop { display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .road__pic { max-width: none; }
+  .road__pic .draw { --line-w: .55; }
+  .road__words { padding: 0; text-align: left; }
+  .road__words > p { max-width: none; margin: 6px 0 0; }
+  .road__words > .road__ref { margin-top: 0; padding-top: 6px; }
+}
+
+/* The end of the page, in place of Matthew 11:28 under the prayers, on the same paper: three small steps, each a card like the topic cards but with
+   an upright picture of someone of today and a solid button (user, 2026-12-24) */
+.step { padding-bottom: var(--section); background: var(--paper-bg); }
+.step > .wrap { padding-top: var(--section); border-top: var(--border); }
+.step__words { text-align: center; }
+.step h2 { line-height: 1.05; }
+.step__words p { max-width: 1080px; margin: 14px auto 0; font-size: 18px; font-weight: 300; line-height: 1.7; text-wrap: balance; }
+.step__cards { display: grid; gap: var(--gutter); margin-top: clamp(28px, 3.5vw, 48px); padding: 0; list-style: none; }
+.step-card { position: relative; display: flex; flex-direction: column; border: var(--border); background: var(--white); box-shadow: var(--hard-shadow); container-type: inline-size; }
+.step-card__art { aspect-ratio: 1152 / 1290; }
+.step-card__art .draw { --grow: 1; }
+.step-card__art .draw [data-layer="1"] { --grow: 2; }
+.step-card__name { padding: 20px 20px 0; font: 500 1.625rem / 1.1 var(--f-display); letter-spacing: -.02em; }
+.step-card__line { padding: 10px 20px 20px; font-size: 16px; font-weight: 300; line-height: 1.5; text-wrap: pretty; }
+.step-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding: 0 20px 20px; font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.step-card__foot .topic-card__time { flex: none; }
+.step-card__go::after { content: ""; position: absolute; inset: 0; }   /* the whole card can be pressed */
+.step__send { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 6px; margin-top: auto; padding: 0 20px 20px; list-style: none; }
+.step__send a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; border: var(--border); background: var(--ink); color: var(--white); font-size: 14px; font-weight: 400; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.step__send svg { flex: none; width: 19px; height: 19px; }
+.step__send a:hover, .step__send a:focus-visible { background: var(--hub); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .step-card:hover .step-card__go { background: var(--hub); color: var(--ink); } }
+@container (width >= 340px) { .step-card .topic-card__tag { top: 20px; left: 20px; } }
+@container (width < 320px) {   /* narrow cards on tablets: the clock over the button, and the icons alone, their names for screen readers */
+  .step-card__foot { flex-direction: column-reverse; align-items: stretch; }
+  .step-card__go { justify-content: center; padding-inline: 8px; letter-spacing: .04em; }
+  .step__send { grid-template-columns: repeat(3, 1fr); }
+  .step__send span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (width > 760px) { .step__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (width <= 760px) { .step-card .topic-card__tag { top: 15px; left: 15px; } }
+
+/* All topics on one page: /topics/ */
+.all-top { padding-block: clamp(36px, 5vw, 72px) clamp(40px, 5vw, 72px); background: var(--paper-bg); text-align: center; }
+.all-top h1 { font-size: clamp(2.375rem, 1.2rem + 4.4vw, 4.5rem); font-weight: 600; line-height: 1.04; }
+.all-top p { max-width: 1080px; margin: 20px auto 0; font-size: 18px; line-height: 1.7; text-wrap: balance; }
+.all { padding-block: var(--section); }
+.all__set { display: grid; scroll-margin-top: var(--hh); }
+.all__set + .all__set { margin-top: clamp(36px, 4vw, 56px); }
+.all__head { padding: 20px 24px; border: var(--border); background: var(--c); }
+.all__head h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem); line-height: 1.05; }
+.all__head p { margin-top: 8px; font-size: 16px; line-height: 1.5; text-wrap: balance; }
+.all__list { padding: 0; list-style: none; }
+.all__list li { display: grid; }
+.all__list a { display: block; height: 100%; padding: 14px 24px 15px; border: 1px solid var(--ink); border-top: 0; text-decoration: none; transition: background-color .2s ease; }
+.all__name { display: block; font: 500 1.375rem / 1.15 var(--f-display); letter-spacing: -.02em; }
+.all__q { display: block; margin-top: 3px; font-size: 16px; font-weight: 300; line-height: 1.45; text-wrap: pretty; }
+.all__list a:focus-visible { outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .all__list a:hover { background: var(--c); } }
+@media (width > 900px) {
+  .all__set { grid-template-columns: 300px minmax(0, 1fr); align-items: start; column-gap: 30px; }
+  .all__head { position: sticky; top: calc(var(--hh) + 20px); }
+  .all__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--border); border-left: var(--border); }
+  .all__list a { border-left: 0; }
+}
