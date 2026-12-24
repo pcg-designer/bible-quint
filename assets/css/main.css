@@ -509,11 +509,11 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px clamp(16px, 1.8vw, 24px) 18px; }
 /* The studies as tags: they wrap to as many lines as they need */
 .picker__list { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding: 0; list-style: none; }
-/* Square like the buttons, 12px (user, 2026-12-22); normal letters, so ten names do not shout over the main button */
+/* Square like the buttons, 14px (user, 2026-12-24; was 12px); normal letters, so ten names do not shout over the main button */
 .picker__list a {
-  display: inline-flex; align-items: center; min-height: 30px; padding: 4px 16px; border: var(--border);   /* flatter and wider than a button (user, 2026-12-22) */
+  display: inline-flex; align-items: center; min-height: 34px; padding: 4px 10px; border: var(--border);   /* 10px at the sides keeps five of the seven topics on two lines */
   background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
-  font: 400 12px / 1.2 var(--f-sans); letter-spacing: .01em; text-decoration: none;   /* weight 400 (user, 2026-12-22) */
+  font: 400 14px / 1.2 var(--f-sans); letter-spacing: 0; text-decoration: none;   /* weight 400 (user, 2026-12-22) */
   transition: background-color .2s ease-out, color .2s ease-out;
 }
 .picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
