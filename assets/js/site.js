@@ -113,6 +113,25 @@
     return q;
   };
 
+  // A card's drawing is its own file, fetched when the card comes near; drawings.js then draws it once it is in sight
+  const draw = art => {
+    const from = art.dataset.art;
+    return fetch(from)
+      .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+      .then(svg => {
+        if (art.dataset.art !== from) return;
+        art.innerHTML = svg;
+        window.bqWatch?.(art.firstElementChild);
+      })
+      .catch(() => {});   // without its drawing the card still has its words
+  };
+  const close = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    close.unobserve(e.target);
+    draw(e.target);
+  }), { rootMargin: '600px' });
+  const drawWhenNear = art => { if (close) close.observe(art); else draw(art); };
+
   const box = document.querySelector('.today__items[data-today]');
   if (box) {
     const d = ago(0);
@@ -124,6 +143,13 @@
       const link = q('.today__card--day .btn');
       link.href = e.href;
       link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
+      const art = q('.today__art');
+      const own = e.art || art.dataset.standIn;
+      if (own !== art.dataset.art) {
+        art.dataset.art = own;
+        art.firstElementChild.style.visibility = 'hidden';   // the drawing of another day keeps the room until this one is here
+        drawWhenNear(art);
+      }
       // The day's verse may be longer or shorter than the one the page came with, which moves what is below it.
       // A visitor who came for a place further down (View past days) is put back on it.
       const place = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
@@ -149,9 +175,9 @@
       watch.disconnect();
       arrow.classList.remove('is-waiting');
       arrow.querySelector('.today__pen').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-        { delay: 100, duration: 620, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
-      arrow.querySelector('.today__head').animate([{ opacity: 0, transform: 'translateX(-8px)' }, { opacity: 1, transform: 'none' }],
-        { delay: 660, duration: 200, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+        { delay: 100, duration: 560, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'backwards' });
+      arrow.querySelector('.today__head').animate([{ opacity: 0 }, { opacity: 1 }],
+        { delay: 580, duration: 160, easing: 'ease-out', fill: 'backwards' });
     }, { threshold: .6 }).observe(arrow);
   }
 
@@ -169,13 +195,36 @@
         q('.cal__month').textContent = part.month.format(d);
         q('.cal__day').textContent = d.getDate();
         q('.cal__week').textContent = part.weekday.format(d);
-        q('.past__topic').textContent = e.name;
-        q('.past__line').textContent = e.line;
+        q('.today__topic').textContent = e.name;
+        q('.today__line').textContent = e.line;
         const link = q('.past__go');
         link.href = e.href;
         link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
+        const art = q('.today__art');
+        art.dataset.art = e.art || '';
+        art.hidden = !e.art;
       });
-    }).catch(() => {});
+    }).catch(() => {}).then(() => rows.forEach(row => {
+      const art = row.querySelector('.today__art');
+      if (art.dataset.art) drawWhenNear(art);   // a day still folded away comes near only once it is shown
+    }));
+
+    // A week at a time, so the page does not run on for thirty days
+    const more = document.querySelector('.past__more');
+    const WEEK = 7;
+    let shown = WEEK;
+    const fold = () => {
+      rows.forEach((row, i) => { row.hidden = i >= shown; });
+      more.hidden = shown >= rows.length;
+    };
+    fold();
+    more.querySelector('button').addEventListener('click', () => {
+      const next = rows[shown];
+      shown = rows.length - shown - WEEK < WEEK ? rows.length : shown + WEEK;
+      fold();
+      const link = next.querySelector('a');
+      link.focus({ preventScroll: true });   // keyboard and screen reader go on from the first new day
+    });
   }
 
   // What is on your heart today? (user, 2026-12-22): the topics as a picker.
@@ -295,20 +344,9 @@
     back.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); set(false, true); } });
   };
 
-  // Each card's drawing is its own file, fetched when the card comes near; drawings.js then draws it once it is in sight
-  const draw = art => fetch(art.dataset.art)
-    .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
-    .then(svg => { art.innerHTML = svg; window.bqWatch?.(art.firstElementChild); })
-    .catch(() => {});   // without its drawing the card still has its question and its verse
-  const close = 'IntersectionObserver' in window && new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    close.unobserve(e.target);
-    draw(e.target);
-  }), { rootMargin: '600px' });
   const ready = card => {
     bind(card);
-    const art = card.querySelector('[data-art]');
-    if (close) close.observe(art); else draw(art);
+    drawWhenNear(card.querySelector('[data-art]'));
   };
   cardsOf(document).forEach(ready);
 

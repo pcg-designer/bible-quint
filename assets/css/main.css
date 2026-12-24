@@ -341,58 +341,54 @@ h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.02em; }
 section[id] { scroll-margin-top: var(--hh); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* A word for today (home page and the Verse of the Day page): the verse on a lime card, then what it means for the day
-   on a card in the study's colour. The cards are as tall as their words need and the two of a day always match;
-   the words start at the top of each card, the button and the drawing sit at the bottom (user, 2026-12-21). */
+/* A word for today (home page and the Verse of the Day page; user, 2026-12-24, tried on /trial/ first): two wide cards, the verse with its
+   drawing on lime, then what it means for the day on the topic's colour, and a wavy dashed arrow from one to the other. */
 .today { background: var(--white); }
 .today__grid { display: grid; gap: clamp(28px, 3.4vw, 44px); }
 .today__intro :is(h1, h2), .today__intro .band__lead { max-width: none; }
 .today__intro { text-align: center; }
-.today__intro .band__lead { font-size: 18px; }
-@media (width > 1200px) { .today__items { width: 84%; margin-inline: auto; } }
-.today__item { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-.today__card { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border: var(--border); box-shadow: var(--hard-shadow); }
+.today__intro .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+.today__card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 2.4vw, 32px); border: var(--border); box-shadow: var(--hard-shadow); }
 .today__card--verse { background: var(--lime-green); }
-.today__card--day { background: var(--c, var(--yellow)); container-type: inline-size; }
-.today__label { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 2.4vw, 32px); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.today__card--day { background: var(--c, var(--yellow)); }
+/* The label, with the name of a special day (Easter Sunday, Christmas Day) beside it, and a line right across under them */
+.today__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; width: 100%; min-height: 45px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: var(--border); }
+.today__label { display: flex; align-items: center; gap: 10px; font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .today__label::before { content: ""; width: 12px; height: 12px; background: var(--ink); }
-/* The name of a special day (Easter Sunday, Christmas Day) sits beside the label */
-.today__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: clamp(20px, 2.4vw, 32px); }
-.today__top .today__label { margin-bottom: 0; }
 .today__name { padding: 6px 10px; background: var(--ink); color: var(--white); font: 500 var(--fs-note) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
 .today__name[hidden] { display: none; }
-.today__card .verse { margin-bottom: auto; }
-.today__card .verse p { font-size: 1.125rem; line-height: 1.45; }
-@media (width > 1200px) { .today__card .verse p { font-size: 1.25rem; } }
-.today__card .verse footer { margin-top: 20px; }
-/* The arrow: a dashed line from the verse to the day's thought. site.js draws it when the section comes into view. */
-.today__arrow { position: relative; align-self: stretch; width: 104px; margin: 100px 10px; }
-.today__arrow.is-waiting { visibility: hidden; }
-.today__wave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.today__head { position: absolute; top: -9px; right: -2px; }
+/* The words start at the top, the drawing stands in the middle beside them (user, 2026-12-24) */
+.today__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(156px, 15vw, 206px); align-items: start; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
+.today__card .verse p { font-size: 18px; font-weight: 300; line-height: 1.5; }   /* user, 2026-12-24: 18px stays, as later verses are long */
+.today__card .verse footer { margin-top: 18px; }
+.today__art { align-self: center; }
+.today__art .draw { --line-w: .56; --paper: var(--lime-green); --glow: color-mix(in srgb, var(--lime-green) 35%, var(--white)); }
 .today__topic { font: 500 var(--fs-h3) / 1.08 var(--f-display); letter-spacing: -.02em; }
-.today__line { margin-block: 16px 28px; font-size: 18px; line-height: 1.5; }
-/* The button, and beside it the drawing for the verse of the day. The drawing stands a little taller than the button
-   without pushing it down, and steps aside when the card is too narrow for both. */
-.today__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: auto; }
-.today__foot .btn { flex: none; max-width: 100%; }
-.today__art { position: relative; flex: 0 1 72px; min-width: 0; height: 48px; container-type: inline-size; }
-/* With 16px buttons there is often too little room beside the button: below 44px the drawing is left out rather than shrunk */
-@container (width < 44px) { .today__art .draw { display: none; } }
-.today__art .draw { position: absolute; right: 0; bottom: -4px; width: 100%; height: auto; aspect-ratio: 1; --line-w: 2; --paper: var(--c); --glow: color-mix(in srgb, var(--c) 30%, var(--white)); pointer-events: none; }
-@container (width < 350px) { .today__art { display: none; } }
+.today__line { margin-block: 12px 24px; font-size: 17px; font-weight: 300; line-height: 1.5; }
+.today__card--day .btn { margin-top: auto; }
+/* The arrow: site.js draws it when the section comes into view */
+.today__arrow { overflow: visible; pointer-events: none; }
+.today__arrow.is-waiting { visibility: hidden; }
 .today__more { display: flex; justify-content: center; margin-top: clamp(28px, 3.2vw, 44px); }
+@media (width > 900px) {
+  /* One card below the other but not stacked: the section is narrow, never the cards. The lower card starts under the last 40% of the
+     upper one, so the white space is at the top right, where the arrow is, and at the bottom left. Both are the same height. */
+  .today__item { display: grid; grid-template-columns: 37.5fr 25fr 37.5fr; grid-auto-rows: 1fr; row-gap: 28px; max-width: max(960px, 80%); margin-inline: auto; }
+  .today__item .today__card--verse { grid-area: 1 / 1 / 2 / 3; }
+  .today__item .today__card--day { grid-area: 2 / 2 / 3 / 4; }
+  .today__arrow { grid-area: 1 / 3; place-self: end start; width: min(78%, 270px); aspect-ratio: 1; margin: 0 0 -18px 18px; }
+}
 
-/* Verse of the Day page: today's word on top, then the past days, one row for each day, newest first */
+/* Verse of the Day page: today's word on top, then the past days, newest first, each with its date and the same two cards, smaller */
 .today--page { padding-top: clamp(36px, 5vw, 72px); background: var(--paper-bg); }
 /* A link to the past days lands with the section right under the header (the page already keeps the header's height plus 16px clear) */
 .past { background: var(--white); }
 .past[id] { scroll-margin-top: -16px; }
-.past h2 { max-width: none; }
-.past__list { margin-top: clamp(16px, 2vw, 28px); padding: 0; list-style: none; }
-.past__day { display: grid; grid-template-columns: 160px minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: start; padding-block: clamp(26px, 3vw, 40px); border-bottom: var(--border); }
-.past__day:last-child { border-bottom: 0; padding-bottom: 0; }
-.past__when { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.past :is(h2, .band__lead) { max-width: none; text-align: center; }
+.past .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
+.past__list { display: grid; gap: clamp(36px, 4vw, 52px); margin-top: clamp(28px, 3.4vw, 44px); padding: 0; list-style: none; }
+.past__day { display: grid; grid-template-columns: 116px minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(18px, 2.2vw, 28px); }
+.past__day[hidden] { display: none; }
 /* The date as a leaf from a calendar: every day takes the same room, whatever its name */
 .past__date { font: inherit; letter-spacing: 0; }
 .cal { display: grid; width: 116px; border: var(--border); background: var(--white); text-align: center; }
@@ -400,15 +396,21 @@ section[id] { scroll-margin-top: var(--hh); }
 .cal__month { padding: 7px 4px; background: var(--ink); color: var(--white); }
 .cal__day { padding-top: 12px; font: 500 2.75rem / .9 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .cal__week { padding: 6px 4px 10px; }
-.past .verse p { font-size: 1.25rem; line-height: 1.45; }
-.past__for { padding: 20px 22px; border: var(--border); background: var(--c, var(--yellow)); }
-.past__topic { font: 500 var(--fs-h4) / 1.1 var(--f-display); letter-spacing: -.02em; }
-.past__line { margin-top: 8px; font-size: 1rem; line-height: 1.5; }
-.past__go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-underline-offset: 5px; }
+.past .today__card { padding: 22px 24px; }
+.past .today__top { min-height: 41px; margin-bottom: 18px; padding-bottom: 12px; }
+.past .today__topic { font-size: var(--fs-h4); }
+.past .today__line { margin-block: 10px 12px; font-size: 16px; }
+.past .today__body { grid-template-columns: minmax(0, 1fr) clamp(96px, 9vw, 124px); }
+.past .today__body:has(.today__art[hidden]) { grid-template-columns: 1fr; }
+.past .today__art .draw { --line-w: .84; }   /* smaller, so the lines are drawn thicker to stay about 1px */
+.past__go { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--ink); font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-underline-offset: 5px; }
 .past__go:hover { text-decoration-thickness: 2px; }
-@media (width <= 860px) {
-  .past__day { grid-template-columns: 1fr; gap: 16px; }
-  .past__when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.past__more { display: flex; justify-content: center; margin-top: clamp(28px, 3.2vw, 44px); }
+.past__more[hidden] { display: none; }
+@media (width > 900px) {
+  /* The lower card steps down, as today's does */
+  .past .today__card--verse { margin-bottom: 36px; }
+  .past .today__card--day { margin-top: 36px; }
 }
 
 /* White sections one after the other have a divider line between them, as wide as the page content */
@@ -654,12 +656,17 @@ section[id] { scroll-margin-top: var(--hh); }
 }
 @media (width <= 900px) {
   /* One card under the other, the arrow pointing down */
-  .today__item { grid-template-columns: 1fr; }
-  .today__arrow { align-self: auto; justify-self: center; width: 84px; height: 64px; margin: 26px 0; rotate: 90deg; }
+  .today__item { display: grid; }
+  .today__arrow { justify-self: center; width: 76px; margin-block: 18px; }
+  .today__head { transform: scale(2.2); transform-origin: 91px 99.500px; }
+  .past__day { grid-template-columns: 1fr; }
 }
 /* Phones: two across (user, 2026-12-23; was a row to swipe), with a smaller question and drawing. A verse would not fit half a phone, so a
    card that turns opens across both columns, over its neighbour, and the verse keeps its reading size. */
 @media (width <= 600px) {
+  .today__body, .past .today__body { grid-template-columns: 1fr; }
+  .today__art { justify-self: center; width: min(78%, 236px); }
+  .past .today__art { width: min(56%, 170px); }
   .q-grid { --gap: 12px; gap: var(--gap); }
   .q-card__face { padding: 16px; }
   .q-card__front { padding: 16px 12px; }
