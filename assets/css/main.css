@@ -379,38 +379,59 @@ section[id] { scroll-margin-top: var(--hh); }
   .today__arrow { grid-area: 1 / 3; place-self: end start; width: min(78%, 270px); aspect-ratio: 1; margin: 0 0 -18px 18px; }
 }
 
-/* Verse of the Day page: today's word on top, then the past days, newest first, each with its date and the same two cards, smaller */
+/* Verse of the Day page: today's word on top, the two cards side by side in one line (user, 2026-12-24), then the past days, newest first */
 .today--page { padding-top: clamp(36px, 5vw, 72px); background: var(--paper-bg); }
+@media (width > 900px) {
+  .today--page .today__item { grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: 16px; max-width: none; }
+  .today--page .today__card--verse { grid-area: 1 / 1; }
+  .today--page .today__card--day { grid-area: 1 / 3; }
+  .today--page .today__body { grid-template-columns: minmax(0, 1fr) 164px; }
+  /* the same arrow, turned to lead across */
+  .today--page .today__arrow { grid-area: 1 / 2; place-self: center; width: 92px; margin: 0; rotate: -90deg; }
+  .today--page .today__head { transform: scale(2); transform-origin: 91px 99.500px; }
+}
+@media (900px < width <= 1100px) {
+  .today--page .today__body { grid-template-columns: 1fr; }
+  .today--page .today__art { justify-self: center; width: 170px; }
+}
 /* A link to the past days lands with the section right under the header (the page already keeps the header's height plus 16px clear) */
 .past { background: var(--white); }
 .past[id] { scroll-margin-top: -16px; }
 .past :is(h2, .band__lead) { max-width: none; text-align: center; }
 .past .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
-.past__list { display: grid; gap: clamp(36px, 4vw, 52px); margin-top: clamp(28px, 3.4vw, 44px); padding: 0; list-style: none; }
-.past__day { display: grid; grid-template-columns: 116px minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(18px, 2.2vw, 28px); }
+/* Each day is one strip, all in one line (user, 2026-12-24): the date, a small drawing on lime, the verse, the topic on its colour */
+.past__list { display: grid; gap: 22px; margin-top: clamp(28px, 3.4vw, 44px); padding: 0; list-style: none; }
+.past__day { display: grid; grid-template-columns: 116px 136px minmax(0, 1fr) minmax(0, 340px); border: var(--border); background: var(--white); box-shadow: var(--hard-shadow); }
 .past__day[hidden] { display: none; }
+.past__day > * + * { border-left: var(--border); }
 /* The date as a leaf from a calendar: every day takes the same room, whatever its name */
-.past__date { font: inherit; letter-spacing: 0; }
-.cal { display: grid; width: 116px; border: var(--border); background: var(--white); text-align: center; }
+.past__date { height: 100%; font: inherit; letter-spacing: 0; }
+.cal { display: flex; flex-direction: column; height: 100%; text-align: center; }
 .cal__month, .cal__week { font: 500 var(--fs-label) / 1.2 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; }
 .cal__month { padding: 7px 4px; background: var(--ink); color: var(--white); }
-.cal__day { padding-top: 12px; font: 500 2.75rem / .9 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.cal__week { padding: 6px 4px 10px; }
-.past .today__card { padding: 22px 24px; }
-.past .today__top { min-height: 41px; margin-bottom: 18px; padding-bottom: 12px; }
-.past .today__topic { font-size: var(--fs-h4); }
-.past .today__line { margin-block: 10px 12px; font-size: 16px; }
-.past .today__body { grid-template-columns: minmax(0, 1fr) clamp(96px, 9vw, 124px); }
-.past .today__body:has(.today__art[hidden]) { grid-template-columns: 1fr; }
-.past .today__art .draw { --line-w: .84; }   /* smaller, so the lines are drawn thicker to stay about 1px */
-.past__go { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--ink); font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-underline-offset: 5px; }
+.cal__day { margin-top: auto; padding-top: 12px; font: 500 2.75rem / .9 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cal__week { margin-bottom: auto; padding: 6px 4px 10px; }
+.past__art { display: grid; place-items: center; min-height: 128px; padding: 12px; background: var(--lime-green); }
+.past__art .draw { width: 108px; height: 108px; --line-w: .8; --paper: var(--lime-green); --glow: color-mix(in srgb, var(--lime-green) 35%, var(--white)); }
+.past__verse { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 20px 24px; }
+.past .verse p { font-size: 18px; font-weight: 300; line-height: 1.5; }
+.past .verse footer { margin-top: 10px; }
+.past__for { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 18px 24px 10px; background: var(--c, var(--yellow)); }
+.past__topic { font: 500 var(--fs-h4) / 1.1 var(--f-display); letter-spacing: -.02em; }
+.past__line { margin-top: 8px; font-size: 16px; font-weight: 300; line-height: 1.45; }
+.past__go { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-underline-offset: 5px; }
 .past__go:hover { text-decoration-thickness: 2px; }
 .past__more { display: flex; justify-content: center; margin-top: clamp(28px, 3.2vw, 44px); }
 .past__more[hidden] { display: none; }
-@media (width > 900px) {
-  /* The lower card steps down, as today's does */
-  .past .today__card--verse { margin-bottom: 36px; }
-  .past .today__card--day { margin-top: 36px; }
+@media (width <= 1000px) {
+  /* The topic goes under the other three, across the strip */
+  .past__day { grid-template-columns: 116px 136px minmax(0, 1fr); }
+  .past__day > .past__for { grid-column: 1 / -1; border-left: 0; border-top: var(--border); }
+}
+@media (width <= 600px) {
+  /* Phones: the date and the drawing side by side, the verse under them, then the topic */
+  .past__day { grid-template-columns: 116px minmax(0, 1fr); }
+  .past__day > .past__verse { grid-column: 1 / -1; border-left: 0; border-top: var(--border); }
 }
 
 /* White sections one after the other have a divider line between them, as wide as the page content */
@@ -659,14 +680,12 @@ section[id] { scroll-margin-top: var(--hh); }
   .today__item { display: grid; }
   .today__arrow { justify-self: center; width: 76px; margin-block: 18px; }
   .today__head { transform: scale(2.2); transform-origin: 91px 99.500px; }
-  .past__day { grid-template-columns: 1fr; }
 }
 /* Phones: two across (user, 2026-12-23; was a row to swipe), with a smaller question and drawing. A verse would not fit half a phone, so a
    card that turns opens across both columns, over its neighbour, and the verse keeps its reading size. */
 @media (width <= 600px) {
-  .today__body, .past .today__body { grid-template-columns: 1fr; }
+  .today__body { grid-template-columns: 1fr; }
   .today__art { justify-self: center; width: min(78%, 236px); }
-  .past .today__art { width: min(56%, 170px); }
   .q-grid { --gap: 12px; gap: var(--gap); }
   .q-card__face { padding: 16px; }
   .q-card__front { padding: 16px 12px; }

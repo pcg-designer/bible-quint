@@ -139,14 +139,13 @@
       if (!e) return;
       const q = fill(box.querySelector('.today__item'), e, d);
       q('.today__topic').textContent = e.name;
-      q('.today__line').textContent = e.line;
+      q('.today__line').textContent = e.full || e.line;
       const link = q('.today__card--day .btn');
       link.href = e.href;
       link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
       const art = q('.today__art');
-      const own = e.art || art.dataset.standIn;
-      if (own !== art.dataset.art) {
-        art.dataset.art = own;
+      if (e.art !== art.dataset.art) {
+        art.dataset.art = e.art;
         art.firstElementChild.style.visibility = 'hidden';   // the drawing of another day keeps the room until this one is here
         drawWhenNear(art);
       }
@@ -195,19 +194,14 @@
         q('.cal__month').textContent = part.month.format(d);
         q('.cal__day').textContent = d.getDate();
         q('.cal__week').textContent = part.weekday.format(d);
-        q('.today__topic').textContent = e.name;
-        q('.today__line').textContent = e.line;
+        q('.past__topic').textContent = e.name;
+        q('.past__line').textContent = e.line;
         const link = q('.past__go');
         link.href = e.href;
         link.querySelector('.visually-hidden').textContent = `: ${e.name}`;
-        const art = q('.today__art');
-        art.dataset.art = e.art || '';
-        art.hidden = !e.art;
+        q('.past__art').dataset.art = e.art;
       });
-    }).catch(() => {}).then(() => rows.forEach(row => {
-      const art = row.querySelector('.today__art');
-      if (art.dataset.art) drawWhenNear(art);   // a day still folded away comes near only once it is shown
-    }));
+    }).catch(() => {}).then(() => rows.forEach(row => drawWhenNear(row.querySelector('.past__art'))));   // a day still folded away comes near only once it is shown
 
     // A week at a time, so the page does not run on for thirty days
     const more = document.querySelector('.past__more');
