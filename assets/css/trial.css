@@ -21,7 +21,7 @@
 @media (width > 900px) {
   /* A narrower box (user, 2026-12-24): one card below the other but not stacked. The lower card starts under the last 40% of the
      upper one, so the white space is at the top right and at the bottom left. Both cards are the same height. */
-  .duo__cards { grid-template-columns: 37.5fr 25fr 37.5fr; grid-auto-rows: 1fr; row-gap: 28px; max-width: 960px; margin-inline: auto; }
+  .duo__cards { grid-template-columns: 37.5fr 25fr 37.5fr; grid-auto-rows: 1fr; row-gap: 28px; max-width: max(960px, 80%); margin-inline: auto; }
   .duo__card--verse { grid-area: 1 / 1 / 2 / 3; }
   .duo__card--day { grid-area: 2 / 2 / 3 / 4; }
   .duo__arc { width: min(78%, 270px); aspect-ratio: 1; }
