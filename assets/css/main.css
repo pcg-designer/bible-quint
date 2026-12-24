@@ -513,7 +513,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .picker__list a {
   display: inline-flex; align-items: center; min-height: 34px; padding: 4px 10px; border: var(--border);   /* 10px at the sides keeps five of the seven topics on two lines */
   background: color-mix(in srgb, var(--white) 55%, transparent); color: var(--ink);
-  font: 400 14px / 1.2 var(--f-sans); letter-spacing: 0; text-decoration: none;   /* weight 400 (user, 2026-12-22) */
+  font: 300 14px / 1.2 var(--f-sans); letter-spacing: 0; text-decoration: none;   /* weight 300 (user, 2026-12-24) */
   transition: background-color .2s ease-out, color .2s ease-out;
 }
 .picker__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
