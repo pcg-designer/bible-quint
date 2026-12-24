@@ -413,8 +413,8 @@ section[id] { scroll-margin-top: var(--hh); }
 .past :is(h2, .band__lead) { max-width: none; text-align: center; }
 .past .band__lead { max-width: 1080px; margin-inline: auto; font-size: 18px; text-wrap: balance; }
 /* Each day is one strip, all in one line (user, 2026-12-24): the date, a small drawing on lime, the verse, the topic on its colour */
-.past__list { display: grid; gap: 36px; max-width: 1100px; margin: clamp(28px, 3.4vw, 44px) auto 0; padding: 0; list-style: none; }
-.past__day { display: grid; grid-template-columns: 116px 136px minmax(0, 1fr) minmax(0, 280px); border: var(--border); background: var(--white); box-shadow: var(--hard-shadow); }
+.past__list { display: grid; gap: 36px; max-width: 1200px; margin: clamp(28px, 3.4vw, 44px) auto 0; padding: 0; list-style: none; }
+.past__day { display: grid; grid-template-columns: 116px clamp(188px, 17vw, 220px) minmax(0, 1fr) minmax(0, 280px); border: var(--border); background: var(--white); box-shadow: var(--hard-shadow); }
 .past__day[hidden] { display: none; }
 .past__day > * + * { border-left: var(--border); }
 /* The date as a leaf from a calendar: every day takes the same room, whatever its name */
@@ -438,7 +438,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .past__more[hidden] { display: none; }
 @media (width <= 1000px) {
   /* The topic goes under the other three, across the strip */
-  .past__day { grid-template-columns: 116px 136px minmax(0, 1fr); }
+  .past__day { grid-template-columns: 116px clamp(136px, 18vw, 188px) minmax(0, 1fr); }
   .past__day > .past__for { grid-column: 1 / -1; border-left: 0; border-top: var(--border); }
 }
 @media (width <= 600px) {
