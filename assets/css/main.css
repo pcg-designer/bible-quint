@@ -406,7 +406,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .past__day > * + * { border-left: var(--border); }
 /* The date as a leaf from a calendar: every day takes the same room, whatever its name */
 .past__date { height: 100%; font: inherit; letter-spacing: 0; }
-.cal { display: flex; flex-direction: column; height: 100%; text-align: center; }
+.cal { display: flex; flex-direction: column; height: 100%; background: var(--paper-bg); text-align: center; }   /* the paper of the opening (user, 2026-12-24) */
 .cal__month, .cal__week { font: 500 var(--fs-label) / 1.2 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; }
 .cal__month { padding: 7px 4px; background: var(--ink); color: var(--white); }
 .cal__day { margin-top: auto; padding-top: 12px; font: 500 2.75rem / .9 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
