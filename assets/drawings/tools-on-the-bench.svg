@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" class="draw " data-draw="tools-on-the-bench" aria-hidden="true" focusable="false" viewBox="1.7 20.2 117.8 93.7">
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="tools-on-the-bench" aria-hidden="true" focusable="false" viewBox="1.7 20.2 117.8 93.7">
 <radialGradient id="glow-tools-on-the-bench"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
 <ellipse class="g" pathLength="1" fill="url(#glow-tools-on-the-bench)" cx="60.6" cy="67" rx="56.9" ry="44"/>
 <path class="q" pathLength="1" d="m39.7 109.8q33.6 .4 74.2 0m-75.9 .7q37.8 .4 76.8 0m-76.7 .7q37 .4 79.2 0m-77 .6q34.7 .4 73.7 0m-72.8 .7q31.5 .4 72.2 0m-67.7 .7q25.7 .4 57.3 0"/>

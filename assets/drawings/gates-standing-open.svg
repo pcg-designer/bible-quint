@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="gates-standing-open" aria-hidden="true" focusable="false" viewBox="0.7 12 118.6 100.3">
+<radialGradient id="glow-gates-standing-open"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-gates-standing-open)" cx="60" cy="62.1" rx="57.3" ry="47.1"/>
+<path class="t" pathLength="1" d="m48.7 61.9l-13.1-4.8"/>
+<path class="t" pathLength="1" d="m50.1 59.3l-5.9-3.9"/>
+<path class="t" pathLength="1" d="m52 57.1l-9.4-10.4"/>
+<path class="t" pathLength="1" d="m54.4 55.4l-3.3-6.2"/>
+<path class="t" pathLength="1" d="m57.1 54.4l-3.4-13.6"/>
+<path class="t" pathLength="1" d="m60 54l0-7"/>
+<path class="t" pathLength="1" d="m62.9 54.4l3.4-13.6"/>
+<path class="t" pathLength="1" d="m65.6 55.4l3.3-6.2"/>
+<path class="t" pathLength="1" d="m68 57.1l9.4-10.4"/>
+<path class="t" pathLength="1" d="m69.9 59.3l5.9-3.9"/>
+<path class="t" pathLength="1" d="m71.3 61.9l13.1-4.8"/>
+<path class="t" pathLength="1" d="m38 74c2-1 8-5.7 12-6c4-.3 8 4.3 12 4c4-.3 8.7-5.7 12-6c3.3-.3 6.7 3.3 8 4"/>
+<path class="l" pathLength="1" d="m48 112c1-3 4.3-12.7 6-18c1.7-5.3 3-10.3 4-14c1-3.7 1.7-6.7 2-8m18 40c-1.5-3-6.5-12.7-9-18c-2.5-5.3-4.8-10.3-6-14c-1.2-3.7-1.2-6.7-1.5-8"/>
+<path class="q" pathLength="1" d="m60.3 84.5q2 0 2.4 0m-5.6 8.6q1.6-.2 3.2 0m1.6 0q2.4 0 4.8 0m-3.2 2.3q.8-.1 1.6 0m-11.2 6.8q.8-.2 1.6 0m1.6 0q.8 0 1.6 0m7.2 0q2.4 .5 4.8 0m-12 4.5q2 .1 2.4 0m3.2 0q2-.4 2.4 0m3.2 0q.8-.3 1.6 0"/>
+<path class="m" pathLength="1" d="m4 24l32 0l0 87l-32 0z"/>
+<path class="w" pathLength="1" d="m4.4 24.4l9.5 .2l0 6.1l-9.5 0z"/>
+<path class="w" pathLength="1" d="m14.7 24.4l13.3 .2l0 6.1l-13.3 0z"/>
+<path class="q" pathLength="1" d="m18.8 24.9q1.3 1.5 1.3 2"/>
+<path class="w" pathLength="1" d="m28.8 24.4l6.8 .1l0 6.2l-6.8 0z"/>
+<path class="q" pathLength="1" d="m30.5 24.6q2.1 3.9 3.8 6.1m-2.3-1.4q.1 .8 .9 1.3m-3.4-2.6q1 1.3 1.7 2.7"/>
+<path class="w" pathLength="1" d="m4.4 31.4l6.4 .3l0 6l-6.4 0z"/>
+<path class="w" pathLength="1" d="m11.6 31.4l12.4 .1l0 6.2l-12.4 0z"/>
+<path class="q" pathLength="1" d="m17.1 36.3q.8 .5 .8 1.4"/>
+<path class="w" pathLength="1" d="m24.8 31.4l10.8 .1l0 6.2l-10.8 0z"/>
+<path class="q" pathLength="1" d="m31.7 31.7q1 1.2 1.7 2.7m.9 1.3q.1 .9 .8 1.4m-9.3-5.5q1.8 2.2 2.1 3.4m.9 1.3q.5 .6 .8 1.4m-4.3-2q.5 .6 .9 1.3"/>
+<path class="w" pathLength="1" d="m4.4 38.4l9.9 .1l0 6.2l-9.9 0z"/>
+<path class="q" pathLength="1" d="m6.3 43.2q.8 .5 .9 1.4"/>
+<path class="w" pathLength="1" d="m15.1 38.4l12.3 .1l0 6.2l-12.3 0z"/>
+<path class="q" pathLength="1" d="m20.7 43.2q.1 1 .9 1.4m-4-1.3q.3 .8 .8 1.4"/>
+<path class="w" pathLength="1" d="m28.2 38.4l7.4 .2l0 6.1l-7.4 0z"/>
+<path class="q" pathLength="1" d="m33.6 38.7q.5 1.6 1.7 2.7m-2.3-1.4q.9 2.2 2.6 4m-5.1-5.3q1.4 2.9 3.4 5.4m-4.9-5.4q1.9 2.6 3.4 5.5m-4.1-4.1q1.6 1.8 2.5 4.1m-2.4-1.3q.7 .5 .8 1.4"/>
+<path class="w" pathLength="1" d="m4.4 45.4l3.3 .2l0 6.1l-3.3 0z"/>
+<path class="w" pathLength="1" d="m8.5 45.4l10.3 .1l0 6.2l-10.3 0z"/>
+<path class="w" pathLength="1" d="m19.6 45.4l10.3 .2l0 6.1l-10.3 0z"/>
+<path class="q" pathLength="1" d="m26.3 46q.4 1.6 1.6 2.7m-5.5 1.6q.1 .9 .8 1.4"/>
+<path class="w" pathLength="1" d="m30.7 45.4l4.9 .2l0 6.1l-4.9 0z"/>
+<path class="q" pathLength="1" d="m34.1 46.1q.7 .6 .9 1.4m-4-1.3q2 2.5 3.4 5.4"/>
+<path class="w" pathLength="1" d="m4.4 52.4l11 .2l0 6.1l-11 0z"/>
+<path class="w" pathLength="1" d="m16.2 52.4l13.5 .1l0 6.2l-13.5 0z"/>
+<path class="q" pathLength="1" d="m28.8 56q.7 .5 .8 1.4m-2.8-.1q.1 .8 .8 1.3m-3.9-1.3q.7 .5 .9 1.3"/>
+<path class="w" pathLength="1" d="m30.5 52.4l5.1 .3l0 6l-5.1 0z"/>
+<path class="q" pathLength="1" d="m34 53.1q1 1.7 1.2 2.1m-4.7-2.7q2.7 3.5 3.8 6.1m-2.4-1.4q.5 .7 .9 1.4m-2.3-1.4q.5 .6 .8 1.3"/>
+<path class="w" pathLength="1" d="m4.4 59.4l3.6 .2l0 6.1l-3.6 0z"/>
+<path class="w" pathLength="1" d="m8.8 59.4l10.1 .1l0 6.2l-10.1 0z"/>
+<path class="w" pathLength="1" d="m19.7 59.4l11.5 .3l0 6l-11.5 0z"/>
+<path class="q" pathLength="1" d="m22.7 61.7q.6 .6 .8 1.4"/>
+<path class="w" pathLength="1" d="m32 59.4l3.6 .2l0 6.1l-3.6 0z"/>
+<path class="q" pathLength="1" d="m32.2 60.8q1.7 3.1 3 4.7m-2.4-1.3q.6 .5 .8 1.4"/>
+<path class="w" pathLength="1" d="m4.4 66.4l9.4 .2l0 6.1l-9.4 0z"/>
+<path class="q" pathLength="1" d="m9.4 66.7q1.9 2.7 3.4 5.5m-8.4-3.3q1.5 2.4 2.2 3.4"/>
+<path class="w" pathLength="1" d="m14.6 66.4l9.9 .2l0 6.1l-9.9 0z"/>
+<path class="q" pathLength="1" d="m23.4 67q.4 .6 .8 1.3m-3.8-1.4q1.4 2.9 3.4 5.5m-2.5-1.4q.2 .9 .9 1.4m-4.9-5.4q2 2.5 3.3 5.4m-5.8-4.8q1.8 3.1 3 4.7"/>
+<path class="w" pathLength="1" d="m25.3 66.4l10.3 .1l0 6.2l-10.3 0z"/>
+<path class="q" pathLength="1" d="m31.3 66.6q2.7 3.5 3.8 6.1m-5.2-6.2q2.2 3.8 3.8 6.1m-5.3-6.1q2.6 3.5 3.8 6.1m-6.2-5.6q2.1 2.5 3.4 5.5m-4-4.2q1 2.3 2.5 4.1m-2.4-1.3q.8 .5 .9 1.3"/>
+<path class="w" pathLength="1" d="m4.4 73.4l5.3 .2l0 6.1l-5.3 0z"/>
+<path class="q" pathLength="1" d="m5.1 74q1.7 2.7 3.4 5.5m-4-1.3q.8 .4 .9 1.3"/>
+<path class="w" pathLength="1" d="m10.5 73.4l9.6 0l0 6.3l-9.6 0z"/>
+<path class="w" pathLength="1" d="m20.9 73.4l14.7 .3l0 6l-14.7 0z"/>
+<path class="q" pathLength="1" d="m30.4 78.3q.6 .5 .8 1.4m-3.8-1.4q.2 .8 .8 1.4m-3.9-1.4q.1 .9 .9 1.4m-3.8-1.5q.5 .7 .9 1.4"/>
+<path class="w" pathLength="1" d="m4.4 80.4l13.2 0l0 6.3l-13.2 0z"/>
+<path class="w" pathLength="1" d="m18.4 80.4l9.3 .3l0 6l-9.3 0z"/>
+<path class="q" pathLength="1" d="m25.6 84.2q1.2 1.6 1.2 2.1m-7.5-2.9q1.2 1.2 1.7 2.7"/>
+<path class="w" pathLength="1" d="m28.5 80.4l7.1 .1l0 6.2l-7.1 0z"/>
+<path class="q" pathLength="1" d="m30.5 81.1q1.8 2.6 3.4 5.4"/>
+<path class="w" pathLength="1" d="m4.4 87.4l6.3 0l0 6.3l-6.3 0z"/>
+<path class="w" pathLength="1" d="m11.5 87.4l12.5 .2l0 6.1l-12.5 0z"/>
+<path class="w" pathLength="1" d="m24.8 87.4l10.8 .3l0 6l-10.8 0z"/>
+<path class="q" pathLength="1" d="m31.7 87.7q1.8 2.7 3.4 5.4m-4.8-5.4q2 2.5 3.3 5.4m-4.9-5.4q1.5 2.8 3.4 5.4m-4-4.1q1.5 1.9 2.5 4.1m-4.8-5.5q2.1 2.5 3.4 5.4m-4.4-4.8q1.9 2.7 3.4 5.5m-3.2-2.7q.4 1.6 1.7 2.7"/>
+<path class="w" pathLength="1" d="m4.4 94.4l9.8 .2l0 6.1l-9.8 0z"/>
+<path class="q" pathLength="1" d="m9.7 95.3q.7 1.9 1.2 2m.9 1.4q.2 .8 .8 1.3m-3.3-.7q.5 .6 .8 1.4m-5.6-4.1q1.6 2.3 2.1 3.4m-1.9-.7q.6 .6 .9 1.4"/>
+<path class="w" pathLength="1" d="m15 94.4l13.1 .2l0 6.1l-13.1 0z"/>
+<path class="w" pathLength="1" d="m28.9 94.4l6.7 .2l0 6.1l-6.7 0z"/>
+<path class="q" pathLength="1" d="m30.2 94.8q2.1 2.5 3.4 5.4"/>
+<path class="w" pathLength="1" d="m4.4 101.4l6.7 .2l0 6.1l-6.7 0z"/>
+<path class="w" pathLength="1" d="m11.9 101.4l11.3 .2l0 6.1l-11.3 0z"/>
+<path class="w" pathLength="1" d="m24 101.4l11.6 .3l0 6l-11.6 0z"/>
+<path class="q" pathLength="1" d="m32.5 102.1q1.9 3.1 3 4.7m-4.6-4.7q2.1 2.5 3.4 5.5m-4.9-5.4q2 2.5 3.4 5.4m-2.9-2q.9 1.8 1.3 2m-5.4-6q2.1 3.9 3.8 6.1m-5.3-6.1q1.8 2.6 3.3 5.4m-3.2-2.7q.8 1.4 1.7 2.7m-1.9-.7q.8 .5 .9 1.4"/>
+<path class="w" pathLength="1" d="m4.4 108.4l12.8 .2l0 2.1l-12.8 0z"/>
+<path class="w" pathLength="1" d="m18 108.4l10.8 .1l0 2.2l-10.8 0z"/>
+<path class="q" pathLength="1" d="m26.2 108.6q1.2 1.7 1.3 2m-4.5-1.9q.2 .8 .9 1.4m-4.2-1.2q.3 .8 .9 1.4m-2.4-1.4q.5 .7 .9 1.4"/>
+<path class="w" pathLength="1" d="m29.6 108.4l6 .1l0 2.2l-6 0z"/>
+<path class="q" pathLength="1" d="m31.2 108.9q.7 .5 .9 1.3"/>
+<path class="m" pathLength="1" d="m84 24l32 0l0 87l-32 0z"/>
+<path class="w" pathLength="1" d="m84.4 24.4l10.9 .2l0 6.1l-10.9 0z"/>
+<path class="q" pathLength="1" d="m94.3 29.3q.7 .5 .9 1.4"/>
+<path class="w" pathLength="1" d="m96.1 24.4l13.2 .1l0 6.2l-13.2 0z"/>
+<path class="q" pathLength="1" d="m106.7 24.7q1.4 2 2.5 4.1m-5.6-4q2.1 2.5 3.4 5.4m-6.3-5.5q2.1 2.5 3.4 5.5m-6.2-4.7q2.2 2.9 3 4.8m-4.8-2.7q.5 1.6 1.7 2.7"/>
+<path class="w" pathLength="1" d="m110.1 24.4l5.5 .1l0 6.2l-5.5 0z"/>
+<path class="q" pathLength="1" d="m113.3 24.5q1.9 2.1 2.1 3.4m-.8 1.4q.5 .7 .9 1.4m-5.4-6.1q1.6 2.8 3.4 5.5m-3.4-2.7q.5 1.6 1.7 2.7"/>
+<path class="w" pathLength="1" d="m84.4 31.4l4.1 .3l0 6l-4.1 0z"/>
+<path class="q" pathLength="1" d="m86.3 34.7q1.2 1.1 1.7 2.7"/>
+<path class="w" pathLength="1" d="m89.3 31.4l11.8 .1l0 6.2l-11.8 0z"/>
+<path class="q" pathLength="1" d="m98.9 33.1q.6 .6 .9 1.4m-8.1 1.2q.6 .6 .8 1.4"/>
+<path class="w" pathLength="1" d="m101.9 31.4l9.5 .1l0 6.2l-9.5 0z"/>
+<path class="q" pathLength="1" d="m110 31.5q1 1.8 1.3 2.1m-4.2-2.1q2.4 3.7 3.9 6.1m-2.9-2q1.2 1.6 1.3 2m-5.3-6.1q2.3 3.7 3.8 6.1m-5.9-4.8q1.9 3 3 4.7"/>
+<path class="w" pathLength="1" d="m112.2 31.4l3.4 0l0 6.3l-3.4 0z"/>
+<path class="q" pathLength="1" d="m114.5 31.4q.4 .7 .8 1.4m-2.8 .8q1.4 2 2.6 4.1m-2.9-2q.4 .7 .9 1.3"/>
+<path class="w" pathLength="1" d="m84.4 38.4l10.9 .2l0 6.1l-10.9 0z"/>
+<path class="q" pathLength="1" d="m93.9 42.6q1.1 1.7 1.2 2.1m-8.3-3.3q.6 1.5 1.7 2.7"/>
+<path class="w" pathLength="1" d="m96.1 38.4l10.5 .3l0 6l-10.5 0z"/>
+<path class="q" pathLength="1" d="m102.8 39q1.7 2.7 3.4 5.4m-6.1-4.6q.5 .5 .8 1.3m-4.5-1.9q1.8 2.7 3.3 5.5m-2.4-1.4q.6 .7 .9 1.4"/>
+<path class="w" pathLength="1" d="m107.4 38.4l8.2 .3l0 6l-8.2 0z"/>
+<path class="q" pathLength="1" d="m114.5 39.1q.8 .5 .8 1.4m-3.8-1.4q1.8 2.7 3.4 5.4m-5-5.4q.7 1.5 1.7 2.7m.9 1.4q.1 .9 .8 1.4m-5.4-6.1q2.4 3.7 3.8 6.1m-3.3-2.6q1.1 1.7 1.2 2"/>
+<path class="w" pathLength="1" d="m84.4 45.4l5.5 .3l0 6l-5.5 0z"/>
+<path class="q" pathLength="1" d="m86.6 48.9q.6 1.6 1.7 2.7"/>
+<path class="w" pathLength="1" d="m90.7 45.4l11.1 .2l0 6.1l-11.1 0z"/>
+<path class="q" pathLength="1" d="m100.7 49.2q.6 .6 .9 1.3m-3.6-.6q.5 .7 .8 1.4m-5.4-4.2q1 2.2 2.6 4.1"/>
+<path class="w" pathLength="1" d="m102.6 45.4l9.7 .3l0 6l-9.7 0z"/>
+<path class="q" pathLength="1" d="m109.9 46.1q1.6 2.3 2.1 3.4m-3.6-3.5q1.8 2.7 3.4 5.5m-4.8-5.5q1.9 2.6 3.4 5.4m-4.8-5.5q1.4 2.9 3.4 5.5m-5.1-5.4q1.9 2.6 3.4 5.4m-4.5-4.7q1.9 3.1 3 4.7m-3.1-2.7q1.2 1.1 1.7 2.7"/>
+<path class="w" pathLength="1" d="m113.1 45.4l2.5 .2l0 6.1l-2.5 0z"/>
+<path class="q" pathLength="1" d="m114 46q1.4 1.5 1.3 2m-2-.6q1.7 2.2 2.1 3.4m-2.2-1.4q1.4 1.4 1.2 2"/>
+<path class="w" pathLength="1" d="m84.4 52.4l9.8 .1l0 6.2l-9.8 0z"/>
+<path class="q" pathLength="1" d="m92.4 56.2q.7 2 1.3 2.1m-6.7-1.5q.4 .7 .9 1.3"/>
+<path class="w" pathLength="1" d="m95 52.4l12.7 0l0 6.3l-12.7 0z"/>
+<path class="q" pathLength="1" d="m104.7 52.7q1.7 3.1 2.9 4.7m-2.8-.1q.6 .5 .8 1.4m-6.7-6.2q2.7 3.5 3.8 6.1m-6.3-5.5q.4 .7 .9 1.3m1.7 2.7q.8 .5 .8 1.4m-4.4-2q.9 1.8 1.3 2.1"/>
+<path class="w" pathLength="1" d="m108.5 52.4l7.1 .1l0 6.2l-7.1 0z"/>
+<path class="q" pathLength="1" d="m113.9 52.9q1.2 1.1 1.7 2.7m-4.9-2.6q1.5 2.8 3.4 5.4m-5-5.4q.9 1.8 1.3 2.1m.8 1.3q1.2 1.6 1.3 2m-3.7-3.3q1.1 2.6 2.1 3.4"/>
+<path class="w" pathLength="1" d="m84.4 59.4l3.4 .2l0 6.1l-3.4 0z"/>
+<path class="q" pathLength="1" d="m86.1 63.6q1.1 1.6 1.2 2"/>
+<path class="w" pathLength="1" d="m88.6 59.4l13.6 0l0 6.3l-13.6 0z"/>
+<path class="q" pathLength="1" d="m99 64.3q0 1 .8 1.4m-7.1-6q1.2 1.2 1.7 2.8m.9 1.3q.6 .6 .8 1.4m-6.8-1.4q.1 .9 .8 1.4"/>
+<path class="w" pathLength="1" d="m103 59.4l12.6 .2l0 6.1l-12.6 0z"/>
+<path class="q" pathLength="1" d="m112.8 59.6q1.1 2.2 2.6 4.1m-1.5 0q1 1.7 1.3 2m-5.3-6.1q2.2 3.8 3.8 6.1m-2.4-1.4q.8 .5 .9 1.4m-5.5-6q1.4 2.9 3.4 5.4m-6.4-5.4q1.5 2.8 3.3 5.4"/>
+<path class="w" pathLength="1" d="m84.4 66.4l10.8 .1l0 6.2l-10.8 0z"/>
+<path class="q" pathLength="1" d="m93.7 70.8q0 .9 .8 1.4m-7.4-1q.3 .7 .8 1.3"/>
+<path class="w" pathLength="1" d="m96 66.4l13.3 .2l0 6.1l-13.3 0z"/>
+<path class="q" pathLength="1" d="m106.2 66.9q1.9 3.1 3 4.8m-5.5-4.2q1.2 1.6 1.2 2.1m.9 1.3q.5 .7 .8 1.4m-6.5-5.4q1.8 2.7 3.4 5.5m-5.2-3.4q1.7 2.3 2.1 3.4m-4-2.2q.8 1.9 1.2 2.1"/>
+<path class="w" pathLength="1" d="m110.1 66.4l5.5 .2l0 6.1l-5.5 0z"/>
+<path class="q" pathLength="1" d="m113.8 67.1q.5 1.6 1.7 2.7m-.8 1.5q.4 .7 .8 1.3m-5.2-6.1q2.1 3.9 3.8 6.1m-3.7-3.4q1.5 2.4 2.2 3.4m-2.5-1.3q.1 .9 .9 1.4"/>
+<path class="w" pathLength="1" d="m84.4 73.4l6.3 .3l0 6l-6.3 0z"/>
+<path class="q" pathLength="1" d="m86.9 76.1q.4 .6 .8 1.3"/>
+<path class="w" pathLength="1" d="m91.5 73.4l10.7 .2l0 6.1l-10.7 0z"/>
+<path class="q" pathLength="1" d="m100.1 74.5q.6 .6 .8 1.4m-2.8-2q2 2.5 3.4 5.4m-5-5.3q1.7 2.6 3.4 5.4m-5.1-5.4q1.4 2.9 3.4 5.5m-4.1-4q.8 .4 .8 1.3m.9 1.4q.1 .8 .8 1.3m-4.9-5.4q2.1 2.5 3.4 5.4m-3.2-2.7q.4 1.6 1.7 2.8"/>
+<path class="w" pathLength="1" d="m103 73.4l9.8 .2l0 6.1l-9.8 0z"/>
+<path class="q" pathLength="1" d="m111.9 73.9q.5 .7 .9 1.3m-3.8-1.4q1.8 2.6 3.4 5.4m-2.3-1.4q.8 .5 .8 1.4m-5-5.3q1.8 2.6 3.4 5.4m-6-4.8q2.2 2.9 3 4.8m-2.8-2q.9 1.7 1.2 2"/>
+<path class="w" pathLength="1" d="m113.6 73.4l2 .1l0 6.2l-2 0z"/>
+<path class="q" pathLength="1" d="m114.4 74.8q.8 .5 .9 1.4m-1.3 .8q.9 1.8 1.3 2"/>
+<path class="w" pathLength="1" d="m84.4 80.4l9.8 0l0 6.3l-9.8 0z"/>
+<path class="q" pathLength="1" d="m86.6 84.2q.6 1.9 1.2 2"/>
+<path class="w" pathLength="1" d="m95 80.4l10.4 0l0 6.3l-10.4 0z"/>
+<path class="q" pathLength="1" d="m104.1 82.3q.7 .5 .9 1.3m-3.3-2.6q1.9 2.6 3.3 5.4m-4.8-5.4q1.8 2.6 3.4 5.4m-5-5.4q1.7 2.7 3.4 5.5m-5.5-6q2.2 3.8 3.8 6.1m-4.9-5.5q1.5 2.9 3.3 5.5m-3.5-3.5q1.8 2.2 2.1 3.4m-2.3-1.4q.6 .6 .8 1.4"/>
+<path class="w" pathLength="1" d="m106.2 80.4l9.4 .1l0 6.2l-9.4 0z"/>
+<path class="q" pathLength="1" d="m114.3 80.7q1.5 1.4 1.3 2m-4.4-2q1.5 2.9 3.4 5.5m-3.7-3.4q1.7 2.3 2.1 3.4m-5.1-5.3q1.5 2.8 3.4 5.4m-5-3.4q1.2 2.5 2.1 3.4"/>
+<path class="w" pathLength="1" d="m84.4 87.4l4.2 .2l0 6.1l-4.2 0z"/>
+<path class="w" pathLength="1" d="m89.4 87.4l12.5 .2l0 6.1l-12.5 0z"/>
+<path class="q" pathLength="1" d="m99.1 87.7q1.1 1.7 1.3 2.1m-1.2 2.5q.5 .7 .9 1.4m-6.9-6q.8 1.8 1.2 2m1.3 2q.2 .8 .8 1.4m-7-1.3q0 .9 .9 1.4"/>
+<path class="w" pathLength="1" d="m102.7 87.4l12.9 .2l0 6.1l-12.9 0z"/>
+<path class="q" pathLength="1" d="m112.1 87.8q1.6 2.8 3.4 5.4m-4.4-4.8q.2 .8 .8 1.4m1.3 2q.7 .5 .8 1.4m-4.8-5.5q1.7 2.7 3.4 5.4m-6.4-5.4q1.9 2.6 3.4 5.4m-6.5-5.4q2 2.6 3.4 5.4m-3.7-1.4q.7 .5 .8 1.4"/>
+<path class="w" pathLength="1" d="m84.4 94.4l12.8 0l0 6.3l-12.8 0z"/>
+<path class="q" pathLength="1" d="m94.2 94.5q1.9 3 2.9 4.8m-1.6 0q.4 .7 .9 1.4m-5.4-6.1q1.3 2.9 3.3 5.4m-6.5-5.3q1.6 2.8 3.4 5.4m-4.8-5.5q.5 1.6 1.7 2.8m-3.1-2.8q2.2 3.8 3.8 6.1m-2.4-1.4q.2 .9 .9 1.4m-2.7-2.1q.6 2 1.2 2.1"/>
+<path class="w" pathLength="1" d="m98 94.4l11 .2l0 6.1l-11 0z"/>
+<path class="q" pathLength="1" d="m105.7 95q1.8 3.2 3 4.8m-5.8-4.9q1.4 2.9 3.4 5.4m-6.6-5.3q1.8 2.6 3.4 5.4m-4.1-1.2q.7 .5 .9 1.3"/>
+<path class="w" pathLength="1" d="m109.8 94.4l5.8 .1l0 6.2l-5.8 0z"/>
+<path class="q" pathLength="1" d="m113.8 95q1.2 1.2 1.7 2.7m-3-2.8q1.8 3.1 2.9 4.8m-4.4-4.8q1.5 2.8 3.4 5.4m-4.4-4.8q2 3 2.9 4.8m-3-2.8q1 1.2 1.6 2.7"/>
+<path class="w" pathLength="1" d="m84.4 101.4l4.2 0l0 6.3l-4.2 0z"/>
+<path class="w" pathLength="1" d="m89.4 101.4l12.8 .1l0 6.2l-12.8 0z"/>
+<path class="q" pathLength="1" d="m101.2 104.9q.6 .6 .9 1.4m-3-.1q.1 .9 .8 1.4m-4.7-2.7q1.1 1.2 1.7 2.7m-2.5-1.3q.3 .8 .8 1.4"/>
+<path class="w" pathLength="1" d="m103 101.4l9.4 .1l0 6.2l-9.4 0z"/>
+<path class="q" pathLength="1" d="m111.2 101.6q.3 .8 .8 1.4m-4-1.3q1.7 2.8 3.4 5.4m-6.5-5.3q2 2.5 3.3 5.4m-5-3.4q1.8 2.1 2.2 3.4"/>
+<path class="w" pathLength="1" d="m113.2 101.4l2.4 0l0 6.3l-2.4 0z"/>
+<path class="q" pathLength="1" d="m113.3 103.5q1.5 2.3 2.1 3.4m-2.1-.7q.4 .8 .9 1.4"/>
+<path class="w" pathLength="1" d="m84.4 108.4l9.7 .1l0 2.2l-9.7 0z"/>
+<path class="w" pathLength="1" d="m94.9 108.4l9.8 0l0 2.3l-9.8 0z"/>
+<path class="q" pathLength="1" d="m103.6 108.8q.2 .9 .8 1.4m-2.5-1.3q.5 .7 .8 1.4m-2.2-1.4q.6 .5 .9 1.3m-2.5-1.3q.7 .6 .8 1.4m-2.2-1.4q.5 .6 .8 1.3m-2.4-1.2q.3 .7 .8 1.3"/>
+<path class="w" pathLength="1" d="m105.5 108.4l10.1 0l0 2.3l-10.1 0z"/>
+<path class="q" pathLength="1" d="m114.4 108.6q.2 .8 .9 1.3m-2.4-1.3q1 1.7 1.3 2m-2.9-2q1.4 1.5 1.3 2.1m-2.7-2.1q.7 1.9 1.3 2m-2.8-2q.9 1.8 1.3 2m-2.8-2q.9 1.7 1.3 2m-2.4-1.3q.5 .6 .8 1.3"/>
+<path class="w" pathLength="1" d="m3 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m4.9 20.5q1.7 2.3 2 3.5"/>
+<path class="w" pathLength="1" d="m12.7 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m14.6 20.6q1.1 2.6 2 3.4"/>
+<path class="w" pathLength="1" d="m22.4 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m24.2 20.6q1.3 2.5 2 3.5"/>
+<path class="w" pathLength="1" d="m32.1 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m34.2 20.4q1.7 2.3 2 3.5"/>
+<path class="w" pathLength="1" d="m83 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m85.2 20.4q1.1 2.6 2 3.4"/>
+<path class="w" pathLength="1" d="m92.7 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m95.1 21.2q.6 1.5 1.6 2.7"/>
+<path class="w" pathLength="1" d="m102.4 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m104.4 20.5q1.7 2.3 2 3.5"/>
+<path class="w" pathLength="1" d="m112.1 18l4.9 0l0 6.5l-4.9 0z"/>
+<path class="q" pathLength="1" d="m114.3 20.4q1.5 2.4 2 3.5m-3.4-.8q.1 .8 .8 1.4"/>
+<path class="w" pathLength="1" d="m36 47.6l-10-.1l.3-4.6l.9-4.5l9.7 2.8z"/>
+<path class="q" pathLength="1" d="m33.8 40.7q1.2 2.1 2.4 4.2m-2.9-.2q.5 1.6 1.6 2.8m-5.2-3.5q1.5 2.4 2 3.5"/>
+<path class="w" pathLength="1" d="m37.1 40.6l-9.6-3.1l1.6-4.3l2-4.1l8.5 5.6z"/>
+<path class="q" pathLength="1" d="m37.7 33.5q.9 1.7 1.2 2m-2.9-.1q.7 1.4 1.6 2.7m-6.1-5.7q2.9 4.3 4.4 7.7"/>
+<path class="w" pathLength="1" d="m40 34.1l-8.3-5.8l2.6-3.7l3.1-3.3l6.6 7.9z"/>
+<path class="q" pathLength="1" d="m42.8 27.8q.6 .6 .8 1.4m-1.6 0q.3 .8 .8 1.4m-2.3-1.5q1.1 1.7 1.2 2.1m-4.8-3.7q1.3 3 3.2 5.6"/>
+<path class="w" pathLength="1" d="m44.5 28.7l-6.4-8l3.5-2.7l3.8-2.3l4.3 9.5z"/>
+<path class="q" pathLength="1" d="m47.7 22q.6 1.5 1.6 2.8m-6.8-6.2q.1 .8 .8 1.3m.8 1.4q1.4 3.4 2.8 4.9m-3.3-.9q.7 1.4 1.6 2.8"/>
+<path class="w" pathLength="1" d="m50.3 24.9l-4-9.6l4.1-1.6l4.3-1l1.6 10.4z"/>
+<path class="q" pathLength="1" d="m54.4 17.3q1.1 1.6 1.2 2m-4.1-1.3q1.6 2.7 3.2 5.5m-4.6-2.8q1.6 2.2 2 3.4"/>
+<path class="w" pathLength="1" d="m56.9 23l-1.3-10.4l4.4-.3l4.4 .3l-1.3 10.4z"/>
+<path class="q" pathLength="1" d="m62.9 13.3q.4 .7 .8 1.4m-5.8-.3q2.2 4.2 4.8 8.3"/>
+<path class="w" pathLength="1" d="m63.7 23.1l1.6-10.4l4.3 1l4.1 1.6l-4 9.6z"/>
+<path class="q" pathLength="1" d="m67.5 16.6q1.8 2.7 3.2 5.5m-1.7-.8q1.3 1.5 1.2 2.1m-3.5-3.6q2.1 2.9 2.8 4.8m-5-3.5q.7 1.5 1.6 2.7"/>
+<path class="w" pathLength="1" d="m70.3 25.2l4.3-9.5l3.8 2.3l3.5 2.7l-6.4 8z"/>
+<path class="q" pathLength="1" d="m78.2 19.3q1.8 2.2 2 3.5m-4.1-2.3q1.4 2 2.4 4.2m-3.3-.8q.5 1.5 1.6 2.7m-4.8-2.8q1.2 2.1 2.4 4.2"/>
+<path class="w" pathLength="1" d="m76 29.2l6.6-7.9l3.1 3.3l2.6 3.7l-8.3 5.8z"/>
+<path class="q" pathLength="1" d="m86 25.2q.7 1.4 1.6 2.7m-3.7-.6q1 1.3 1.6 2.8m-4.2-2.2q1.4 2.4 2 3.5"/>
+<path class="w" pathLength="1" d="m80.4 34.7l8.5-5.6l2 4.1l1.6 4.3l-9.6 3.1z"/>
+<path class="q" pathLength="1" d="m90.2 35.4q.7 1.9 1.2 2.1m-5.1-3.5q1.2 2 2.4 4.1m-3.1-.1q.1 .9 .8 1.4m-3.6-.7q.1 .9 .8 1.4"/>
+<path class="w" pathLength="1" d="m83.1 41.2l9.7-2.8l.9 4.5l.3 4.6l-10 .1z"/>
+<path class="q" pathLength="1" d="m92.1 39.3q1.4 1.5 1.2 2.1m-1.6 2.8q.5 1.5 1.6 2.7m-6.5-6.4q2.1 3.4 4 7m-3.8-1.6q.2 .8 .8 1.4"/>
+<path class="w" pathLength="1" d="m36 48l0 63l12-7l0-64z"/>
+<path class="l" pathLength="1" d="m39 46l0 63.2"/>
+<path class="l" pathLength="1" d="m42 44l0 63.5"/>
+<path class="l" pathLength="1" d="m45 42l0 63.8"/>
+<path class="q" pathLength="1" d="m43.4 56.5q0 2 0 2.4m.3 8q0 .8 .1 1.6m.1 4q.5 .7 .1 1.6m.8 24.7q-.4 .9 .1 1.6m-6.6-50.2q.5 .8 0 1.6m.5 12.8q-.3 2.8 .1 4m1.2 33.6q0 1.6 .1 3.2m-3.4-28.7q0 .8 .1 1.6"/>
+<path class="w" pathLength="1" d="m36 58l12-4.4l0 3l-12 4.4z"/>
+<path class="q" pathLength="1" d="m46.7 54.4q1.4 1.5 1.2 2.1m-2-1.7q.9 1.8 1.2 2.1m-2-1.6q.2 .8 .8 1.4m-1.6-.9q.6 .5 .8 1.4m-2.1-1.6q.7 1.9 1.2 2.1m-2-1.7q.9 1.8 1.2 2.1m-1.9-1.7q1.3 1.6 1.2 2.1m-2.6-1.2q.1 .8 .8 1.4m-1.7-.9q.7 .5 .8 1.4m-2.1-1.6q.9 1.8 1.2 2.1m-2.7-1.2q.4 .6 .8 1.3"/>
+<path class="w" pathLength="1" d="m36 78l12-3.1l0 3l-12 3.1z"/>
+<path class="q" pathLength="1" d="m46.9 75.8q.3 .8 .8 1.4m-2.1-1.6q1.4 1.5 1.2 2.1m-1.9-1.7q1.1 1.7 1.2 2.1m-2-1.6q.7 1.9 1.2 2.1m-2.3-2.4q.6 2 1.2 2.1m-2-1.6q.9 1.7 1.2 2m-1.9-1.6q.8 1.8 1.2 2.1m-3.2-1.9q.9 1.8 1.2 2.1m-2-1.6q1 1.7 1.2 2.1m-2-1.6q.2 .8 .8 1.3m-2.6-1.2q.8 1.8 1.2 2.1"/>
+<path class="w" pathLength="1" d="m36 97l12-1.9l0 3l-12 1.9z"/>
+<path class="q" pathLength="1" d="m47.1 95.3q.1 .9 .8 1.4m-1.6-.9q.6 1.9 1.2 2.1m-2-1.7q1.4 1.5 1.2 2.1m-2.3-2.4q.8 1.9 1.2 2.1m-1.9-1.6q1.2 1.6 1.2 2m-2.3-2.3q1.2 1.6 1.2 2m-1.9-1.6q.6 1.9 1.2 2m-3.1-1.9q1.3 1.6 1.2 2.1m-1.9-1.7q.8 1.9 1.2 2.1m-2.3-2.4q1 1.8 1.2 2.1m-2.7-1.2q.9 1.8 1.2 2.1"/>
+<path class="r" pathLength="1" d="m47.6 80l-.3 1.1l-.7 .9l-1 .5l-1.2 0l-1-.5l-.7-.9l-.3-1.1l.3-1.1l.7-.9l1-.5l1.2 0l1 .5l.7 .9l.3 1.1z"/>
+<path class="w" pathLength="1" d="m84 48l0 63l-12-7l0-64z"/>
+<path class="l" pathLength="1" d="m81 46l0 63.2"/>
+<path class="l" pathLength="1" d="m78 44l0 63.5"/>
+<path class="l" pathLength="1" d="m75 42l0 63.8"/>
+<path class="q" pathLength="1" d="m83.8 48.3q.2 2.8 .2 4m-1.1 7.2q.5 .8 0 1.6m.2 5.6q-.4 .9 .1 1.6m.5 16q.2 .8 .1 1.6m-2.6-34.3q-.1 2.8 .2 4m.2 7.2q0 2.4 .2 4.8m0 1.6q.1 3.6 .2 5.6m.1 1.6q-.2 2.8 .1 4m.1 1.6q-.3 1.6 .1 3.2m0 1.6q.3 .8 .1 1.6m.1 1.6q0 4.4 .2 7.2m.2 4.8q-.4 2 .1 2.4m-4.4-59.9q1.1 32 2.2 63.9m-2.9-43.1q.1 2 .1 2.4m.4 11.2q-.2 .8 0 1.6m-2.1-27.1q-.3 2.4 .2 4.8m.1 4q.2 2.4 .2 4.8m.1 1.6q.2 2.8 .1 4m.1 4q.3 2.7 .2 3.9m0 1.6q.6 2 .1 2.4m.1 1.6q.3 .8 0 1.6m.6 15.2q-.2 2.8 .1 4m-4.8-65.4q.8 32 2.2 63.9m-3.3-59.1q-.2 2 0 2.4m.3 6.4q.4 2 .1 2.4m.1 5.6q.2 .8 .1 1.6m.4 11.2q.4 .8 .1 1.6m.4 13.6q.4 .8 .1 1.6m.3 8q.1 .8 0 1.6m-2.3-31.2q0 .8 .1 1.6m0 1.6q.4 1.6 .1 3.2m.1 1.6q.3 2 .1 2.4m0 1.6q.1 4.4 .3 7.2m.1 2.4q-.2 2 0 2.4m.1 1.6q.4 3.2 .2 6.4"/>
+<path class="w" pathLength="1" d="m84 58l-12-4.4l0 3l12 4.4z"/>
+<path class="q" pathLength="1" d="m82.2 57.4q.8 1.4 1.6 2.8m-2.8-3q.4 1.6 1.6 2.8m-3.3-3.7q1.5 2.4 2 3.5m-3.2-3.7q.7 1.5 1.6 2.8m-2.8-3q1 1.3 1.6 2.7m-4.4-3.9q1 1.3 1.6 2.8m-2.9-3q.5 1.6 1.6 2.8m-2.4-2.3q.7 1.9 1.2 2.1"/>
+<path class="w" pathLength="1" d="m84 78l-12-3.1l0 3l12 3.1z"/>
+<path class="q" pathLength="1" d="m82.2 78.1q.9 1.3 1.6 2.7m-2.7-3q.7 1.4 1.6 2.7m-3.2-3.6q1 2.6 2 3.4m-3.3-3.6q.9 1.3 1.6 2.7m-2.7-3q.8 1.4 1.6 2.8m-4-3.3q.7 1.5 1.6 2.8m-2.7-3q1.1 1.1 1.6 2.7m-2.8-3q.4 1.6 1.6 2.8"/>
+<path class="w" pathLength="1" d="m84 97l-12-1.9l0 3l12 1.9z"/>
+<path class="q" pathLength="1" d="m83 97.2q.6 .6 .8 1.4m-2-1.6q.8 1.4 1.6 2.8m-2-1.7q.6 .6 .8 1.4m-2.8-3q.5 1.5 1.6 2.8m-2.7-3.1q.7 1.4 1.6 2.8m-2.8-3q.8 1.4 1.6 2.7m-3.5-2.6q.9 1.8 1.2 2.1m-2.3-2.3q1.2 1.1 1.6 2.8m-2.9-3q.7 1.5 1.6 2.8"/>
+<path class="r" pathLength="1" d="m77.6 80l-.3 1.1l-.7 .9l-1 .5l-1.2 0l-1-.5l-.7-.9l-.3-1.1l.3-1.1l.7-.9l1-.5l1.2 0l1 .5l.7 .9l.3 1.1z"/>
+<g data-move="sway 60 26 1">
+<path class="l" pathLength="1" d="m30 26c1.7 2 5 9.2 10 12c5 2.8 13.3 5 20 5c6.7 0 15-2.2 20-5c5-2.8 8.3-10 10-12"/>
+<path class="w" pathLength="1" d="m31.4 27.9c0 .2 0 1-.2 1.4c-.1 .5-.3 .9-.7 1.2c-.3 .4-.9 .7-1.4 .8c-.5 .2-1.1 .2-1.6 .3c-.5 0-1.2 0-1.4 0l0 0c.1-.2 .3-.9 .5-1.3c.2-.5 .4-1.1 .7-1.5c.3-.4 .7-.9 1.2-1.1c.4-.2 .9-.3 1.4-.3c.5 .1 1.3 .4 1.5 .5z"/>
+<path class="t" pathLength="1" d="m31.4 27.9c-.3 .2-1.1 .7-1.6 1.1c-.5 .4-1 .7-1.6 1.1c-.5 .4-1.5 1.1-1.8 1.3"/>
+<path class="q" pathLength="1" d="m30.3 28.6q-.6-.3-1.1-.4m0 1.3q-.8-.6-1.3-.8m.1 1.6q-.7-.4-1.1-.5"/>
+<path class="w" pathLength="1" d="m33.1 30.5c.2 .1 .8 .6 1 1c.3 .4 .5 .8 .6 1.3c0 .5-.1 1.1-.3 1.6c-.2 .5-.5 1-.8 1.4c-.2 .5-.7 1-.8 1.2l0 0c-.1-.2-.5-.8-.8-1.2c-.2-.5-.6-1-.7-1.5c-.2-.5-.2-1.1-.2-1.6c.1-.5 .4-.9 .8-1.3c.3-.4 1-.8 1.2-.9z"/>
+<path class="t" pathLength="1" d="m33.1 30.5c0 .3-.1 1.3-.1 1.9c0 .7 0 1.3-.1 2c0 .7-.1 1.9-.1 2.2"/>
+<path class="q" pathLength="1" d="m33 31.8q-.6 .3-1 .6m1 .8q-.9 .3-1.4 .6m1.3 .8q-.7 .3-1.1 .6"/>
+<path class="rw" pathLength="1" d="m34.8 31.5l-.3 1l-.9 .6l-1 0l-.9-.6l-.3-1l.3-1l.9-.6l1 0l.9 .6l.3 1z"/>
+<path class="w" pathLength="1" d="m35.3 33.7c0 .2 .1 1 0 1.5c0 .4-.2 .9-.5 1.3c-.3 .4-.8 .7-1.3 1c-.4 .2-1 .4-1.5 .5c-.5 .1-1.1 .2-1.4 .3l0 0c.1-.3 .2-1 .3-1.5c.1-.5 .2-1.1 .4-1.5c.3-.5 .7-1 1.1-1.3c.4-.3 .9-.4 1.3-.5c.5 0 1.3 .2 1.6 .2z"/>
+<path class="t" pathLength="1" d="m35.3 33.7c-.3 .2-.9 .9-1.4 1.4c-.5 .4-.9 .8-1.4 1.3c-.5 .5-1.4 1.4-1.6 1.6"/>
+<path class="q" pathLength="1" d="m34.4 34.6q-.7-.2-1.2-.3m.1 1.3q-.8-.4-1.4-.5m.4 1.5q-.7-.3-1.2-.3"/>
+<path class="w" pathLength="1" d="m38 36.6c.2 .1 .9 .3 1.3 .6c.4 .3 .7 .6 .9 1.1c.2 .4 .3 1.1 .3 1.6c0 .5-.2 1.1-.3 1.6c-.1 .5-.3 1.1-.4 1.3l0 0c-.2-.1-.7-.5-1.1-.9c-.4-.3-.9-.7-1.2-1.1c-.3-.4-.6-1-.7-1.5c0-.5 .1-1 .3-1.4c.2-.5 .7-1.1 .9-1.3z"/>
+<path class="t" pathLength="1" d="m38 36.6c.1 .3 .3 1.2 .5 1.8c.2 .7 .4 1.2 .6 1.9c.2 .7 .5 1.8 .6 2.2"/>
+<path class="q" pathLength="1" d="m38.3 37.8q-.5 .5-.8 .9m1.2 .5q-.7 .6-1 1m1.5 .4q-.6 .5-.9 .9"/>
+<path class="w" pathLength="1" d="m40.8 38.4c.1 .2 .4 .9 .5 1.4c.1 .4 .1 .9-.1 1.4c-.1 .5-.5 1-.9 1.4c-.3 .4-.9 .6-1.3 .9c-.4 .3-1 .6-1.2 .7l0 0c0-.2-.2-.9-.2-1.4c-.1-.5-.2-1.1-.1-1.7c.1-.5 .3-1.1 .6-1.5c.3-.4 .7-.7 1.2-.9c.4-.2 1.2-.2 1.5-.3z"/>
+<path class="t" pathLength="1" d="m40.8 38.4c-.2 .3-.6 1.2-.9 1.8c-.3 .5-.6 1.1-.9 1.7c-.3 .6-.9 1.7-1 2"/>
+<path class="q" pathLength="1" d="m40.2 39.6q-.7 0-1.2 .1m.5 1.1q-.9-.1-1.5 0m.9 1.3q-.8 0-1.3 .1"/>
+<path class="rw" pathLength="1" d="m42.5 39.4l-.4 1l-.8 .6l-1.1 0l-.8-.6l-.3-1l.3-1l.8-.6l1.1 0l.8 .6l.4 1z"/>
+<path class="w" pathLength="1" d="m45.3 40.3c.2 .1 .9 .4 1.3 .7c.3 .3 .7 .6 .9 1.1c.2 .4 .2 1.1 .2 1.6c0 .5-.2 1.1-.3 1.6c-.1 .5-.4 1.1-.4 1.3l0 0c-.2-.1-.8-.6-1.2-.9c-.3-.4-.8-.7-1.1-1.2c-.3-.4-.6-1-.6-1.5c-.1-.5 .1-1 .3-1.4c.2-.5 .7-1.1 .9-1.3z"/>
+<path class="t" pathLength="1" d="m45.3 40.3c.1 .3 .3 1.3 .5 1.9c.1 .6 .3 1.2 .5 1.9c.2 .7 .5 1.8 .6 2.2"/>
+<path class="q" pathLength="1" d="m45.6 41.6q-.5 .5-.8 .9m1.2 .5q-.8 .5-1.1 .9m1.5 .4q-.6 .5-.9 1"/>
+<path class="w" pathLength="1" d="m49.4 41.6c.2 .1 .9 .4 1.2 .7c.4 .3 .7 .7 .9 1.2c.1 .4 .2 1.1 .1 1.6c0 .5-.3 1.1-.4 1.5c-.2 .5-.4 1.1-.5 1.3l0 0c-.2-.1-.7-.6-1.1-.9c-.3-.4-.8-.8-1.1-1.3c-.2-.5-.5-1-.5-1.5c0-.5 .2-1 .4-1.4c.2-.5 .8-1 1-1.2z"/>
+<path class="t" pathLength="1" d="m49.4 41.6c0 .3 .2 1.2 .4 1.9c.1 .6 .2 1.2 .4 1.9c.1 .7 .3 1.8 .4 2.2"/>
+<path class="q" pathLength="1" d="m49.6 42.8q-.5 .5-.8 .9m1.1 .5q-.7 .5-1.1 .9m1.4 .5q-.6 .5-.9 .9"/>
+<path class="w" pathLength="1" d="m54.8 42.6c.1 .2 .7 .6 1 1c.3 .4 .5 .9 .5 1.4c.1 .4 0 1.1-.2 1.6c-.2 .5-.5 1-.8 1.4c-.3 .4-.7 .9-.8 1.1l0 0c-.1-.2-.5-.7-.8-1.2c-.3-.4-.6-.9-.7-1.5c-.2-.5-.3-1.1-.2-1.6c.1-.5 .4-.9 .7-1.3c.3-.3 1.1-.7 1.3-.9z"/>
+<path class="t" pathLength="1" d="m54.8 42.6c0 .3-.1 1.3-.1 2c0 .6-.1 1.2-.1 1.9c0 .7-.1 1.9-.1 2.3"/>
+<path class="q" pathLength="1" d="m54.7 43.9q-.7 .3-1 .6m1 .8q-.9 .3-1.4 .6m1.3 .9q-.7 .3-1.1 .6"/>
+<path class="rw" pathLength="1" d="m56.5 43.6l-.4 1l-.8 .6l-1.1 0l-.8-.6l-.3-1l.3-1l.8-.6l1.1 0l.8 .6l.4 1z"/>
+<path class="w" pathLength="1" d="m59 43c0 .2 .1 1 0 1.4c-.1 .5-.2 1-.5 1.4c-.4 .3-.9 .7-1.4 .9c-.4 .3-1 .4-1.5 .5c-.5 .1-1.1 .2-1.4 .2l0 0c.1-.2 .2-.9 .3-1.4c.1-.5 .2-1.1 .5-1.6c.3-.4 .6-1 1.1-1.2c.4-.3 .9-.4 1.4-.4c.4-.1 1.2 .1 1.5 .2z"/>
+<path class="t" pathLength="1" d="m59 43c-.3 .2-1 .9-1.4 1.3c-.5 .5-1 .9-1.5 1.3c-.5 .5-1.4 1.3-1.6 1.6"/>
+<path class="q" pathLength="1" d="m58 43.9q-.6-.3-1.1-.3m.1 1.2q-.8-.4-1.4-.5m.3 1.5q-.7-.3-1.2-.3"/>
+<path class="w" pathLength="1" d="m64.2 42.8c.1 .1 .8 .5 1.1 .9c.3 .3 .6 .8 .6 1.2c.1 .5 .1 1.2-.1 1.7c-.1 .5-.4 1-.6 1.4c-.2 .5-.6 1-.7 1.2l0 0c-.2-.1-.6-.7-.9-1.1c-.3-.4-.7-.9-.9-1.4c-.2-.5-.3-1.1-.3-1.6c.1-.5 .3-.9 .6-1.3c.3-.4 1-.9 1.2-1z"/>
+<path class="t" pathLength="1" d="m64.2 42.8c0 .3 0 1.3 .1 1.9c0 .6 0 1.2 .1 1.9c0 .8 .1 1.9 .1 2.3"/>
+<path class="q" pathLength="1" d="m64.2 44.1q-.6 .3-1 .7m1.1 .7q-.8 .3-1.3 .7m1.4 .7q-.7 .4-1.1 .7"/>
+<path class="w" pathLength="1" d="m69.6 41.8c0 .3 .1 1 .1 1.5c-.1 .4-.2 .9-.5 1.3c-.3 .4-.8 .8-1.3 1c-.5 .3-1 .4-1.5 .6c-.5 .1-1.2 .2-1.4 .3l0 0c.1-.3 .1-1 .2-1.5c.1-.5 .2-1.1 .5-1.5c.2-.5 .5-1.1 .9-1.3c.4-.3 .9-.5 1.4-.5c.5-.1 1.3 .1 1.6 .1z"/>
+<path class="t" pathLength="1" d="m69.6 41.8c-.3 .3-1 1-1.4 1.4c-.5 .5-.9 .9-1.4 1.4c-.5 .5-1.3 1.4-1.6 1.6"/>
+<path class="q" pathLength="1" d="m68.6 42.8q-.6-.3-1.1-.3m.1 1.3q-.8-.4-1.4-.5m.4 1.5q-.7-.3-1.2-.3"/>
+<path class="rw" pathLength="1" d="m71.3 42.8l-.4 1l-.8 .6l-1.1 0l-.8-.6l-.3-1l.3-1l.8-.6l1.1 0l.8 .6l.4 1z"/>
+<path class="w" pathLength="1" d="m73.7 40.7c.3 .1 1 .3 1.3 .6c.4 .3 .8 .7 1 1.1c.2 .5 .2 1.1 .2 1.6c0 .5-.2 1.1-.3 1.6c-.1 .5-.3 1.1-.4 1.3l0 0c-.2-.1-.7-.5-1.1-.9c-.4-.3-.9-.7-1.2-1.1c-.3-.5-.6-1.1-.6-1.5c-.1-.5 0-1 .2-1.5c.2-.4 .8-1 .9-1.2z"/>
+<path class="t" pathLength="1" d="m73.7 40.7c.1 .3 .4 1.2 .6 1.8c.1 .7 .3 1.2 .5 1.9c.2 .7 .5 1.8 .6 2.2"/>
+<path class="q" pathLength="1" d="m74.1 41.9q-.5 .5-.8 .9m1.2 .5q-.8 .5-1.1 1m1.5 .4q-.6 .5-.9 .9"/>
+<path class="w" pathLength="1" d="m78.4 38.8c.2 .1 1 .3 1.4 .5c.4 .3 .8 .6 1 1c.3 .4 .4 1 .5 1.6c0 .5-.1 1.1-.1 1.6c-.1 .5-.3 1.1-.3 1.3l0 0c-.2-.1-.8-.4-1.2-.7c-.5-.3-1-.6-1.3-1c-.4-.4-.7-1-.8-1.5c-.2-.4-.1-.9 .1-1.4c.1-.5 .6-1.1 .7-1.4z"/>
+<path class="t" pathLength="1" d="m78.4 38.8c.1 .3 .5 1.2 .8 1.8c.2 .6 .4 1.2 .7 1.8c.3 .7 .7 1.8 .9 2.1"/>
+<path class="q" pathLength="1" d="m78.9 40q-.5 .6-.7 1m1.3 .3q-.7 .7-1 1.2m1.5 .2q-.5 .5-.7 1"/>
+<path class="w" pathLength="1" d="m82 36.6c0 .2 0 1-.1 1.4c-.2 .5-.4 .9-.7 1.3c-.4 .3-1 .6-1.5 .8c-.5 .1-1.1 .1-1.6 .2c-.5 0-1.1 0-1.3 .1l0 0c0-.3 .2-.9 .4-1.4c.2-.5 .4-1.1 .7-1.5c.3-.4 .8-.9 1.2-1.1c.5-.2 1-.3 1.4-.2c.5 0 1.3 .3 1.5 .4z"/>
+<path class="t" pathLength="1" d="m82 36.6c-.2 .2-1 .7-1.5 1.1c-.6 .4-1.1 .7-1.6 1.1c-.6 .5-1.6 1.1-1.9 1.4"/>
+<path class="q" pathLength="1" d="m81 37.3q-.7-.3-1.1-.4m-.1 1.3q-.7-.5-1.3-.7m.2 1.5q-.7-.4-1.2-.5"/>
+<path class="rw" pathLength="1" d="m83.7 37.6l-.3 1l-.8 .6l-1.1 0l-.8-.6l-.4-1l.4-1l.8-.6l1.1 0l.8 .6l.3 1z"/>
+<path class="w" pathLength="1" d="m84.2 34.3c.1 .3 .3 1 .2 1.5c0 .4-.1 .9-.4 1.3c-.3 .4-.8 .8-1.2 1.1c-.5 .3-1 .5-1.5 .6c-.5 .2-1.1 .3-1.3 .4l0 0c0-.2 0-.9 .1-1.4c.1-.5 .1-1.1 .3-1.6c.2-.5 .6-1.1 .9-1.4c.4-.3 .9-.5 1.4-.5c.5-.1 1.3 0 1.5 0z"/>
+<path class="t" pathLength="1" d="m84.2 34.3c-.2 .3-.8 1-1.2 1.5c-.5 .5-.9 .9-1.3 1.5c-.5 .5-1.3 1.4-1.5 1.7"/>
+<path class="q" pathLength="1" d="m83.4 35.3q-.7-.2-1.2-.2m.2 1.3q-.8-.3-1.4-.4m.5 1.4q-.7-.2-1.2-.2"/>
+<path class="w" pathLength="1" d="m86.5 31.1c0 .3 0 1-.1 1.5c-.1 .4-.3 .9-.6 1.3c-.4 .3-.9 .6-1.4 .8c-.5 .3-1.1 .3-1.6 .4c-.5 .1-1.1 .1-1.4 .1l0 0c.1-.2 .2-.9 .4-1.4c.2-.4 .3-1 .6-1.5c.3-.4 .7-.9 1.1-1.2c.5-.2 1-.3 1.5-.3c.5 0 1.2 .3 1.5 .3z"/>
+<path class="t" pathLength="1" d="m86.5 31.1c-.3 .2-1 .9-1.5 1.3c-.5 .4-1 .8-1.5 1.2c-.6 .4-1.5 1.2-1.8 1.4"/>
+<path class="q" pathLength="1" d="m85.5 32q-.7-.3-1.2-.4m.1 1.3q-.8-.5-1.4-.7m.3 1.6q-.7-.4-1.2-.5"/>
+<path class="w" pathLength="1" d="m88.2 28.5c.2 .1 .9 .4 1.2 .8c.4 .3 .7 .6 .9 1.1c.1 .5 .1 1.1 .1 1.6c-.1 .6-.3 1.1-.4 1.6c-.2 .5-.5 1.1-.5 1.3l0 0c-.2-.2-.7-.6-1.1-1c-.4-.4-.8-.8-1.1-1.2c-.2-.5-.5-1.1-.5-1.6c0-.5 .1-1 .4-1.4c.2-.4 .8-1 1-1.2z"/>
+<path class="t" pathLength="1" d="m88.2 28.5c0 .3 .2 1.3 .3 1.9c.2 .7 .3 1.2 .4 1.9c.2 .7 .4 1.9 .5 2.3"/>
+<path class="q" pathLength="1" d="m88.4 29.8q-.6 .4-.8 .8m1.1 .6q-.8 .5-1.2 .9m1.5 .5q-.6 .4-.9 .8"/>
+<path class="rw" pathLength="1" d="m89.9 29.5l-.4 1l-.8 .6l-1.1 0l-.8-.6l-.3-1l.3-1l.8-.6l1.1 0l.8 .6l.4 1z"/>
+</g>
+</svg>

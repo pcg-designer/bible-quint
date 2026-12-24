@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" class="draw " data-draw="hall-of-the-rulers" aria-hidden="true" focusable="false" viewBox="-1.1 0.1 120.6 112.6">
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="hall-of-the-rulers" aria-hidden="true" focusable="false" viewBox="-1.1 0.1 120.6 112.6">
 <radialGradient id="glow-hall-of-the-rulers"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
 <ellipse class="g" pathLength="1" fill="url(#glow-hall-of-the-rulers)" cx="59.2" cy="56.4" rx="57.1" ry="52.9"/>
 <path class="w" pathLength="1" d="m4 106.5l112 0l0 5.5l-112 0z"/>

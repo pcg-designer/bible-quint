@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" class="draw " data-draw="lamp-on-the-word" aria-hidden="true" focusable="false" viewBox="-16.1 5.7 135.6 109">
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="lamp-on-the-word" aria-hidden="true" focusable="false" viewBox="-16.1 5.7 135.6 109">
 <radialGradient id="glow-lamp-on-the-word"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
 <ellipse class="g" pathLength="1" fill="url(#glow-lamp-on-the-word)" cx="51.8" cy="60.2" rx="65.5" ry="51.2"/>
 <path class="q" pathLength="1" d="m46 110.8q27 .4 57.8 0m-61.9 .7q32.1 .4 67.9 0m-70.4 .7q35.9 .4 71.4 0m-67.9 .6q29.5 .4 68.9 0m-66.6 .7q26 .4 63 0m-57.9 .7q21.2 .4 44.8 0"/>
