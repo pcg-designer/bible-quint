@@ -19,13 +19,14 @@
 .duo__arc { overflow: visible; pointer-events: none; }
 .duo__arc--up { rotate: 180deg; }
 @media (width > 900px) {
-  /* Corner to corner, each card exactly half (user), both the same height */
-  .duo__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; row-gap: 28px; }
-  .duo__card--verse { grid-area: 1 / 1; }
-  .duo__card--day { grid-area: 2 / 2; }
-  .duo__arc { width: min(56%, 280px); aspect-ratio: 1; }
-  .duo__arc--down { grid-area: 1 / 2; place-self: end start; margin: 0 0 -18px 16px; }
-  .duo__arc--up { grid-area: 2 / 1; place-self: start end; margin: -14px 14px 0 0; }
+  /* A narrower box (user, 2026-12-24): one card below the other but not stacked. The lower card starts under the last 40% of the
+     upper one, so the white space is at the top right and at the bottom left. Both cards are the same height. */
+  .duo__cards { grid-template-columns: 37.5fr 25fr 37.5fr; grid-auto-rows: 1fr; row-gap: 28px; max-width: 960px; margin-inline: auto; }
+  .duo__card--verse { grid-area: 1 / 1 / 2 / 3; }
+  .duo__card--day { grid-area: 2 / 2 / 3 / 4; }
+  .duo__arc { width: min(78%, 270px); aspect-ratio: 1; }
+  .duo__arc--down { grid-area: 1 / 3; place-self: end start; margin: 0 0 -18px 18px; }
+  .duo__arc--up { grid-area: 2 / 1; place-self: start end; margin: -14px 16px 0 0; }
 }
 @media (width <= 900px) {
   /* One card under the other: one line, down to the day's card (user, 2026-12-24) */
