@@ -7,10 +7,10 @@
 /* The label, and a line right across under it */
 .duo__top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; width: 100%; min-height: 45px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: var(--border); }
 .duo__top .today__label { margin: 0; }
-.duo__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(156px, 15vw, 206px); align-items: center; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
+.duo__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(156px, 15vw, 206px); align-items: start; gap: clamp(20px, 2.4vw, 32px); width: 100%; flex: 1; }
 .duo .verse p { font-size: 18px; font-weight: 300; line-height: 1.5; }   /* user, 2026-12-24 */
 .duo .verse footer { margin-top: 18px; }
-.duo__art { align-self: end; }
+.duo__art { align-self: center; }   /* the words start at the top, the drawing stands in the middle (user, 2026-12-24) */
 .duo__art .draw { --line-w: .56; --paper: var(--lime-green); --glow: color-mix(in srgb, var(--lime-green) 35%, var(--white)); }
 .duo .today__line { margin-block: 12px 24px; font-size: 17px; font-weight: 300; }
 .duo__card--day .btn { margin-top: auto; }
@@ -28,12 +28,12 @@
   .duo__arc--up { grid-area: 2 / 1; place-self: start end; margin: -14px 14px 0 0; }
 }
 @media (width <= 900px) {
-  /* One card under the other: the same two lines, small, side by side between them */
+  /* One card under the other: one line, down to the day's card (user, 2026-12-24) */
   .duo__cards { grid-template-columns: 1fr 1fr; }
   .duo__card { grid-column: 1 / -1; }
   .duo__arc { grid-row: 2; width: 76px; margin-block: 18px; }
-  .duo__arc--down { grid-column: 2; margin-left: 14px; }
-  .duo__arc--up { grid-column: 1; justify-self: end; margin-right: 14px; }
+  .duo__arc--down { grid-column: 1 / -1; justify-self: center; }
+  .duo__arc--up { display: none; }
   .duo__tip { transform: scale(2.2); transform-origin: 91px 99.500px; }
 }
 @media (width <= 600px) {
