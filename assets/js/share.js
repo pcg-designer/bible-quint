@@ -1,22 +1,16 @@
-// Share the day's verse (user, 2026-12-24), on the home page and the Verse of the Day page.
-// The links carry the verse, its reference and an address that opens the Verse of the Day page on the day that was shared.
-// 'Share as a picture' turns the card into a tall one, made here in the browser: logo, drawing, verse, reference, a line, our address.
 (() => {
-  const row = document.querySelector('.share'), box = document.querySelector('.today__items');
-  if (!row || !box) return;
-  const card = row.closest('.today__card');
-  const say = row.querySelector('[role="status"]');
+  const box = document.querySelector('.today__items');
+  if (!box) return;
+  const row = box.querySelector('.share'), card = box.querySelector('.today__item');
   const SITE = 'https://biblequint.com/';
-  const INK = '#171618', LIME = '#c4e456';
-
+  const INK = '#171618';
   const words = () => {
     const ref = card.querySelector('cite').textContent.trim();
     const verse = card.querySelector('.verse p').textContent.trim();
     const day = box.dataset.day;
     return { ref, verse, name: card.querySelector('.today__name').textContent.trim(), art: card.querySelector('.today__art').dataset.art,
-      url: new URL(row.dataset.url + (day ? `?day=${day}` : ''), location.href).href };
+      url: new URL(box.dataset.url + (day ? `?day=${day}` : ''), location.href).href };
   };
-
   const links = () => {
     const { ref, verse, url } = words(), q = encodeURIComponent, text = `${verse}\n${ref}`;
     const to = {
@@ -26,28 +20,16 @@
       x: `https://x.com/intent/post?text=${q(text)}&url=${q(url)}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${q(url)}`,
     };
-    for (const [key, href] of Object.entries(to)) {
-      const a = row.querySelector(`[data-share="${key}"]`);
+    for (const [key, href] of Object.entries(to)) for (const a of document.querySelectorAll(`[data-share="${key}"], [data-send="${key}"]`)) {
       a.href = href;
-      if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${a.getAttribute('aria-label').replace(/ \(.*/, '')} (opens in a new tab)`); }
+      if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${(a.getAttribute('aria-label') || a.textContent).replace(/ \(.*/, '')} (opens in a new tab)`); }
     }
-    row.classList.add('is-ready');
+    row?.classList.add('is-ready');
   };
   links();
   document.addEventListener('bq:day', links);
-
-  // 'A friend in mind' at the end of the home page: the same links, always for the visitor's own day
-  const send = document.querySelectorAll('[data-send]');
-  const sendLinks = () => send.forEach(a => {
-    const from = document.querySelector(`.share [data-share="${a.dataset.send}"]`);
-    if (!from?.href) return;
-    a.href = from.href;
-    if (from.target) { a.target = from.target; a.rel = from.rel; a.setAttribute('aria-label', from.getAttribute('aria-label')); }
-  });
-  sendLinks();
-  document.addEventListener('bq:day', sendLinks);
-
-  // No tooltips (user, 2026-12-24): the copy icon turns into a tick for a moment
+  if (!row) return;
+  const say = row.querySelector('[role="status"]');
   let back;
   const copy = row.querySelector('[data-share="copy"]'), chain = copy.innerHTML;
   const mark = d => chain.replace(/<path.*<\/path>|<path.*\/>/, `<path d="${d}"/>`);
@@ -59,22 +41,16 @@
     clearTimeout(back);
     back = setTimeout(() => { copy.innerHTML = chain; say.textContent = ''; }, 2500);
   });
-
-  // ---- The tall card, 1080 by 1920 ----
   const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   const text = async from => { const r = await fetch(from); if (!r.ok) throw new Error(r.status); return r.text(); };
-  // An SVG at a given width, with the room it needs round it, as a picture for the canvas
   const svgImage = async (svg, width, css = '', room = 0) => {
     const [x, y, w, h] = /viewBox="([^"]+)"/.exec(svg)[1].split(/[\s,]+/).map(Number);
     const box = [x - room, y - room, w + 2 * room, h + 2 * room], high = width * box[3] / box[2];
     const out = svg.replace(/viewBox="[^"]+"/, `viewBox="${box.join(' ')}" width="${width}" height="${high}"`).replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
     return { img: await image(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(out)}`), w: width, h: high };
   };
-  // The site's own rules for line drawings, so the picture has the same lines as the page
   const drawRules = () => [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
     .filter(r => /^\.draw( |$)/.test(r.selectorText || '')).map(r => r.cssText).join('');
-
-  // Lines that fit the width; the last one is never a lonely word
   const lines = (c, t, width) => {
     const fit = max => t.split(' ').reduce((ls, w) => {
       const next = ls.length ? `${ls.at(-1)} ${w}` : w;
@@ -90,18 +66,26 @@
     }
     return best;
   };
-
   const make = async ({ ref, verse, name, art }) => {
     const W = 1080, H = 1920, M = 84, wide = W - 2 * M;
     const at = document.createElement('canvas'), c = at.getContext('2d');
     at.width = W; at.height = H;
-    const [logoSvg, drawSvg] = await Promise.all([text(row.dataset.logo), text(art), document.fonts.load('300 64px Prompt'), document.fonts.load('500 34px Prompt')]);
-    c.fillStyle = LIME;
+    const [logoSvg, drawSvg] = await Promise.all([text(row.dataset.logo), text(art), document.fonts.load('300 64px Prompt'), document.fonts.load('400 38px Prompt'), document.fonts.load('500 34px Prompt')]);
+    const color = getComputedStyle(card).getPropertyValue('--c').trim(), deep = getComputedStyle(card).getPropertyValue('--deep').trim();
+    c.fillStyle = `color-mix(in srgb, ${color} 82%, #fff)`;
     c.fillRect(0, 0, W, H);
+    const paint = document.createElement('canvas'), brush = paint.getContext('2d');
+    paint.width = W; paint.height = H;
+    const wash = await image(new URL('../textures/wash-1.webp', document.querySelector('link[href*="main.css"]').href).href), big = Math.max(W / wash.width, H / wash.height);
+    brush.fillStyle = deep;
+    brush.fillRect(0, 0, W, H);
+    brush.globalCompositeOperation = 'screen';
+    brush.drawImage(wash, (W - wash.width * big) / 2, (H - wash.height * big) / 2, wash.width * big, wash.height * big);
+    c.globalCompositeOperation = 'multiply';
+    c.drawImage(paint, 0, 0);
+    c.globalCompositeOperation = 'source-over';
     c.fillStyle = INK;
     c.textBaseline = 'alphabetic';
-
-    // From the foot up: our address, the line, the reference, the verse; the drawing has the room between them and the logo
     c.font = '400 38px Prompt';
     c.fillText(SITE, M, 1772);
     c.fillRect(M, 1672, wide, 2);
@@ -115,7 +99,6 @@
     }
     const step = size * 1.36, first = 1600 - 112 - (ls.length - 1) * step;
     ls.forEach((l, i) => c.fillText(l, M, first + i * step));
-
     const logo = await svgImage(logoSvg, 380);
     c.drawImage(logo.img, M, 150, logo.w, logo.h);
     if (name) {
@@ -127,23 +110,20 @@
       c.fillStyle = INK;
     }
     const top = 150 + logo.h + 60, room = first - size - 60 - top;
-    const css = `${drawRules()}svg{--ink:${INK};--white:#fff;--red:#b3001b}svg.draw{--line-w:.5;--paper:${LIME};--spot:${LIME};--glow:color-mix(in srgb,${LIME} 35%,#fff)}`;
+    const css = `${drawRules()}svg{--ink:${INK};--white:#fff;--red:#b3001b}svg.draw{--line-w:.5;--paper:color-mix(in srgb,${color} 10%,#fff);--spot:${color};--glow:rgb(255 255 255/.75)}`;
     let d = await svgImage(drawSvg, Math.min(760, wide), css, 5);
     if (d.h > room) d = { img: d.img, w: d.w * room / d.h, h: room };
     c.drawImage(d.img, (W - d.w) / 2, top + (room - d.h) / 2, d.w, d.h);
-
     const blob = await new Promise(ok => at.toBlob(ok, 'image/png'));
     const file = `bible-quint-${ref.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
     return new File([blob], file, { type: 'image/png' });
   };
-
   let made, dialog, now;
   const picture = () => {
     const w = words();
     if (made?.for !== w.ref) made = { for: w.ref, file: make(w) };
     return made.file;
   };
-
   const open = async () => {
     if (!dialog) {
       dialog = document.createElement('dialog');
@@ -153,10 +133,9 @@
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
         <img alt="" width="1080" height="1920"><p class="share-card__sorry" role="alert" hidden>The picture could not be made. The other icons still work.</p>
         <div class="share-card__do"><button class="btn" type="button" data-do="share">Share picture</button><button class="btn" type="button" data-do="save">Save picture</button></div>`;
-      // Known before the card is seen, so the buttons never change under the reader's finger
       dialog.querySelector('[data-do="share"]').hidden = !navigator.canShare?.({ files: [new File([''], 'verse.png', { type: 'image/png' })] });
       document.body.append(dialog);
-      dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));   // Safari does not go back to it by itself
+      dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
       dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.share-card__close')) dialog.close(); });
       dialog.querySelector('[data-do="save"]').addEventListener('click', () => {
         if (!now) return;
@@ -167,7 +146,7 @@
       });
       dialog.querySelector('[data-do="share"]').addEventListener('click', () => {
         const { ref, url } = words();
-        if (now) navigator.share({ files: [now], text: `${ref}\n${url}` }).catch(() => {});   // closed without sending
+        if (now) navigator.share({ files: [now], text: `${ref}\n${url}` }).catch(() => {});
       });
     }
     const img = dialog.querySelector('img'), { ref, verse } = words();

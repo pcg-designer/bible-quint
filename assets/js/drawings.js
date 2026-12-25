@@ -6,29 +6,19 @@
 (() => {
   const root = document.documentElement;
   const drawings = [...document.querySelectorAll('.draw')];
-  // A page may have no drawings at first and add them later (the quick look on /trial/), so keep going with none:
-  // window.bqDraw below must be there for it.
   if (!root.classList.contains('draws')) return;
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) { root.classList.remove('draws'); return; }
-
-  const OUT = 'cubic-bezier(.22, 1, .36, 1)';      // arriving: quick start, long soft landing
-  const IN_OUT = 'cubic-bezier(.65, 0, .35, 1)';   // moving from one place to another
-  const SWAY = 'cubic-bezier(.37, 0, .63, 1)';     // rocking to and fro
-
-  // Every wait and every length below goes through here, so SPEED sets the pace of all drawings at once
-  // (user, 2026-12-21: the drawing was too slow to arrive; .55 means a little over half the time it used to take)
-  const SPEED = .35;   // user, 2026-12-22: faster again (was .55, before that 1)
+  const OUT = 'cubic-bezier(.22, 1, .36, 1)';
+  const IN_OUT = 'cubic-bezier(.65, 0, .35, 1)';
+  const SWAY = 'cubic-bezier(.37, 0, .63, 1)';
+  const SPEED = .35;
   const play = (el, frames, delay, duration, easing = IN_OUT, fill = 'backwards') =>
     el.animate(frames, { delay: delay * SPEED, duration: duration * SPEED, easing, fill });
-
-  // Draws a line from its first point to its last
   const line = (el, delay, duration = 800) => play(el, [
     { strokeDasharray: '1 1', strokeDashoffset: 1, strokeOpacity: 0 },
     { strokeOpacity: 1, offset: .12 },
     { strokeDasharray: '1 1', strokeDashoffset: 0, strokeOpacity: 1 },
   ], delay, duration);
-
-  // Rocks to and fro, a little less each time, until it rests
   const sway = (el, origin, angles, delay, duration, more = () => '') => {
     el.style.transformOrigin = origin;
     const steps = [0, ...angles, 0];
@@ -40,7 +30,6 @@
     el.style.transformOrigin = origin;
     return play(el, [1, 1.1, 1, 1.07, 1].map(s => ({ transform: `scale(${s})`, easing: SWAY })), delay, 1500, 'linear');
   };
-  // A page lifts off the right side and lands on the left
   const turnPage = (el, origin, delay) => {
     el.style.transformOrigin = origin;
     return play(el, [
@@ -52,13 +41,7 @@
     ], delay, 1500, IN_OUT, 'none');
   };
   const rays = (els, delay, step = 80) => els.map((r, i) => line(r, delay + Math.abs(i - (els.length - 1) / 2) * step, 650));
-
-  // own: parts that do not draw themselves with the rest; arrive: how those parts come in;
-  // live: the closing movement, also played again when the mouse comes over the drawing
   const MOVES = {
-    // The home page Bible scenes (cut from our own pictures, research/drawing-trial/fulllines.py) have no moving parts:
-    // see layered() and emmaus() below.
-    // The sun's rays come out from the middle once the book is drawn, and shine again under the mouse
     'open-bible-at-sunrise': { own: ['ray'], at: 1000, live: (p, t) => rays(p.ray, t) },
     'lilies-of-the-field': { at: 1400, live: (p, t) => [sway(p.lily[0], '60px 105px', [2.5, -2, 1], t, 2600)] },
     'heart-held-in-a-hand': { at: 1000, live: (p, t) => [beat(p.heart[0], '60px 45px', t)] },
@@ -78,11 +61,8 @@
     'signpost-with-two-ways': { at: 900, live: (p, t) => [sway(p.sign[0], '60px 32px', [-7, 4, -2], t, 1700), sway(p.sign[1], '60px 60px', [7, -4, 2], t + 120, 1700)] },
     'hammer': { at: 900, live: (p, t) => [sway(p.hammer[0], '91px 99px', [-20, 8, -12, 3], t, 1700)] },
     'strong-tower': { at: 1100, live: (p, t) => [sway(p.flag[0], '60px 9.5px', [-9, 6, -3], t, 1800)] },
-    // Ezekiel 36:26, a new heart: the shoot from the stone moves in the air
     'stone-with-a-new-shoot': { at: 1000, live: (p, t) => [sway(p.shoot[0], '63px 65px', [5, -3, 1.5], t, 2200)] },
-    // Hebrews 12:11, the peaceful fruit: the branch bows a little under its fruit
     'branch-with-fruit': { at: 1000, live: (p, t) => [sway(p.branch[0], '10px 100px', [2.5, -1.5, .8], t, 2200)] },
-    // The colour cards on the home page (user, 2026-12-23): each icon shows its question
     'door-to-knock-at': { at: 900, live: (p, t) => [sway(p.ring[0], '72.5px 68px', [-28, 16, -12, 5], t, 1700)] },
     'sparrow-alone-on-a-housetop': { at: 900, live: (p, t) => [sway(p.bird[0], '64px 82px', [4, -2.5, 1], t, 2000)] },
     'scales-in-balance': { at: 1000, live: (p, t) => [sway(p.beam[0], '60px 35px', [-6, 4, -2, .8], t, 2400)] },
@@ -93,14 +73,11 @@
     'helmet-of-salvation': { at: 1000, live: (p, t) => [sway(p.helmet[0], '62px 112px', [-4, 2.5, -1], t, 2000)] },
     'lamp-to-my-feet': { at: 1000, live: (p, t) => [sway(p.flame[0], '88px 60px', [4, -3, 1.5], t, 1800)] },
   };
-
   const parts = svg => {
     const out = {};
     svg.querySelectorAll('[data-m]').forEach(el => (out[el.dataset.m] ||= []).push(el));
     return out;
   };
-  // The drawings on the question cards say in the file itself how a part moves (research/drawing-trial/pen.py):
-  // sway x y degrees (round that point), lift units, slide units, or fall (the sand in the hourglass)
   const moving = svg => {
     const els = [...svg.querySelectorAll('[data-move]')];
     return els.length && {
@@ -121,13 +98,6 @@
     busy.add(svg);
     Promise.allSettled(moves.map(a => a.finished)).then(() => busy.delete(svg));
   };
-
-  // Big scenes in parts (data-layer, research/drawing-trial/fulllines.py): sky and sea, then the boat, then the
-  // people with their beards and hair. The parts overlap and flow into one another, and the whole picture is drawn
-  // in about 1.1 seconds (user, 2026-12-22: "under 1 second or 1.1 ... smooth, relaxed, ease-in and ease-out").
-  // Real milliseconds here, not scaled by SPEED.
-  // The lines are whole shapes cut from the original drawing (user, 2026-12-23), so each part is uncovered in one sweep
-  // from the top left corner to the bottom right, as a hand would draw it.
   const LAYER = { offset: 250, sweep: 700, alone: 1100 };
   const SWEEP = [{ clipPath: 'polygon(-5% -5%, 20% -5%, -5% 20%)' }, { clipPath: 'polygon(-5% -5%, 215% -5%, -5% 215%)' }];
   const layered = (svg, groups, wait) => {
@@ -135,15 +105,10 @@
     const length = groups.length > 1 ? LAYER.sweep : LAYER.alone;
     groups.forEach((g, n) => g.animate(SWEEP, { delay: wait + n * LAYER.offset, duration: length, easing: 'cubic-bezier(.35, .1, .35, 1)', fill: 'backwards' }));
     const end = wait + (groups.length - 1) * LAYER.offset + length;
-    // the soft light comes last and slowly, once the lines are drawn (user, 2026-12-22)
     svg.querySelectorAll(':scope > .g').forEach(el => el.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }],
       { delay: end - 300, duration: 1500, easing: OUT, fill: 'backwards' }));
     busy.add(svg);
   };
-
-  // The road to Emmaus (Luke 24:13-32), in the same way as the Questions opening (user, 2026-12-23): the evening sun is lit
-  // first and goes down a little, and its light spreads and shows the town, the trees, the three on the road and the stones
-  // before them. About two and a half seconds in all. Real milliseconds, not scaled by SPEED.
   const emmaus = (svg, wait) => {
     svg.classList.add('is-on');
     const one = q => svg.querySelector(q);
@@ -155,15 +120,9 @@
     come(sun, [{ transform: 'translateY(-14px)' }, { transform: 'none' }], 0, 2000, 'cubic-bezier(.3, .1, .3, 1)');
     come(glow, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 150, 1300);
     busy.add(svg);
-    // once everything is lit the mask is not needed, so scrolling past the picture stays light
     come(reach, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 300, 2200, 'cubic-bezier(.3, .1, .4, 1)').finished
       .then(() => { lit.removeAttribute('mask'); busy.delete(svg); }, () => busy.delete(svg));
   };
-
-  // The topics' scenes in the picker on the home page (user, 2026-12-23: the same animation as the opening): a warm light is lit
-  // where the scene has its heart (the middle of the drawing's own glow: Jesus in the boat, the pot on the wheel, the horn of
-  // oil), it spreads and shows the rest, and then fades, so only the ink stays. The scene is there in
-  // about half a second and all is still after 1.2 (user, 2026-12-23: 'make the animation fast'). Real milliseconds, not scaled by SPEED.
   const NS = 'http://www.w3.org/2000/svg';
   const make = (name, attrs, ...inside) => {
     const el = document.createElementNS(NS, name);
@@ -194,14 +153,21 @@
     come(warm, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .5 }, { opacity: 0 }], 0, 1200, 'linear');
     scene.setAttribute('mask', `url(#light-${svg.dataset.draw})`);
     busy.add(svg);
-    // when a reader goes on to another topic meanwhile, the drawing is cancelled and starts again the next time
     come(svg.querySelector('.reach'), [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 50, 950, 'cubic-bezier(.3, .1, .4, 1)').finished
       .then(() => scene.removeAttribute('mask'), () => {});
   };
-
-  // Nicodemus comes to Jesus by night (John 3:1-21): the lamp is lit first, its light spreads and shows the two men and the
-  // roof, then the city, the moon and the stars come out, and the flame moves a little and rests. About two and a half
-  // seconds in all. Real milliseconds, not scaled by SPEED.
+  const lightUp = (art, wait) => {
+    art.style.setProperty('--wait', `${wait * .4}ms`);
+    art.classList.add('is-lit', 'is-coming');
+    art.addEventListener('animationend', e => {
+      if (e.animationName === 'colour-in') setTimeout(() => art.classList.remove('is-coming'), 100);
+    });
+  };
+  const colourIn = (svg, wait) => {
+    svg.classList.add('is-on');
+    lightUp(svg.parentElement, wait);
+    busy.add(svg);
+  };
   const byNight = (svg, wait) => {
     svg.classList.add('is-on');
     const all = q => [...svg.querySelectorAll(q)];
@@ -222,16 +188,16 @@
     });
     all('[data-part="city"]').forEach(g => come(g, fade, 900, 900));
     all('[data-part="moon"]').forEach(g => come(g, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 1000, 1000));
-    all('[data-part="stars"] > path').forEach((s, i) => come(s, fade, 1100 + (i * 7 % 26) * 40, 400));   // here and there, not in a row
+    all('[data-part="stars"] > path').forEach((s, i) => come(s, fade, 1100 + (i * 7 % 26) * 40, 400));
     all('[data-part="flame"]').forEach(g => come(g, [0, 5, -4, 2, 0].map(a => ({ transform: `rotate(${a}deg)`, easing: SWAY })), 1500, 1200, 'linear'));
     busy.add(svg);
     setTimeout(() => busy.delete(svg), wait + 2800);
   };
-
   const start = (svg, wait) => {
     if (svg.dataset.draw === 'nicodemus-by-night') return byNight(svg, wait);
     if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
     if (svg.closest('.picker__art')) return byLight(svg, wait);
+    if (svg.closest('.topic-card__art')) return colourIn(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
     if (groups.length) return layered(svg, groups, wait);
     const move = moveOf(svg);
@@ -241,18 +207,15 @@
       const part = el.closest('[data-m]');
       return !part || !own || !own.split('|').includes(part.dataset.m);
     });
-    // Small drawings draw almost together; big ones (hundreds of lines) draw in order over about three seconds
     const big = lines.length > 60;
     const step = big ? 2400 / lines.length : Math.min(70, 800 / lines.length);
     svg.classList.add('is-on');
-    // The parts of the drawing: colour blooms first, then the lines follow one another
     lines.forEach((el, i) => {
       const kind = el.getAttribute('class');
       const at = wait + 120 + i * step;
       if (kind === 'c' || kind === 'g') {
         el.style.transformBox = 'fill-box';
         el.style.transformOrigin = '50% 50%';
-        // In the big scenes the soft light comes last and slowly, once the lines are drawn (user, 2026-12-22)
         if (big && kind === 'g') {
           play(el, [{ fillOpacity: 0, transform: 'scale(.8)' }, { fillOpacity: 1, transform: 'none' }], wait + 120 + lines.length * step + 300, 4600, OUT);
           return;
@@ -267,7 +230,6 @@
     if (move.live) until(svg, move.live(p, wait + move.at));
     else busy.add(svg);
   };
-
   root.classList.add('draws-ready');
   const seen = new IntersectionObserver(entries => {
     let wait = 0;
@@ -279,26 +241,36 @@
     });
   }, { threshold: .35 });
   drawings.forEach(d => seen.observe(d));
-
-  // For a drawing that has just come into sight by a reader's choice (a topic opened): draw it again from the start
+  const paint = new IntersectionObserver(entries => {
+    let wait = 0;
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      paint.unobserve(e.target);
+      lightUp(e.target, wait);
+      wait += 110;
+    });
+  }, { threshold: .05 });
+  const paintWhenSeen = front => { if (!front.classList.contains('is-lit')) paint.observe(front); };
+  document.querySelectorAll('.q-card__front, .word__front').forEach(paintWhenSeen);
   window.bqDraw = svg => {
     seen.unobserve(svg);
     svg.getAnimations({ subtree: true }).forEach(a => a.cancel());
     start(svg, 0);
   };
-
-  // With a mouse, the closing movement plays again
   const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const again = svg => {
     if (!mouse) return;
-    const area = svg.closest('.picker__art, .q-card__front, .hero__side, .today__card') || svg;
+    const area = svg.closest('.picker__art, .q-card__front, .hero__side, .word__front') || svg;
     area.addEventListener('pointerenter', () => {
       const move = moveOf(svg);
       if (move.live && svg.classList.contains('is-on') && !busy.has(svg)) until(svg, move.live(parts(svg), 0));
     });
   };
   drawings.forEach(again);
-
-  // For a drawing that was fetched after the page (a question card's): draw it once it is in sight, like the others
-  window.bqWatch = svg => { seen.observe(svg); again(svg); };
+  window.bqWatch = svg => {
+    const front = svg.closest('.q-card__front');
+    if (front) paintWhenSeen(front);
+    seen.observe(svg);
+    again(svg);
+  };
 })();
