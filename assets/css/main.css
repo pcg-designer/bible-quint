@@ -778,9 +778,6 @@ body[data-hub] .progress { background: var(--ink); }
   .topic-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .topic-card:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
-.topic-card--category .topic-card__art { aspect-ratio: 16 / 11.6; }
-.topic-card--category .topic-card__art .draw { aspect-ratio: 16 / 10; }
-.topic-card--category .topic-card__sky { fill: rgb(255 255 255 / .88); }
 .topic-card__art .air { fill: color-mix(in srgb, var(--hub) 82%, #fff); }
 .topic-card__art .sun { fill: #ffc13d; }
 .topic-card__art .fire { fill: #d97a00; }
@@ -812,6 +809,34 @@ body[data-hub] .progress { background: var(--ink); }
   .hub-open__words { padding-right: 48px; }
   .hub-open__art { position: absolute; inset: auto 0 var(--below) 50%; margin: 0; mask: linear-gradient(transparent, #000 14% 92%, transparent), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
 }
+.doors { display: grid; gap: 40px var(--gutter); padding: 0; list-style: none; }
+.door { --wash: url("../textures/wash-1.webp"); --patch: url("../textures/patch-tall-1.webp"); }
+.door:nth-child(2n) { --wash: url("../textures/wash-2.webp"); --patch: url("../textures/patch-tall-2.webp"); }
+.door a { position: relative; display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; }
+.door__paint { position: absolute; inset: -12px; isolation: isolate; display: flex; align-items: flex-end; justify-content: flex-end; background: var(--hub); mask: var(--patch) 0 0 / 100% 100% no-repeat; }
+.door__paint::before { content: ""; position: absolute; inset: 0; background: var(--deep) var(--wash) center / cover no-repeat; background-blend-mode: screen; mix-blend-mode: multiply; }
+.door__words { position: relative; display: flex; flex-direction: column; padding: 32px 24px calc(75% + 8px); }
+.door__name { font: 500 clamp(1.875rem, 1.5rem + .8vw, 2.25rem) / 1 var(--f-display); letter-spacing: -.025em; white-space: nowrap; }
+.door__line { margin-top: 12px; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+.door__go { margin-top: 20px; font: 500 var(--fs-button) / 1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 5px; }
+.door__art { width: 100%; aspect-ratio: 4 / 3; mask: linear-gradient(transparent, #000 12% 90%, transparent 98%), linear-gradient(90deg, transparent 2%, #000 9% 91%, transparent 98%); mask-composite: intersect; }
+.door__art .topic-card__paint { background: linear-gradient(transparent 74%, color-mix(in srgb, var(--hub) 75%, transparent) 96%), color-mix(in srgb, var(--hub) 24%, #fff); mask: none; }
+.door__art .topic-card__sky { fill: rgb(255 255 255 / .9); }
+.door__art .topic-card__sky .air { fill: var(--hub); }
+.door__art .draw { aspect-ratio: 4 / 3; }
+@media (hover: hover) and (pointer: fine) { .door a:hover .door__go { text-decoration-thickness: 2px; } }
+@media (width > 600px) {
+  .door { --patch: url("../textures/patch-wide-1.webp"); }
+  .door:nth-child(3n + 2) { --patch: url("../textures/patch-wide-2.webp"); }
+  .door:nth-child(3n) { --patch: url("../textures/patch-wide-3.webp"); }
+  .door a { aspect-ratio: 635 / 300; justify-content: center; }
+  .door__art { width: 60%; margin: 0 6px 8px 0; mask: linear-gradient(transparent, #000 10% 92%, transparent 99%), linear-gradient(90deg, transparent, #000 26% 93%, transparent 99%); mask-composite: intersect; }
+  .door { container-type: inline-size; }
+  .door__words { width: 44%; padding: 0 0 0 5cqi; }
+  .door__name { font-size: 5.6cqi; }
+}
+@media (width > 1000px) { .doors { grid-template-columns: 1fr 1fr; } }
+@media (1000px < width <= 1250px) { .door__line { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .read-card a { transition: none; } }
 .page-top { background: var(--tone, var(--paper-bg)); border-bottom: var(--border); padding-block: clamp(28px, 4.5vw, 64px) clamp(36px, 5vw, 72px); }
 .page-top h1 { max-width: 22ch; margin-top: clamp(16px, 2vw, 24px); }
