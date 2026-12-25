@@ -119,12 +119,31 @@
     draw(e.target);
   }), { rootMargin: '600px' });
   const drawWhenNear = art => { if (close) close.observe(art); else draw(art); };
-  document.querySelectorAll('.topic-card__art').forEach(drawWhenNear);
+  document.querySelectorAll('.topic-card__art, .hero__pic[data-art]').forEach(drawWhenNear);
   const closer = document.querySelector('.closer');
   closer?.querySelector('.closer__show').addEventListener('click', () => {
     closer.classList.add('is-all');
     closer.querySelector('.topic-card:nth-child(4) a')?.focus({ preventScroll: true });
   });
+  const weekOf = el => {
+    const now = new Date();
+    const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(el.dataset.start)) / 864e5);
+    const count = Number(el.dataset.count);
+    return ((Math.floor(days / 7) % count) + count) % count;
+  };
+  const six = closer?.querySelector('.topic-cards');
+  if (six && String(weekOf(six)) !== six.dataset.week) {
+    const mine = weekOf(six);
+    fetch(`${six.dataset.src}${mine}.html`)
+      .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+      .then(html => {
+        if (six.querySelector(':focus')) return;
+        six.innerHTML = html;
+        six.dataset.week = mine;
+        six.querySelectorAll('.topic-card__art').forEach(drawWhenNear);
+      })
+      .catch(() => {});
+  }
   document.querySelectorAll('.pray__art').forEach(drawWhenNear);
   document.querySelectorAll('.pray__feel input').forEach(i => i.addEventListener('change', () => {
     const svg = document.querySelector(`.pray__one[data-pray="${i.value}"] .draw`);
@@ -306,10 +325,7 @@
   cardsOf(document).forEach(ready);
   const week = document.querySelector('.q-grid--week');
   const rest = document.querySelector('.ask .q-grid');
-  const now = new Date();
-  const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(week.dataset.start)) / 864e5);
-  const count = Number(week.dataset.count);
-  const mine = ((Math.floor(days / 7) % count) + count) % count;
+  const mine = weekOf(week);
   if (String(mine) !== week.dataset.week) {
     if (rest) {
       const place = c => Number(c.querySelector('.q-card__back').id.split('-')[1]);
@@ -324,15 +340,6 @@
           week.innerHTML = html;
           week.dataset.week = mine;
           cardsOf(week).forEach(ready);
-        })
-        .catch(() => {});
-      const six = document.querySelector('.closer .topic-cards');
-      if (six) fetch(`${six.dataset.src}${mine}.html`)
-        .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
-        .then(html => {
-          if (six.querySelector(':focus')) return;
-          six.innerHTML = html;
-          six.querySelectorAll('.topic-card__art').forEach(drawWhenNear);
         })
         .catch(() => {});
     }
