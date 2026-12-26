@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="strong-tower" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-tower"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".8"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-tower)" cx="60" cy="42" rx="50" ry="40"/>
+<path class="l" pathLength="1" d="M6 106C30 96 46 94 60 94C74 94 90 96 114 106"/>
+<path class="w" pathLength="1" d="M40 96V46H80V96Z"/>
+<path class="w" pathLength="1" d="M34 46V20H46V28H54V20H66V28H74V20H86V46Z"/>
+<path class="t" pathLength="1" d="M40 58H80M40 70H80M40 82H80M52 46V58M68 46V58M46 58V70M60 58V70M74 58V70M52 70V82M68 70V82M46 82V94M74 82V94M34 38H86"/>
+<path class="w" pathLength="1" d="M53 96V84A7 7 0 0 1 67 84V96Z"/>
+<path class="l" pathLength="1" d="M60 62V67"/>
+<path class="l" pathLength="1" d="M60 20V5"/>
+<path class="rf" pathLength="1" data-m="flag" d="M60 5L75 9.5L60 14Z"/>
+<path class="t" pathLength="1" d="M60 96C58 102 52 108 44 116M64 96C64 102 62 108 58 116"/>
+</svg>

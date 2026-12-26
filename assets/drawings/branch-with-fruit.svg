@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="branch-with-fruit" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-branch"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".85"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-branch)" cx="62" cy="68" rx="44" ry="40"/>
+<g data-m="branch">
+<path class="l" pathLength="1" d="M10 100C34 86 58 66 82 44C92 35 100 28 110 18"/>
+<path class="w" pathLength="1" d="M30 89C25 79 28 70 36 64C39 74 37 83 30 89Z"/>
+<path class="w" pathLength="1" d="M70 55C69 45 75 38 84 35C85 45 79 52 70 55Z"/>
+<path class="w" pathLength="1" d="M98 29C101 21 108 16 116 16C114 25 106 30 98 29Z"/>
+<path class="w" pathLength="1" d="M60 64C68 64 75 69 77 78C68 78 62 72 60 64Z"/>
+<path class="t" pathLength="1" d="M31 86C32 79 33 73 35 68M72 52C75 46 79 41 82 38M100 27C105 23 109 20 113 18M63 66C68 69 72 72 75 76"/>
+<path class="l" pathLength="1" d="M46 79C48 84 48 88 46 92"/>
+<circle class="rw" pathLength="1" cx="46" cy="101" r="10"/>
+<path class="l" pathLength="1" d="M43 91L46 88L49 91"/>
+<path class="l" pathLength="1" d="M88 40C91 46 91 50 89 54"/>
+<circle class="w" pathLength="1" cx="89" cy="63" r="9"/>
+<path class="l" pathLength="1" d="M86 54L89 51L92 54"/>
+<path class="t" pathLength="1" d="M40 98C41 95 43 93 46 92M84 60C85 58 87 56 89 56"/>
+</g>
+</svg>

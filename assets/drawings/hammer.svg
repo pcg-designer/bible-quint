@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="draw " data-draw="hammer" aria-hidden="true" focusable="false" viewBox="0 0 120 120">
+<radialGradient id="glow-hammer"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".8"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
+<ellipse class="g" pathLength="1" fill="url(#glow-hammer)" cx="58" cy="52" rx="50" ry="44"/>
+<path class="l" pathLength="1" d="M6 112H114"/>
+<path class="l" pathLength="1" d="M14 108L34 102M30 100.5L35 105M44 110L62 99M58 97L63.5 102.5"/>
+<path class="t" pathLength="1" d="M100 110C96 106 100 101 104 104C106 106 104 108 102 107M108 111C106 108 109 105 111 107"/>
+<g data-m="hammer"><g transform="rotate(-38 60 60)">
+<path class="w" pathLength="1" d="M52.5 42.5H67.5V110H52.5Z"/>
+<path class="t" pathLength="1" d="M57 50V84M63 60V100"/>
+<path class="r" pathLength="1" d="M52.5 94H67.5M52.5 98H67.5"/>
+<path class="w" pathLength="1" d="M32.5 17.5H75C87.5 17.5 95 25 100 37.5C90 35 82.5 37.5 77.5 42.5H32.5Z"/>
+<path class="w" pathLength="1" d="M20 13.75H32.5V46.25H20Z"/>
+<path class="t" pathLength="1" d="M38 24H70"/>
+</g></g>
+</svg>

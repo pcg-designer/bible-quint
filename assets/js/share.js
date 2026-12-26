@@ -70,7 +70,7 @@
     const W = 1080, H = 1920, M = 84, wide = W - 2 * M;
     const at = document.createElement('canvas'), c = at.getContext('2d');
     at.width = W; at.height = H;
-    const [logoSvg, drawSvg] = await Promise.all([text(row.dataset.logo), text(art), document.fonts.load('300 64px Prompt'), document.fonts.load('400 38px Prompt'), document.fonts.load('500 34px Prompt')]);
+    const [logoSvg, drawSvg] = await Promise.all([text(row.dataset.logo), text(art), document.fonts.load('300 64px Prompt'), document.fonts.load('400 38px Prompt'), document.fonts.load('400 34px Prompt')]);
     const color = getComputedStyle(card).getPropertyValue('--c').trim(), deep = getComputedStyle(card).getPropertyValue('--deep').trim();
     c.fillStyle = `color-mix(in srgb, ${color} 82%, #fff)`;
     c.fillRect(0, 0, W, H);
@@ -89,7 +89,7 @@
     c.font = '400 38px Prompt';
     c.fillText(SITE, M, 1772);
     c.fillRect(M, 1672, wide, 2);
-    c.font = '500 40px Prompt';
+    c.font = '400 40px Prompt';
     c.fillText(ref, M, 1600);
     let size = 68, ls;
     for (; ; size -= 2) {
@@ -102,7 +102,7 @@
     const logo = await svgImage(logoSvg, 380);
     c.drawImage(logo.img, M, 150, logo.w, logo.h);
     if (name) {
-      c.font = '500 28px Prompt';
+      c.font = '400 28px Prompt';
       const w = c.measureText(name).width + 44;
       c.fillRect(W - M - w, 156, w, 58);
       c.fillStyle = '#fff';
