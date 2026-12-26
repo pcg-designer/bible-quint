@@ -490,6 +490,7 @@ section[id] { scroll-margin-top: var(--hh); }
 .q-card__turn:focus-visible { outline: 0; }
 .q-card__front:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .q-card__back { background: var(--white); border-top: 0; }
+.q-card__say { margin-bottom: 10px; font-size: 15px; font-weight: 400; line-height: 1.35; text-wrap: pretty; }
 .q-card__back .verse p { font-size: 15px; font-weight: 300; line-height: 1.45; }
 .q-card__back .verse footer { margin-top: 10px; }
 .q-card__back:focus-visible { outline-offset: 3px; }
