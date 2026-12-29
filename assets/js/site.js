@@ -378,6 +378,14 @@
   }, { rootMargin: '-20% 0px -60% 0px' });
   parts.forEach(p => io.observe(p));
 })();
+document.querySelectorAll('.toc a[href^="#"], .toc-phone a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const part = document.getElementById(a.hash.slice(1));
+  if (!part || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  part.scrollIntoView();
+  part.tabIndex = -1;
+  part.focus({ preventScroll: true });
+}));
 (() => {
   const card = document.querySelector('.word');
   if (!card) return;
@@ -390,7 +398,7 @@
     if (focus) (turned ? back : turn).focus({ preventScroll: true });
   };
   set(false, false);
-  turn.addEventListener('click', () => set(true, true));
+  front.addEventListener('click', () => { if (getSelection().isCollapsed) set(true, true); });
   card.querySelector('.word__return').addEventListener('click', () => set(false, true));
   back.addEventListener('keydown', e => { if (e.key === 'Escape') set(false, true); });
   const form = document.querySelector('.daily__form'), field = form.elements.email, note = document.querySelector('.daily__note');
