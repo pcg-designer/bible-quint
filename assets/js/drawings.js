@@ -109,19 +109,28 @@
       { delay: end - 300, duration: 1500, easing: OUT, fill: 'backwards' }));
     busy.add(svg);
   };
+  const lit = (svg, wait, x, y, opening, length) => {
+    const m = svg.getScreenCTM(), at = new DOMPoint(x, y).matrixTransform(m), box = opening.getBoundingClientRect(), unit = m.a;
+    const sheet = opening.appendChild(document.createElement('div')), all = Math.hypot(box.width, box.height) * 1.7;
+    sheet.className = 'lit';
+    sheet.style.setProperty('--x', `${at.x - box.x}px`);
+    sheet.style.setProperty('--y', `${at.y - box.y}px`);
+    svg.classList.add('is-on');
+    busy.add(svg);
+    const done = () => { sheet.remove(); busy.delete(svg); };
+    sheet.animate([{ '--reach': `${unit * 14}px` }, { '--reach': `${unit * 40}px`, offset: .14 }, { '--reach': `${all * .5}px`, offset: .7 }, { '--reach': `${all}px` }],
+      { delay: wait, duration: length, easing: 'linear', fill: 'backwards' }).finished.then(done, done);
+  };
   const emmaus = (svg, wait) => {
     svg.classList.add('is-on');
     const one = q => svg.querySelector(q);
     const come = (el, frames, at, duration, easing = OUT) => el.animate(frames, { delay: wait + at, duration, easing, fill: 'backwards' });
-    const lit = one('[data-part="lit"]'), sun = one('[data-part="sun"] > g'), glow = one('.evening'), reach = one('.reach');
-    lit.setAttribute('mask', 'url(#daylight)');
-    [glow, reach].forEach(el => { el.style.transformOrigin = '118px 94px'; });
+    const sun = one('[data-part="sun"] > g'), glow = one('.evening'), hero = svg.closest('.hero');
+    glow.style.transformOrigin = '118px 94px';
     come(sun, [{ opacity: 0 }, { opacity: 1 }], 0, 350);
     come(sun, [{ transform: 'translateY(-14px)' }, { transform: 'none' }], 0, 2000, 'cubic-bezier(.3, .1, .3, 1)');
     come(glow, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], 150, 1300);
-    busy.add(svg);
-    come(reach, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 300, 2200, 'cubic-bezier(.3, .1, .4, 1)').finished
-      .then(() => { lit.removeAttribute('mask'); busy.delete(svg); }, () => busy.delete(svg));
+    return lit(svg, wait, 118, 94, hero, 2300);
   };
   const NS = 'http://www.w3.org/2000/svg';
   const make = (name, attrs, ...inside) => {
@@ -131,12 +140,12 @@
     return el;
   };
   const byLight = (svg, wait) => {
-    let scene = svg.querySelector('.scene');
+    let scene = svg.querySelector('.in-light');
     if (!scene) {
-      const id = svg.dataset.draw, heart = svg.querySelector('.g');
-      const at = { cx: heart.getAttribute('cx'), cy: heart.getAttribute('cy') };
+      const id = svg.dataset.draw, [cx, cy] = svg.dataset.heart.split(' ');
+      const at = { cx, cy };
       const stop = (offset, color, opacity) => make('stop', { offset, 'stop-color': color, 'stop-opacity': opacity });
-      scene = make('g', { class: 'scene' }, ...svg.querySelectorAll(':scope > [data-layer]'));
+      scene = make('g', { class: 'in-light' }, ...svg.querySelectorAll(':scope > g'));
       svg.append(
         make('radialGradient', { id: `warm-${id}` }, stop(0, '#ffc13d', .6), stop(.45, '#ffc13d', .2), stop(1, '#ffc13d', 0)),
         make('radialGradient', { id: `rim-${id}` }, stop(.6, '#fff', 1), stop(1, '#fff', 0)),
@@ -182,20 +191,15 @@
       g.style.transformOrigin = '322px 335px';
       come(g, [{ transform: 'scale(.1)', opacity: 0 }, { transform: 'none', opacity: 1 }], 350, 1300);
     });
-    all('.reach').forEach(c => {
-      c.style.transformOrigin = '322px 341px';
-      come(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], 400, 1500, 'cubic-bezier(.3, .1, .4, 1)');
-    });
-    all('[data-part="city"]').forEach(g => come(g, fade, 900, 900));
     all('[data-part="moon"]').forEach(g => come(g, [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 1000, 1000));
     all('[data-part="stars"] > path').forEach((s, i) => come(s, fade, 1100 + (i * 7 % 26) * 40, 400));
     all('[data-part="flame"]').forEach(g => come(g, [0, 5, -4, 2, 0].map(a => ({ transform: `rotate(${a}deg)`, easing: SWAY })), 1500, 1200, 'linear'));
-    busy.add(svg);
-    setTimeout(() => busy.delete(svg), wait + 2800);
+    return lit(svg, wait, 325, 338, svg.closest('.ask-hero'), 2300);
   };
   const start = (svg, wait) => {
     if (svg.dataset.draw === 'nicodemus-by-night') return byNight(svg, wait);
     if (svg.dataset.draw === 'road-to-emmaus') return emmaus(svg, wait);
+    if (svg.dataset.light) return lit(svg, wait, ...svg.dataset.light.split(' ').map(Number), svg.closest('.wide-open'), 1700);
     if (svg.closest('.picker__art')) return byLight(svg, wait);
     if (svg.closest('.topic-card__art')) return colourIn(svg, wait);
     const groups = [...svg.querySelectorAll(':scope > [data-layer]')];
@@ -234,12 +238,12 @@
   const seen = new IntersectionObserver(entries => {
     let wait = 0;
     entries.forEach(e => {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || (e.intersectionRatio < .34 && !e.target.closest('.wide-open'))) return;
       seen.unobserve(e.target);
       start(e.target, wait);
       wait += 110;
     });
-  }, { threshold: .35 });
+  }, { threshold: [.08, .35] });
   drawings.forEach(d => seen.observe(d));
   const paint = new IntersectionObserver(entries => {
     let wait = 0;

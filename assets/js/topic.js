@@ -105,6 +105,7 @@
       ref.classList.add('is-open');
       fill(ref, all[ref.dataset.ref]);
       box.hidden = false;
+      box.classList.toggle('is-kept', keep);
       place(ref, x, keep);
     } else if (keep && !kept && tight) place(ref, x, true);
     if (keep) {

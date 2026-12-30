@@ -49,6 +49,11 @@
     const on = tile.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', String(on));
   }));
+  if (document.querySelector('.wide-open')) {
+    const down = () => header.classList.toggle('is-down', window.scrollY > 24);
+    window.addEventListener('scroll', down, { passive: true });
+    down();
+  }
   const bar = header.querySelector('.progress');
   const article = document.querySelector('[data-reading]');
   if (bar && article) {
@@ -90,11 +95,22 @@
     name.hidden = !name.textContent;
     return q;
   };
+  const textures = {};
+  const inHand = (art, from) => {
+    const css = getComputedStyle(art);
+    const all = ['--wash', '--edge', '--patch'].map(n => css.getPropertyValue(n).match(/textures\/[\w-]+\.webp/)?.[0]).filter(Boolean).map(f => textures[f] ||= (() => {
+      const i = new Image();
+      i.src = new URL(`../${f}`, new URL(from, location.href));
+      return i.decode().then(() => i, () => i);
+    })());
+    return Promise.race([Promise.all(all), new Promise(r => setTimeout(r, 1500))]);
+  };
   let lights = 0;
   const draw = art => {
     const from = art.dataset.art;
     return fetch(from)
       .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+      .then(svg => inHand(art, from).then(() => svg))
       .then(svg => {
         if (art.dataset.art !== from) return;
         art.innerHTML = svg.replaceAll('glow-', `glow-${++lights}-`);
@@ -119,7 +135,7 @@
     draw(e.target);
   }), { rootMargin: '600px' });
   const drawWhenNear = art => { if (close) close.observe(art); else draw(art); };
-  document.querySelectorAll('.topic-card__art, .hero__pic[data-art]').forEach(drawWhenNear);
+  document.querySelectorAll('.topic-card__art, .hero__pic[data-art], .scene').forEach(drawWhenNear);
   const closer = document.querySelector('.closer');
   closer?.querySelector('.closer__show').addEventListener('click', () => {
     closer.classList.add('is-all');
@@ -159,7 +175,7 @@
       if (!e) return;
       if (shared) {
         box.querySelector('.daily h1').textContent = `Verse for ${d.getDate()} ${part.month.format(d)}`;
-        box.querySelector('.daily__past').insertAdjacentHTML('afterbegin', `<a href="${location.pathname}">See today\u2019s verse</a>`);
+        box.querySelector('.daily__past .btn--manna').insertAdjacentHTML('afterend', `<a class="btn btn--line" href="${location.pathname}">See today\u2019s verse</a>`);
       }
       const q = fill(box.querySelector('.today__item'), e, d);
       q('.today__topic').textContent = e.name;
@@ -401,7 +417,9 @@ document.querySelectorAll('.toc a[href^="#"], .toc-phone a[href^="#"]').forEach(
   front.addEventListener('click', () => { if (getSelection().isCollapsed) set(true, true); });
   card.querySelector('.word__return').addEventListener('click', () => set(false, true));
   back.addEventListener('keydown', e => { if (e.key === 'Escape') set(false, true); });
-  const form = document.querySelector('.daily__form'), field = form.elements.email, note = document.querySelector('.daily__note');
+})();
+document.querySelectorAll('.walk__form').forEach(form => {
+  const field = form.elements.email, note = form.nextElementSibling;
   const say = (words, wrong) => {
     note.textContent = words;
     note.classList.toggle('is-wrong', wrong);
@@ -411,6 +429,39 @@ document.querySelectorAll('.toc a[href^="#"], .toc-phone a[href^="#"]').forEach(
     e.preventDefault();
     field.value = field.value.trim();
     if (!field.checkValidity()) { say('That address does not look right. It should be like name@example.com.', true); field.focus(); return; }
-    say('The daily email is not open yet, so nothing was sent and your address was not kept.', false);
+    say('Weekly Manna has not started yet, so nothing was sent and your address was not kept.', false);
   });
+});
+(() => {
+  const send = document.querySelector('.send');
+  if (!send) return;
+  const button = send.querySelector('button'), label = button.querySelector('span'), said = send.querySelector('[role="status"]');
+  const apps = matchMedia('(pointer: coarse)').matches && navigator.share;
+  if (apps) {
+    button.classList.add('has-apps');
+    label.textContent = 'More ways to share';
+  }
+  button.addEventListener('click', async () => {
+    const { url, title } = button.dataset;
+    if (apps) {
+      try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const ok = await navigator.clipboard.writeText(url).then(() => true, () => false);
+    button.classList.toggle('is-done', ok);
+    said.textContent = ok ? 'Link copied' : 'Could not copy the link';
+    clearTimeout(button.back);
+    button.back = setTimeout(() => { button.classList.remove('is-done'); said.textContent = ''; }, 2000);
+  });
+  const end = document.querySelector('.after:not(.walk-after)'), asks = [...document.querySelectorAll('.walk')], top = document.querySelector('header').offsetHeight;
+  let last = scrollY, waiting = false;
+  const look = () => {
+    waiting = false;
+    const y = Math.max(0, scrollY), ended = end && end.getBoundingClientRect().top < innerHeight;
+    if (asks.some(a => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > top; })) send.classList.add('is-away');
+    else if (ended || y < 40) send.classList.remove('is-away');
+    else if (Math.abs(y - last) < 8) return;
+    else send.classList.toggle('is-away', y > last);
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(look); } }, { passive: true });
 })();

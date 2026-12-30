@@ -1,0 +1,26 @@
+/* Only for the page /email/ */
+.tr-small { padding-block: 0 40px; }
+.tr-places { display: flex; flex-wrap: wrap; gap: 6px 26px; padding-bottom: 40px; font-size: 16px; }
+.tr-places b { font-weight: 400; }
+.tr-places a { color: var(--ink); text-underline-offset: 4px; }
+.tr-bar { padding: 12px 0; border-bottom: var(--border); background: var(--white); font-size: 15px; }
+.tr-bar .wrap { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.tr-bar b, .tr-inbox b { font-weight: 400; }
+.tr-bar a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-underline-offset: 4px; }
+.tr-set { padding-block: clamp(40px, 5vw, 72px); border-top: var(--border); scroll-margin-top: 60px; }
+.tr-first { padding-top: clamp(40px, 5vw, 72px); scroll-margin-top: 60px; }
+.tr-first .walk-after { padding-top: 0; }
+.tr-note { margin: 10px 0 24px; }
+.tr-inbox { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-bottom: 28px; padding: 14px 18px; border: var(--border-soft); background: var(--white); font-size: 15px; line-height: 1.5; }
+.tr-inbox span + span { color: #5c5a60; }
+.tr-mails { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
+.tr-mails > div { max-width: 100%; }
+.tr-mail { display: block; max-width: 100%; height: 900px; border: var(--border-soft); }
+.tr-mail--wide { width: 680px; }
+.tr-mail--phone { width: 377px; }
+@media (width <= 760px) { .tr-mails > div:first-child { display: none; } }
+
+/* The picture on top of the Sunday email, photographed by banner.mjs */
+.tr-banner { position: relative; isolation: isolate; overflow: hidden; width: 600px; height: 300px; background: var(--white); --wash: url("../textures/wash-1.webp"); }
+.tr-banner p { position: absolute; left: 32px; top: 50%; translate: 0 -50%; font: 500 46px / 1.04 var(--f-display); letter-spacing: -.03em; white-space: nowrap; }
+.tr-banner .draw { position: absolute; right: 26px; top: 50px; width: 200px; height: 200px; overflow: visible; --line-w: .5; --paper: color-mix(in srgb, var(--c) 10%, #fff); --glow: rgb(255 255 255 / .75); }
