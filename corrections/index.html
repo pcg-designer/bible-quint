@@ -21,9 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/bible-quint/assets/fonts/Prompt-Light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/bible-quint/assets/fonts/LeagueSpartan-500-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/bible-quint/assets/css/main.css?v=21a92f57">
+<link rel="stylesheet" href="/bible-quint/assets/css/main.css?v=4e91da8a">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/bible-quint/assets/js/site.js?v=8f769674" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('draws')</script><script src="/bible-quint/assets/js/drawings.js?v=b721ed7e" defer></script><script src="/bible-quint/assets/js/site.js?v=460587f1" defer onerror="document.documentElement.classList.remove('js')"></script>
+<link rel="preload" as="fetch" crossorigin href="/bible-quint/assets/drawings/priscilla-and-aquila-take-apollos-aside-opening.svg">
 <link rel="canonical" href="https://pcg-designer.github.io/bible-quint/corrections/">
 <meta property="og:url" content="https://pcg-designer.github.io/bible-quint/corrections/">
 <meta property="og:type" content="website">
@@ -52,15 +53,46 @@
 <div class="menu__foot"><p>One verse to live on, every Sunday, in your email.</p><a href="/bible-quint/#walk-h">Weekly Manna</a></div>
 </dialog>
 <main id="main" tabindex="-1">
-<header class="page-top"><nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/bible-quint/">Home</a></li><li><span aria-current="page">Corrections</span></li></ol></nav><div class="wrap"><h1>Corrections</h1><p class="page-top__lead">We want every word here to match what the Bible says. If you find a place where it doesn&rsquo;t, please tell us.</p></div></header><div class="wrap"><div class="page-text study__text"><section><h2>What to Send</h2><ul><li>The page, or the name of the topic.</li><li>The sentence you think is wrong, copied as it is.</li><li>Why you think so, with the verse or passage if you have one.</li></ul></section><section><h2>What We Do with It</h2><p>We read the passage again in its setting and check the Hebrew or Greek where it matters. If we got it wrong, we change the page, and we write back to tell you what we changed. If we think the page is right, we write back and show you why.</p></section><section><h2>Small Things Matter Too</h2><p>A spelling mistake, a link that goes nowhere, a verse reference that points to the wrong place. Please tell us about those as well.</p></section></div></div><div class="wrap"><div class="page-text"><aside class="study-mistake page-mail"><p class="study-mistake__title">Write to us</p><p>Send your correction to this address. Thank you for helping us keep these pages true to God&rsquo;s word.</p><a href="mailto:biblequint@gmail.com">biblequint@gmail.com</a></aside></div></div>
+<header class="hub-open hub-open--about wide-open"><nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/bible-quint/">Home</a></li><li><span aria-current="page">Corrections</span></li></ol></nav>
+<div class="wrap hub-open__grid">
+<div class="hub-open__words">
+<h1><span>Did We Get</span> <span>Something Wrong?</span></h1>
+<p class="hub-open__lead">Apollos knew the Scriptures well, and he still had something to learn. Priscilla and Aquila took him aside and &ldquo;explained to him the way of God more accurately&rdquo; (Acts 18:26). If something here doesn&rsquo;t match the Bible, please do the same for&nbsp;us.</p>
+<p class="hero__actions"><a class="btn btn--main" href="#send">Send a correction</a></p>
+</div>
+<div class="scene hub-open__scene" data-art="/bible-quint/assets/drawings/priscilla-and-aquila-take-apollos-aside-opening.svg"></div>
+</div>
+</header>
+<section class="band about-begin contact-ways" id="send" aria-labelledby="send-h"><div class="wrap">
+<h2 id="send-h">What to Send</h2>
+<p class="band__lead">The people of Berea heard Paul himself, and they still opened the Scriptures every day &ldquo;to see whether these things were so&rdquo; (Acts 17:11). The Bible calls them noble for it. Please read us in the same&nbsp;way.</p>
+<form class="fix" method="dialog" novalidate data-to="biblequint@gmail.com">
+<p class="fix__field"><label for="fix-page">The page</label><span id="fix-page-h">The name of the topic is enough, or the address of the&nbsp;page.</span><input id="fix-page" name="page" type="text" autocomplete="off" aria-describedby="fix-page-h"></p>
+<p class="fix__field"><label for="fix-email">Your email, if you would like an answer</label><span id="fix-email-h">We use it only to write back to&nbsp;you.</span><input id="fix-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="fix-email-h"></p>
+<p class="fix__field"><label for="fix-sentence">The sentence</label><span id="fix-sentence-h">Copy it as it stands, so that we look at the same words as&nbsp;you.</span><textarea id="fix-sentence" name="sentence" rows="5" aria-describedby="fix-sentence-h"></textarea></p>
+<p class="fix__field"><label for="fix-why">What you think is wrong</label><span id="fix-why-h">If you have a verse for it, write that&nbsp;too.</span><textarea id="fix-why" name="why" rows="5" aria-describedby="fix-why-h"></textarea></p>
+<div class="fix__foot"><button class="btn btn--main" type="submit">Send correction</button><p>If you have only one of these, write to us all the&nbsp;same.</p></div>
+<p class="fix__said" role="status"></p>
+</form>
+</div></section>
+<section class="band about-how contact-next" aria-labelledby="then-h"><div class="wrap put-right">
+<div class="put-right__pic"><img src="/bible-quint/assets/footer/put-right.svg" width="1947" height="1150" alt="" loading="lazy"></div>
+<div class="put-right__text">
+<h2 id="then-h">What We Do with It</h2>
+<p>We read the passage again in its place, and check the Hebrew or Greek where it matters.</p>
+<p><strong>If we were wrong,</strong> we change the page, and write back to tell you what we changed. <strong>If we think the page is right,</strong> we write back and show you&nbsp;why.</p>
+<p>Small things count as well: a spelling mistake, a link that goes nowhere, a verse number that is one&nbsp;off.</p>
+<p class="put-right__mail">You can also write to <a href="mailto:biblequint@gmail.com">biblequint@gmail.com</a>. For anything else, there is the <a href="/bible-quint/contact/">contact&nbsp;page</a>.</p>
+</div>
+</div></section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
 <div class="site-footer__top">
-<div><a class="site-footer__logo" href="/bible-quint/"><img src="/bible-quint/assets/footer/logo-yellow.svg" width="671" height="122" alt="Bible Quint home" loading="lazy"></a>
+<div><a class="site-footer__logo" href="/bible-quint/"><img src="/bible-quint/assets/footer/logo-white-red.svg" width="671" height="122" alt="Bible Quint home" loading="lazy"></a>
 <p class="site-footer__motto">Learn, Understand, Live, and Get <span>Closer to God.</span></p></div>
 <nav aria-label="Topics"><h2>Topics</h2><ul class="site-footer__cats"><li><a href="/bible-quint/emotions/" style="--c:#BBF452">Emotions</a></li><li><a href="/bible-quint/character/" style="--c:#F0F66E">Character</a></li><li><a href="/bible-quint/faith/" style="--c:#F1AAFF">Faith</a></li><li><a href="/bible-quint/human-nature/" style="--c:#FFE782">Human Nature</a></li><li><a href="/bible-quint/spiritual-growth/" style="--c:#CDBDFF">Spiritual Growth</a></li><li><a href="/bible-quint/leadership/" style="--c:#EEFF38">Leadership</a></li><li><a href="/bible-quint/daily-living/" style="--c:#80D7F9">Daily Living</a></li></ul></nav>
-<nav aria-label="Site"><h2>Bible Quint</h2><ul><li><a href="/bible-quint/topics/">All Topics</a></li><li><a href="/bible-quint/questions/">Questions</a></li><li><a href="/bible-quint/verse-of-the-day/">Verse of the Day</a></li><li><a href="/bible-quint/about/">About</a></li><li><a href="/bible-quint/corrections/">Corrections</a></li></ul></nav>
+<nav aria-label="Site"><h2>Bible Quint</h2><ul><li><a href="/bible-quint/topics/">All Topics</a></li><li><a href="/bible-quint/questions/">Questions</a></li><li><a href="/bible-quint/verse-of-the-day/">Verse of the Day</a></li><li><a href="/bible-quint/about/">About</a></li><li><a href="/bible-quint/contact/">Contact</a></li><li><a href="/bible-quint/corrections/">Corrections</a></li></ul></nav>
 </div>
 <div class="sources">
 <section><p class="sources__word">Word</p><div><h2>The Bible</h2><p>Every verse here is from the <a href="https://ebible.org/web/" target="_blank" rel="noopener">World English Bible<span class="visually-hidden"> (opens in a new tab)</span></a> (WEB), in the public domain.</p></div></section>

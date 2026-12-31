@@ -465,6 +465,27 @@ document.querySelectorAll('.walk__form').forEach(form => {
     say('Weekly Manna has not started yet, so nothing was sent and your address was not kept.', false);
   });
 });
+document.querySelectorAll('.fix').forEach(form => {
+  const { page, email, sentence, why } = form.elements, said = form.querySelector('.fix__said');
+  const say = (words, field) => {
+    said.textContent = words;
+    said.classList.toggle('is-wrong', !!field);
+    for (const f of [page, email]) f.toggleAttribute('aria-invalid', false);
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    for (const f of [page, email, sentence, why]) f.value = f.value.trim();
+    if (!page.value && !sentence.value && !why.value) { say('The form is still empty. The name of the page is enough to begin.', page); return; }
+    if (!email.checkValidity()) { say('That email address does not look right. It should be like name@example.com.', email); return; }
+    say('This form does not work yet, so nothing was sent. Your words are still here, and you can ');
+    const body = [['The page', page], ['The sentence', sentence], ['What I think is wrong', why]].filter(([, f]) => f.value).map(([name, f]) => `${name}:\n${f.value}`).join('\n\n');
+    const link = document.createElement('a');
+    link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('A correction')}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+    link.textContent = 'send them by email';
+    said.append(link, '.');
+  });
+});
 (() => {
   const send = document.querySelector('.send');
   if (!send) return;
