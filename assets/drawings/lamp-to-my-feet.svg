@@ -2,17 +2,17 @@
 <radialGradient id="glow-lamp"><stop offset="0" style="stop-color:var(--glow)" stop-opacity=".9"/><stop offset=".55" style="stop-color:var(--glow)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--glow)" stop-opacity="0"/></radialGradient>
 <ellipse class="g" pathLength="1" fill="url(#glow-lamp)" cx="86" cy="60" rx="40" ry="34"/>
 <ellipse class="g" pathLength="1" fill="url(#glow-lamp)" cx="84" cy="116" rx="34" ry="40" opacity=".55"/>
-<path class="l" pathLength="1" d="M88 32V25"/>
-<path class="l" pathLength="1" d="M99 36L103.5 31.5"/>
-<path class="l" pathLength="1" d="M77 36L72.5 31.5"/>
-<path class="t" pathLength="1" d="M4 88C22 85.5 50 85 83 85M93 85C100 85 106 85.5 116 87"/>
-<path class="l" pathLength="1" d="M83 85C78 94 89 101 81 111C71 122 47 138 24 158"/>
-<path class="l" pathLength="1" d="M93 85C92 94 103 102 96 113C89 124 90 141 106 158"/>
-<path class="t" pathLength="1" d="M14 120L16 115L18 120M21 121.5L22.5 117.5L24.5 121.5M36 102L37.5 98L39.5 102M104 104L106 99L108 104M110 106L111.5 102L113.5 106"/>
-<path class="w" pathLength="1" d="M26 66C26 57 38 53 52 53C66 53 76 57 78 63L88 61.5C92 61 94 64 92.5 67C91 69.6 88 70.6 84 70.6H76C72 76.5 62 79 52 79C38 79 26 75 26 66Z"/>
-<path class="l" pathLength="1" d="M27 63C20 61 17 65 19 69C21 72 25 72 27 70"/>
-<path class="l" pathLength="1" d="M41 78C43 82.5 47 84.5 52 84.5C57 84.5 61 82.5 63 78"/>
+<path class="l" pathLength="1" d="m88 32v-7"/>
+<path class="l" pathLength="1" d="m99 36 4.5-4.5"/>
+<path class="l" pathLength="1" d="m77 36-4.5-4.5"/>
+<path class="t" pathLength="1" d="m4 88c18-2.5 46-3 79-3m10 0c7 0 13 .5 23 2"/>
+<path class="l" pathLength="1" d="m83 85c-5 9 6 16-2 26-10 11-34 27-57 47"/>
+<path class="l" pathLength="1" d="m93 85c-1 9 10 17 3 28-7 11-6 28 10 45"/>
+<path class="t" pathLength="1" d="m14 120 2-5 2 5m3 1.5 1.5-4 2 4m11.5-19.5 1.5-4 2 4m64.5 2 2-5 2 5m2 2 1.5-4 2 4"/>
+<path class="w" pathLength="1" d="m26 66c0-9 12-13 26-13 14 0 24 4 26 10l10-1.5c4-.5 6 2.5 4.5 5.5-1.5 2.6-4.5 3.6-8.5 3.6h-8c-4 5.9-14 8.4-24 8.4-14 0-26-4-26-13z"/>
+<path class="l" pathLength="1" d="m27 63c-7-2-10 2-8 6 2 3 6 3 8 1"/>
+<path class="l" pathLength="1" d="m41 78c2 4.5 6 6.5 11 6.5 5 0 9-2 11-6.5"/>
 <path class="t" pathLength="1" d="M46 57.5A6 2 0 1 0 58 57.5A6 2 0 1 0 46 57.5"/>
-<path class="t" pathLength="1" d="M34 69C42 72 60 72.5 72 69"/>
-<path class="rf" pathLength="1" data-m="flame" d="M88 60.5C83.5 56 84 49 88 42C92 49 92.5 56 88 60.5Z"/>
+<path class="t" pathLength="1" d="m34 69c8 3 26 3.5 38 0"/>
+<path class="rf" pathLength="1" data-m="flame" d="m88 60.5c-4.5-4.5-4-11.5 0-18.5 4 7 4.5 14 0 18.5z"/>
 </svg>

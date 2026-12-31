@@ -1,60 +1,93 @@
 (() => {
-  const html = document.documentElement;
-  const header = document.querySelector('.site-header');
-  const panel = document.getElementById('topics-panel');
-  if (!header || !panel) return;
-  const topicsBtn = header.querySelector('[data-open="topics"]');
-  const menuBtn = header.querySelector('[data-open="menu"]');
-  const openers = [topicsBtn, menuBtn].filter(Boolean);
-  const phone = window.matchMedia('(width <= 760px)');
-  let opener = null;
-  const isOpen = () => !panel.hidden;
-  function open(btn) {
-    panel.hidden = false;
-    opener = btn;
-    openers.forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
-    if (phone.matches) html.classList.add('menu-open');
-  }
-  function close(returnFocus) {
-    if (!isOpen()) return;
-    panel.hidden = true;
+  const html = document.documentElement, head = document.querySelector('.site-header');
+  if (!head) return;
+  const panel = head.querySelector('.site-header__panel'), opener = head.querySelector('[data-open="topics"]');
+  const fit = () => panel.style.setProperty('--art', `${panel.getBoundingClientRect().right - 1 - opener.getBoundingClientRect().right}px`);
+  addEventListener('resize', () => { if (!panel.hidden) fit(); });
+  const topics = (on, back) => {
+    if (panel.hidden === !on) return;
+    panel.hidden = !on;
+    if (on) fit();
+    head.classList.toggle('is-open', on);
+    opener.setAttribute('aria-expanded', String(on));
+    if (back) opener.focus();
+  };
+  opener.addEventListener('click', () => topics(panel.hidden));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) topics(false, true); });
+  document.addEventListener('pointerdown', e => { if (!panel.contains(e.target) && !opener.contains(e.target)) topics(false); });
+  head.addEventListener('focusout', e => { if (e.relatedTarget && !head.contains(e.relatedTarget)) topics(false); });
+  const rows = [...head.querySelectorAll('.cat')];
+  rows.forEach(row => {
+    const name = row.firstElementChild;
+    const show = () => rows.forEach(r => {
+      r.classList.toggle('is-on', r === row);
+      r.firstElementChild.setAttribute('aria-expanded', String(r === row));
+    });
+    name.addEventListener('click', show);
+    name.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  });
+  const menu = document.querySelector('.menu'), steps = menu.querySelector('.menu__steps');
+  const button = head.querySelector('.site-header__menu'), back = menu.querySelector('.menu__back'), logo = menu.querySelector('.brand'), promise = menu.querySelector('.menu__foot p');
+  const all = [...menu.querySelectorAll('.menu__step')], step = name => all.find(s => s.dataset.step === name);
+  let now = 'menu', closing, after;
+  const go = (name, returning) => {
+    const from = now, to = step(name);
+    now = name;
+    steps.classList.toggle('is-back', !!returning);
+    all.forEach(s => { s.hidden = s !== to; });
+    steps.scrollTop = 0;
+    back.hidden = !to.dataset.back;
+    logo.hidden = !!to.dataset.back;
+    promise.hidden = !!to.dataset.back;
+    const spot = returning ? to.querySelector(`[data-to="${from}"]`) : to.querySelector('h2');
+    if (!spot) return;
+    if (spot.tagName === 'H2') spot.tabIndex = -1;
+    spot.focus({ preventScroll: !returning });
+  };
+  menu.tabIndex = -1;
+  const shut = () => {
+    if (!menu.open) return;
+    menu.classList.remove('is-in');
     html.classList.remove('menu-open');
-    openers.forEach(b => b.setAttribute('aria-expanded', 'false'));
-    if (returnFocus && opener) opener.focus();
-    opener = null;
-  }
-  openers.forEach(btn => btn.addEventListener('click', () => {
-    if (isOpen() && opener === btn) close(false);
-    else open(btn);
-  }));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen()) close(true);
+    clearTimeout(closing);
+    closing = setTimeout(() => { menu.close(); after?.(); after = null; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
+  };
+  button.addEventListener('click', () => {
+    clearTimeout(closing);
+    if (!menu.open) { go('menu'); menu.showModal(); menu.focus({ preventScroll: true }); }
+    menu.getBoundingClientRect();
+    menu.classList.add('is-in');
+    html.classList.add('menu-open');
   });
-  document.addEventListener('pointerdown', e => {
-    if (isOpen() && !panel.contains(e.target) && !openers.some(b => b.contains(e.target))) close(false);
+  menu.addEventListener('click', e => {
+    const to = e.target.closest('[data-to]');
+    if (to) return go(to.dataset.to);
+    if (e.target.closest('.menu__back')) return go(step(now).dataset.back, true);
+    if (card && e.target.closest('[href$="#walk-h"]')) { e.preventDefault(); after = toManna; }
+    if (e.target === menu || e.target.closest('a, .menu__shut')) shut();
   });
-  header.addEventListener('focusout', e => {
-    if (isOpen() && !phone.matches && e.relatedTarget && !header.contains(e.relatedTarget)) close(false);
-  });
-  header.addEventListener('keydown', e => {
-    if (e.key !== 'Tab' || !isOpen() || !phone.matches) return;
-    const items = [...header.querySelectorAll('a[href], button, input')].filter(el => el.offsetParent !== null);
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-  phone.addEventListener('change', () => close(false));
-  panel.querySelectorAll('.hub-tile__toggle').forEach(btn => btn.addEventListener('click', () => {
-    const tile = btn.closest('.hub-tile');
-    const on = tile.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', String(on));
-  }));
-  if (document.querySelector('.wide-open')) {
-    const down = () => header.classList.toggle('is-down', window.scrollY > 24);
-    window.addEventListener('scroll', down, { passive: true });
-    down();
-  }
-  const bar = header.querySelector('.progress');
+  const card = document.getElementById('walk-h')?.closest('.walk'), toManna = () => card.scrollIntoView();
+  if (card) head.querySelector('.site-header__link--manna').addEventListener('click', e => { e.preventDefault(); topics(false); toManna(); });
+  menu.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  matchMedia('(width <= 760px)').addEventListener('change', () => { shut(); topics(false); });
+  const wide = document.querySelector('.wide-open');
+  let jump = location.hash.length > 1;
+  document.addEventListener('click', e => { if (e.target.closest('a[href*="#"]')) jump = true; });
+  for (const hand of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(hand, () => { jump = false; }, { passive: true });
+  let last = scrollY, waiting = false;
+  const look = () => {
+    waiting = false;
+    const y = Math.max(0, scrollY);
+    head.classList.toggle('is-down', y > (wide ? 24 : head.offsetHeight));
+    if (y < 120 || jump) head.classList.remove('is-gone');
+    else if (Math.abs(y - last) < 6) return;
+    else head.classList.toggle('is-gone', y > last && panel.hidden);
+    html.classList.toggle('head-gone', head.classList.contains('is-gone'));
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(look); } }, { passive: true });
+  look();
+  const bar = head.querySelector('.progress');
   const article = document.querySelector('[data-reading]');
   if (bar && article) {
     let ticking = false;
