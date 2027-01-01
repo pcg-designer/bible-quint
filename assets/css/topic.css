@@ -357,3 +357,9 @@ main :is(.glance, .part, .after) h2 { font-size: var(--h2); line-height: 1.08; l
 @media (hover: hover) and (pointer: fine) { .verse-box:not(.is-copied) .verse-box__share:hover { color: var(--red); } }
 @media (prefers-reduced-motion: reduce) { .verse-box { transition: none; } }
 @media print { .verse-box { display: none; } .ref { text-decoration: none; } }
+.study__text .write-us { display: grid; justify-items: center; gap: 12px; max-width: none; margin-top: 24px; text-align: center; }
+.study__text .write-us span { font-weight: 400; }
+.study__text .write-us .btn { color: var(--white); }
+.study__text .write-us .btn:is(:hover, :focus-visible) { color: var(--ink); }
+.study__text .write-us--small { display: block; text-align: left; font-size: 15px; }
+.study__text .write-us--small a { text-decoration: underline; text-underline-offset: 3px; }

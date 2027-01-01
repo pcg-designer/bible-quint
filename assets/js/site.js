@@ -29,7 +29,7 @@
   const menu = document.querySelector('.menu'), steps = menu.querySelector('.menu__steps');
   const button = head.querySelector('.site-header__menu'), back = menu.querySelector('.menu__back'), logo = menu.querySelector('.brand'), promise = menu.querySelector('.menu__foot p');
   const all = [...menu.querySelectorAll('.menu__step')], step = name => all.find(s => s.dataset.step === name);
-  let now = 'menu', closing, after;
+  let now = 'menu', closing;
   const go = (name, returning) => {
     const from = now, to = step(name);
     now = name;
@@ -50,7 +50,7 @@
     menu.classList.remove('is-in');
     html.classList.remove('menu-open');
     clearTimeout(closing);
-    closing = setTimeout(() => { menu.close(); after?.(); after = null; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
+    closing = setTimeout(() => { menu.close(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
   };
   button.addEventListener('click', () => {
     clearTimeout(closing);
@@ -63,11 +63,8 @@
     const to = e.target.closest('[data-to]');
     if (to) return go(to.dataset.to);
     if (e.target.closest('.menu__back')) return go(step(now).dataset.back, true);
-    if (card && e.target.closest('[href$="#walk-h"]')) { e.preventDefault(); after = toManna; }
     if (e.target === menu || e.target.closest('a, .menu__shut')) shut();
   });
-  const card = document.getElementById('walk-h')?.closest('.walk'), toManna = () => card.scrollIntoView();
-  if (card) head.querySelector('.site-header__link--manna').addEventListener('click', e => { e.preventDefault(); topics(false); toManna(); });
   menu.addEventListener('cancel', e => { e.preventDefault(); shut(); });
   matchMedia('(width <= 760px)').addEventListener('change', () => { shut(); topics(false); });
   const wide = document.querySelector('.wide-open');
@@ -167,7 +164,7 @@
     close.unobserve(e.target);
     draw(e.target);
   }), { rootMargin: '600px' });
-  const drawWhenNear = art => { if (close) close.observe(art); else draw(art); };
+  const drawWhenNear = window.bqDrawNear = art => { if (close) close.observe(art); else draw(art); };
   document.querySelectorAll('.topic-card__art, .hero__pic[data-art], .scene').forEach(drawWhenNear);
   const closer = document.querySelector('.closer');
   closer?.querySelector('.closer__show').addEventListener('click', () => {
@@ -465,31 +462,71 @@ document.querySelectorAll('.walk__form').forEach(form => {
     say('Weekly Manna has not started yet, so nothing was sent and your address was not kept.', false);
   });
 });
-document.querySelectorAll('.fix').forEach(form => {
-  const { page, email, sentence, why } = form.elements, said = form.querySelector('.fix__said');
-  const say = (words, field) => {
-    said.textContent = words;
-    said.classList.toggle('is-wrong', !!field);
-    for (const f of [page, email]) f.toggleAttribute('aria-invalid', false);
-    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+(() => {
+  const box = document.getElementById('write');
+  if (!box) return;
+  const form = box.querySelector('form'), { name, email, subject, message, use, manna } = form.elements, said = box.querySelector('.write__said'), about = box.querySelector('.write__about');
+  let opener;
+  const wrong = (field, words) => {
+    document.getElementById(`${field.id}-w`).textContent = words;
+    if (words) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
   };
+  const fit = () => {
+    const { title, hint, send } = subject.selectedOptions[0].dataset;
+    document.getElementById('write-h').textContent = title;
+    message.placeholder = hint;
+    form.querySelector('[type="submit"]').textContent = send;
+    box.querySelectorAll('[data-for]').forEach(p => { p.hidden = !p.dataset.for.split(' ').includes(subject.value); });
+    for (const f of [email, message]) wrong(f, '');
+  };
+  const open = (kind, topic, from) => {
+    opener = from;
+    if (subject.value !== kind) said.textContent = '';
+    subject.value = kind;
+    about.hidden = !topic;
+    box.setAttribute('aria-labelledby', topic ? 'write-h write-about' : 'write-h');
+    about.querySelector('strong').textContent = topic || '';
+    fit();
+    box.showModal();
+    for (const part of [form, box.querySelector('.write__in')]) part.scrollTop = 0;
+  };
+  document.querySelectorAll('[data-write]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(a.dataset.write, a.dataset.about, a);
+  }));
+  subject.addEventListener('change', () => { said.textContent = ''; fit(); });
+  for (const f of [email, message]) f.addEventListener('input', () => wrong(f, ''));
+  let beside = false;
+  box.addEventListener('pointerdown', e => { beside = e.target === box; });
+  box.addEventListener('click', e => { if ((beside && e.target === box) || e.target.closest('.write__close')) box.close(); });
+  box.addEventListener('wheel', e => { if (!e.target.closest('.write__in')) e.preventDefault(); }, { passive: false });
+  box.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  message.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    for (const f of [page, email, sentence, why]) f.value = f.value.trim();
-    if (!page.value && !sentence.value && !why.value) { say('The form is still empty. The name of the page is enough to begin.', page); return; }
-    if (!email.checkValidity()) { say('That email address does not look right. It should be like name@example.com.', email); return; }
-    say('This form does not work yet, so nothing was sent. Your words are still here, and you can ');
-    const body = [['The page', page], ['The sentence', sentence], ['What I think is wrong', why]].filter(([, f]) => f.value).map(([name, f]) => `${name}:\n${f.value}`).join('\n\n');
+    said.textContent = '';
+    for (const f of [name, email, message]) f.value = f.value.trim();
+    wrong(email, !email.value ? email.dataset.empty : email.checkValidity() ? '' : 'Please check your email.');
+    wrong(message, message.value ? '' : message.dataset.empty);
+    const first = form.querySelector('[aria-invalid]');
+    if (first) { first.focus(); return; }
+    const title = subject.selectedOptions[0].text, topic = about.hidden ? '' : about.querySelector('strong').textContent;
+    const body = [message.value, topic && `Topic: ${topic}`, name.value && `Name: ${name.value}`, `Email: ${email.value}`,
+      subject.value === 'question' && `You may use my question on the site, without my name: ${use.checked ? 'yes' : 'no'}`, manna.checked && 'Send me Weekly Manna: yes'].filter(Boolean).join('\n\n');
     const link = document.createElement('a');
-    link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('A correction')}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
+    link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(topic ? `${title}: ${topic}` : title)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`;
     link.textContent = 'send them by email';
-    said.append(link, '.');
+    said.append('This form does not work yet, so nothing was sent. Your words are still here, and you can ', link, '.');
   });
-});
+  const led = () => { const s = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (s && s.dataset.opens && !box.open) open(s.dataset.opens); };
+  led();
+  addEventListener('hashchange', led);
+})();
 (() => {
   const send = document.querySelector('.send');
   if (!send) return;
-  const button = send.querySelector('button'), label = button.querySelector('span'), said = send.querySelector('[role="status"]');
+  const button = send.querySelector('.send__more button'), label = button.querySelector('span'), said = send.querySelector('[role="status"]');
   const apps = matchMedia('(pointer: coarse)').matches && navigator.share;
   if (apps) {
     button.classList.add('has-apps');
